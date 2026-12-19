@@ -39,3 +39,48 @@ const firstBoost=h.lastBoostAt;step(h,{},.08);step(h,{q:true},.03);assert.equal(
 step(h,{},3);assert.ok(h.landed===1&&h.score===400&&!h.qUsed,'halo landing and Q recharge');
 step(h,{q:true},.02);assert.ok(h.qUsed&&h.lastBoostAt>firstBoost,'boost after recharge');
 console.log('PASS — corner timing, rooftop landing and stopping, solid roof boundary, downhill gravity, high speed, halo clearance and recharge.');
+const wallInput={w:true,e:true};
+function wallTrial(mode,params=p){
+ const s=P.createState(params,{...Course.wallStart,y:params.hoverHeight});let entered=0,exit=null,land=null,braced=false,max=0,startedFlip=false;
+ for(let n=0;n<1800;n++){
+  const input={w:!exit,e:mode!=='none'&&!exit,d:!!s.wall&&!exit};
+  if(mode==='vault'&&s.wall&&s.wallBestAngle>=80)input.q=true;
+  if(mode==='release'&&s.wall&&s.wallBestAngle>=45)input.e=false;
+  if(mode==='brake'&&s.wall){input.s=true;input.w=false;}
+  if(exit&&mode==='vault'&&s.airborne&&!startedFlip){input.f=true;startedFlip=true;}
+  if(exit&&s.telemetry.landingReady&&!braced){input.hop=true;braced=true;}
+  P.advance(s,input,1/120,params,Course.terrain);
+  for(const ev of s.events){if(ev.type==='wall-enter')entered++;if(ev.type==='wall-exit')exit=ev;if(ev.type==='landing'&&exit)land=ev;}
+  max=Math.max(max,s.wallBestAngle);
+  assert.ok([s.x,s.y,s.z,s.vx,s.vy,s.vz,s.speed,s.wallCharge].every(Number.isFinite));
+  assert.ok(s.y>=.14&&s.wallCharge>=0&&s.wallCharge<=1);
+  if(land||mode==='none'&&s.z>90)break;
+ }
+ return {s,entered,exit,land,max};
+}
+let no=wallTrial('none');assert.ok(!no.entered&&no.s.x<43,'no latch, no crossing curved bank');
+let full=wallTrial('end');assert.ok(full.entered===1&&full.max>89&&full.exit.reason==='Facade end','full vertical facade');
+let vault=wallTrial('vault');assert.ok(vault.entered===1&&vault.exit.pop&&vault.land.clean&&vault.land.tricks.includes('Kickflip'),'Q wall vault to clean trick chain');
+let release=wallTrial('release');assert.equal(release.exit.reason,'Field released');
+let brakeWall=wallTrial('brake');assert.equal(brakeWall.exit.reason,'Low momentum');
+let drained=wallTrial('end',{...p,wallHoldTime:.8});assert.equal(drained.exit.reason,'Field depleted');
+let overloaded=wallTrial('end',{...p,wallFieldG:1});assert.equal(overloaded.exit.reason,'Field overload');
+console.log('PASS — intentional latch, 90-degree ride, release, Q vault into flip, braking, field depletion and overload.');
+console.log('Full wall angle',full.max.toFixed(1),'distance',full.exit.distance.toFixed(2),'m; vault chain',vault.land.tricks.join(' + '));
+
+function precisionRun(brace,chain=true){
+ let r=P.createState(p,Course.landingStart);r.vz=12;r.speed=12;let flips=0,lastF=false,braced=false,landing=null;
+ for(let n=0;n<650;n++){
+  const f=chain&&!lastF&&r.airborne&&r.airTime>.1&&(!r.flip||r.flip.progress>=1)&&flips<2;if(f)flips++;lastF=f;
+  const b=brace&&r.telemetry.landingReady&&!braced;if(b)braced=true;
+  P.advance(r,{q:n<41,f,a:f&&flips===2,g:chain&&r.airTime>.95&&r.airTime<1.2,hop:b},1/120,p,Course.terrain);
+  if(r.events.some(e=>e.type==='landing')){landing=r.events.find(e=>e.type==='landing');break;}
+ }
+ return {r,landing};
+}
+let perfect=precisionRun(true),untimed=precisionRun(false);
+assert.equal(perfect.landing.grade,'PRECISION');assert.equal(perfect.landing.retention,1);assert.equal(perfect.landing.chain,3);assert.ok(perfect.landing.points>untimed.landing.points);
+assert.ok(untimed.landing.retention<1&&untimed.landing.grade==='CLEAN');
+assert.ok(perfect.r.speed>untimed.r.speed&&perfect.r.precisionLandings===1);
+console.log('PASS — 3 distinct chained tricks, timed landing target, score multiplier and 100% momentum retention.');
+console.log('Precision combo:',perfect.landing.tricks.join(' + '),perfect.landing.points,'points; untimed',untimed.landing.retention*100+'% retention.');
