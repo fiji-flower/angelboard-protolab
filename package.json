@@ -1,0 +1,10 @@
+{
+  "name": "angelboard-protolab",
+  "version": "0.2.0",
+  "private": true,
+  "description": "AngelMech Hoverboard Dynamics Lab 002 (HBL-002) prototype: physics module, rooftop course and browser labs.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node test-physics.cjs && node test-lab-smoke.cjs"
+  }
+}
