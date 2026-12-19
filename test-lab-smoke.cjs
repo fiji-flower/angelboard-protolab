@@ -100,3 +100,13 @@ assert.ok(earned&&+ids.get('buffCount').textContent===1,'actual UI clean flip re
 window.events.keydown(evt('w'));frames(20);assert.ok(parseFloat(ids.get('speed').textContent)>1);
 for(const id of ['carveStart','carveCue','slideCount','slideBest','slideExit','counterCount','buffCue','buffMeter','buffCount'])assert.ok(html.includes('id="'+id+'"'),id);
 console.log('PASS — camera heading preserved, slide and countersteer HUD, earned clean flip buff, UI control and markup.');
+ids.get('reversalStart').onclick();window.events.keydown(evt('w'));frames(180);
+assert.ok(ids.get('spinCue').textContent.includes('READY'));
+const dir0=window.testState().state.yaw;window.events.keydown(evt('x'));frames(2);window.events.keyup(evt('x'));let spinLock=false;
+for(let i=0;i<140;i++){frames(1);if(!spinLock&&ids.get('spinCue').textContent.includes('LOCK NOW')){window.events.keydown(evt(' '));spinLock=true;}if(+ids.get('spinCount').textContent===1)break;}
+assert.ok(spinLock&&+ids.get('spinPerfect').textContent===1&&Math.abs(window.testState().state.yaw-dir0)<.1&&parseFloat(ids.get('spinRetention').textContent)>97);
+ids.get('flowStart').onclick();window.events.keydown(evt('w'));window.events.keydown(evt('e'));
+for(let i=0;i<850;i++){frames(1);if(+ids.get('roofCount').textContent>=2)break;}
+assert.ok(+ids.get('roofCount').textContent===2&&+ids.get('flowBest').textContent===5&&ids.get('flowLine').textContent.includes('Wall ride'));
+for(const id of ['spinCue','spinMeter','spinCount','spinPerfect','spinRetention','flowStart','reversalStart','flowTitle','flowLine','flowTime','flowCount','flowBest','flowLinks'])assert.ok(html.includes('id="'+id+'"'),id);
+console.log('PASS — keyboard ground spin, timing cue and perfect lock; five-stage uninterrupted flow and HUD.');

@@ -1,8 +1,8 @@
 {
   "name": "angelboard-protolab",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
-  "description": "AngelMech Hoverboard Dynamics Lab prototype: HBL-006 The Art of Carving, with HBL-005, HBL-003 and HBL-002 baselines. Physics module, course, audio engine, browser labs and tests.",
+  "description": "AngelMech Hoverboard Dynamics Lab prototype: HBL-007 Freedom of Movement, with HBL-006, HBL-005, HBL-003 and HBL-002 baselines. Physics module, course, audio engine, browser labs and tests.",
   "license": "UNLICENSED",
   "scripts": {
     "test": "node test-physics.cjs && node test-lab-smoke.cjs && node test-audio.cjs"

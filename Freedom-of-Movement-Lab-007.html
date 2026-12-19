@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AngelMech · Freedom of Movement · Freeride Laboratory 007</title>
+<style>
+:root{color-scheme:dark;--void:#0e111b;--panel:#191b2a;--ink:#f0e8ec;--muted:#abaabe;--mint:#a3f4df;--pink:#eeacd5;--gold:#f5d8a7;--line:#454457;--blue:#76d8ef}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#38233d 0,transparent 45%),radial-gradient(ellipse at 95% 40%,#18343c 0,transparent 42%),var(--void);color:var(--ink);font:14px/1.55 system-ui,sans-serif}main{max-width:1550px;margin:auto;padding:23px 27px 45px}header{display:flex;align-items:end;justify-content:space-between;gap:15px;border-bottom:1px solid #85728c75;padding-bottom:14px;margin-bottom:16px}h1{font:normal clamp(26px,4vw,46px)/1.05 Georgia,serif;letter-spacing:.045em;margin:7px 0;color:#f7e4ee}h2{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--mint);margin:0 0 12px}.micro{font:11px/1.55 ui-monospace,monospace;letter-spacing:.13em;color:var(--mint);text-transform:uppercase}.sub{margin:4px 0;color:var(--muted)}button,input,select{font:inherit}button{color:var(--ink);border:1px solid #766581;border-radius:4px 11px 4px 11px;background:linear-gradient(135deg,#332b41,#1e2030);padding:9px 12px;cursor:pointer;min-height:38px}button:hover,button:focus-visible{border-color:var(--mint);outline:1px solid var(--mint)}button.primary,button[aria-pressed=true]{color:#182b2c;border-color:#b9e8df;background:linear-gradient(125deg,#b9f0dd,#efcfe8);font-weight:700}button:disabled{opacity:.5}.layout{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:15px;align-items:start}.stage,.side,.card{border:1px solid #89759480;background:#171925d9;border-radius:5px 18px 5px 18px;overflow:hidden;box-shadow:0 10px 32px #0004}.stage{position:relative}.stagebar,.stagefoot{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:11px 14px;background:#201a2c;border-bottom:1px solid #66557380}.stagebar .micro{color:var(--gold)}.world{position:relative;background:#171523}#view{display:block;width:100%;height:clamp(420px,58vh,720px);outline:none;touch-action:none}#view:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}.hud{position:absolute;top:14px;left:14px;pointer-events:none;background:#101320d9;border:1px solid #a0b0c25a;border-radius:3px 12px;padding:10px 15px;min-width:145px;box-shadow:0 4px 25px #0005}.speed{font:600 34px/1.15 ui-monospace,monospace;color:#f8e8dd;letter-spacing:-.04em}.speed small{font-size:12px;color:var(--muted);letter-spacing:0}.hud p{margin:3px 0;color:var(--mint);font:11px/1.5 ui-monospace,monospace}.map{position:absolute;right:14px;top:14px;border:1px solid #a2b2c354;background:#131320db;border-radius:5px 12px;pointer-events:none;width:135px}.map canvas{display:block;width:100%;height:auto}.map div{padding:5px 8px;font:9px monospace;color:#c7c0d8;letter-spacing:.06em}.trick{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:80%;text-align:center;pointer-events:none;background:#141520c9;border:1px solid #c1aacd88;padding:9px 19px;border-radius:4px 13px;color:#fae3e9;font-size:13px;opacity:0;transition:opacity .2s}.trick.active{opacity:1}.trick strong{display:block;color:var(--mint);letter-spacing:.05em}.stagefoot{border-top:1px solid #66557380;border-bottom:0;justify-content:flex-start}.stagefoot .sub{font-size:12px;margin-left:auto}.keyset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px;border-top:1px solid #454457;background:#161925}.keyset div{font-size:11px;color:#c5bfd2;line-height:1.4}.key{display:inline-block;min-width:24px;padding:3px 6px;border:1px solid #9983a6;border-radius:4px;background:#282238;color:var(--gold);font:12px monospace;text-align:center;margin-right:3px}.side{padding:15px;max-height:calc(100vh - 34px);overflow:auto;position:sticky;top:15px}.presets{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:15px}.presets button{font-size:12px;text-align:left}.side h2{margin:0 0 10px}.side details{border-top:1px solid #70627860;padding:12px 0}.side summary{font:600 12px/1.4 system-ui;letter-spacing:.05em;color:#ebcce5;cursor:pointer;margin-bottom:6px}.slider{margin:13px 0}.slider label{display:flex;justify-content:space-between;gap:5px;color:#d9d4e5;font-size:12px}.slider output{font:12px monospace;color:#f8d7b1;white-space:nowrap}.slider input{width:100%;accent-color:var(--mint);margin:5px 0 0;cursor:pointer}.desc{font-size:11px;color:#aeb0c4;margin:5px 0}.side button.wide{width:100%;margin-top:7px}.lower{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-top:13px}.card{padding:14px}.meterrow{display:grid;grid-template-columns:98px 1fr 73px;gap:7px;align-items:center;margin:9px 0;color:#c6bfd3;font-size:11px}.meterrow output{font:11px monospace;text-align:right;color:#f3e8db}.meter{height:6px;background:#303043;border-radius:6px;overflow:hidden}.meter i{display:block;background:linear-gradient(90deg,#887fc4,#a6efd9);height:100%;width:0%;border-radius:6px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.metric{padding:8px 9px;border:1px solid #645775;border-radius:4px 10px;background:#222132}.metric output{display:block;font:600 15px monospace;color:#f2d5ad}.metric span{font-size:10px;color:#bcb3cd}.graph{display:block;width:100%;height:110px;background:#121421;border-radius:5px;border:1px solid #3f4152}.legend{font:10px monospace;color:#c2bfd0;margin-top:7px;display:flex;gap:16px}.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px}.guide{margin-top:13px}.guide table{width:100%;border-collapse:collapse;font-size:12px}.guide th,.guide td{padding:7px 8px;border-bottom:1px solid #54475c75;text-align:left;vertical-align:top}.guide th{color:var(--mint);font:11px monospace}.guide td:first-child{color:var(--gold);white-space:nowrap}.description{font-size:12px;color:#b9b1c8}.touch{display:none;padding:9px;gap:7px;grid-template-columns:repeat(6,1fr);background:#181827}.touch button{touch-action:none;padding:7px;min-height:44px}.touch button.held{background:#b7e9dd;color:#182b2c}.labelrow{display:flex;gap:8px;align-items:center;justify-content:space-between}.tag{font:10px monospace;color:#c8e4df}.toast{color:var(--mint);font:11px monospace;min-height:18px;margin:8px 0}@media(max-width:1000px){main{padding:16px}.layout{grid-template-columns:minmax(0,1fr) 285px}.lower{grid-template-columns:1fr}}@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.keyset{grid-template-columns:1fr 1fr}#view{height:480px}.touch{display:grid}.stagefoot .sub{margin:0}.map{width:100px}.hud{min-width:110px;padding:8px 10px}.speed{font-size:27px}.lower{grid-template-columns:1fr}.stagebar .micro{font-size:10px}}@media(pointer:coarse){.touch{display:grid}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.liftcue{font-size:10px!important;color:#b7b0c8!important;letter-spacing:.04em;margin:7px 0!important}.wallmeter{height:4px;margin:3px 0 5px}.wallmeter i{background:linear-gradient(90deg,#6286a4,#a3f4df)}.liftcue.ready{color:#fff0a7!important;text-shadow:0 0 10px #ffd3a3;font-weight:700}.hud{max-width:65%}.keyset{grid-template-columns:repeat(3,minmax(0,1fr))}.touch{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:760px){.keyset{grid-template-columns:repeat(2,minmax(0,1fr))}}.routes{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid #54475c;background:#191b2a}.routes button{font-size:11px;padding:6px 9px;min-height:32px}.map{width:155px}.hud{max-width:56%}.liftcue.ready{background:#f7e8a812;border-radius:3px;padding:2px 4px;box-shadow:inset 2px 0 #f7df9a}.liftcue{line-height:1.25!important;margin:5px 0!important}@media(max-width:760px){.map{width:110px}.hud{max-width:58%}.liftcue{font-size:9px!important}}.gear{display:inline-block;vertical-align:middle;font:700 12px ui-monospace,monospace;color:#a3f4df;border:1px solid #627d87;border-radius:4px;padding:4px 6px;letter-spacing:.08em}.gear.reverse{color:#fbd8aa;border-color:#f5b9a7;background:#62434066;box-shadow:0 0 12px #e0a06b55}.cine-settings summary{color:#a3f4df}.stagebar button{font-size:12px}.hud{min-width:150px}.liftcue{margin:4px 0!important} .hud p.buff-ready{color:#ffe9a1!important;border-color:#ffdb8b;background:#6d491d90;box-shadow:0 0 12px #ffe4a640} #buffMeter{background:linear-gradient(90deg,#ffc080,#fff8c2,#f4bce6)} .hud{padding:8px 12px}.hud p{margin:2px 0;font-size:10px} .flow-panel{border-top:1px solid #90b8c36b;background:linear-gradient(135deg,#262347e6,#142f37d6);padding:7px 7px 8px;border-radius:0 0 10px 10px}.map .flow-title{font:700 10px ui-monospace,monospace;letter-spacing:.06em;color:#b9b5d0;padding:0 0 4px}.map .flow-title.live{color:#fff0ba;text-shadow:0 0 8px #f5d5a0}.map #flowLine{padding:0 0 5px;font-size:9px;line-height:1.4;color:#dfd1ea}.map .meter{padding:0;height:4px}.map #flowTime{background:linear-gradient(90deg,#a9c7ff,#d8aafa,#ffe7aa)}#spinMeter{background:linear-gradient(90deg,#9bc6ff,#edb9ff,#ffe6a7)}#flowStart{border-color:#ffe0a7;background:linear-gradient(135deg,#ffe2b4,#d9bce9);color:#38263e}.hud .liftcue{margin:3px 0!important}.hud .wallmeter{margin:2px 0 3px}@media(max-width:760px){.map{width:110px}.map #flowLine{font-size:8px}.map .flow-title{font-size:9px}.hud{max-width:60%}} </style>
+</head><body><main>
+<header><div><div class="micro">ANGELMECH / Black Sand Cove · Mobility research</div><h1>The Freedom of Movement</h1><p class="sub">216 × 432 m district · 93,312 m² · 3.43× HBL–003 footprint</p></div><div class="micro">HBL–007<br>Reversal &amp; Flow</div></header>
+<div class="layout"><div>
+<section class="stage"><div class="stagebar"><span class="micro">✧ Nacre Coast · Vesper drive</span><div><button id="camera" aria-pressed="false">Camera: Chase</button> <button id="pause" aria-pressed="false">Pause</button> <button id="cinema" aria-pressed="true">FX: On</button> <button id="sound" aria-pressed="true">Sound: Ready</button></div></div>
+<div class="world"><canvas id="view" tabindex="0" aria-label="Hoverboard riding simulation. W accelerate, S brake then reverse, A D steer, Q vertical thrust, F flip, G grab, Shift F halo spin, E magnetic wall latch, Space timed landing brace, hold E to grind magnetic rails, Z 180 degree ground reversal, X 360 degree ground spin."></canvas>
+<div class="hud"><div class="micro" id="zone">Standard deck</div><div class="speed"><span id="speed">0.0</span> <small>km/h</small> <span id="gear" class="gear">N</span></div><p id="state">HOVER · READY</p><p id="reverseCue" class="liftcue">S · BRAKE / REVERSE</p><p id="alt">0.78 m · FIELD 100%</p><p id="liftCue" class="liftcue">Q · VERTICAL THRUST READY</p><p id="haloCue" class="liftcue">SHIFT + F · NEED AIR</p><p id="wallCue" class="liftcue">E · MAGNETIC WALL</p><div class="meter wallmeter"><i id="wallReserve"></i></div><p id="railCue" class="liftcue">E · MAGNETIC RAIL</p><p id="carveCue" class="liftcue">SHIFT + A/D · GAIN SPEED</p><p id="spinCue" class="liftcue">Z / X · GAIN SPEED</p><div class="meter wallmeter"><i id="spinMeter"></i></div><p id="buffCue" class="liftcue">✧ CLEAN TRICK · DRIVE BONUS</p><div class="meter wallmeter"><i id="buffMeter"></i></div><p id="flipCue" class="liftcue">F / G · POP / GRAB</p><p id="landCue" class="liftcue">SPACE · LANDING BRACE</p></div><div class="map"><canvas id="map" width="168" height="220"></canvas><div>GOLD LINK · PINK ROOF · MINT RAIL</div><section class="flow-panel"><div id="flowTitle" class="flow-title">FLOW · READY</div><div id="flowLine">Link moves without stopping</div><div class="meter"><i id="flowTime"></i></div></section></div><div id="trick" class="trick" aria-live="polite"></div></div>
+<div class="stagefoot"><button class="primary" id="reset">↺ Reset ride</button><button id="roofStart">Roof approach</button><button id="hillStart">Hill start</button><button class="primary" id="wallStart">Wall approach</button><button id="landingStart">Landing test</button><button id="exportRun">Export run CSV</button><span class="sub">S brakes, then reverses · W + S locks</span></div>
+<div class="routes" aria-label="Practice routes"><button class="primary" id="flowStart">✧ Flow circuit</button><button class="primary" id="reversalStart">Reversal practice</button><button class="primary" id="speedStart">Longline speedway</button><button class="primary" id="carveStart">Carve practice</button><button id="ridgeStart">Breakwater descent</button><button id="cableStart">Pearl cable</button><button id="promenadeStart">Coral railing</button><button id="moonspireStart">Moonspire roof</button><button id="lanternStart">Lantern roof</button><button id="balconyStart">Neon trim</button><button id="freestyleStart">Freestyle kicker</button><button id="moonwallStart">Moon Basin wall</button></div>
+<div class="touch"><button data-key="a">A ←</button><button data-key="w">W ↑</button><button data-key="s">S ↓ / R</button><button data-key="d">D →</button><button data-key="f">F Flip</button><button data-key="g">G Grab</button><button data-key="hop">Hop</button><button data-key="q">Q Thrust</button><button data-key="overhead">Halo</button><button data-key="shift">Slide</button><button data-key="e">E Latch</button><button data-key="turn180">Z 180°</button><button data-key="turn360">X 360°</button></div>
+<div class="keyset"><div><span class="key">W</span> Propulsion<br><span class="key">Release</span> Inertial coast</div><div><span class="key">A</span><span class="key">D</span> Carve<br><span class="key">S</span> Brake → reverse</div><div><span class="key">Shift + A/D</span> Powerslide<br><span class="key">S + A/D</span> Brake slide<br><span class="key">W + S</span> Polarity lock (no reverse)</div><div><span class="key">F</span> Flip / pop<br><span class="key">G</span> Grab / hold</div><div><span class="key">Q</span> Vertical thrust<br><span class="key">Q</span> at gold lip: corner boost</div><div><span class="key">Shift+F</span> Halo spin<br><span class="key">Space</span> Hop / timed landing</div><div><span class="key">E</span> Hold wall / rail latch<br><span class="key">A / D</span> Wall climb / descend</div><div><span class="key">Z</span> 180° reversal<br><span class="key">X</span> 360° ground spin<br><span class="key">Space</span> when LOCK NOW lights</div><div><span class="key">E + Q</span> Wall / rail vault<br><span class="key">Space</span> when LAND NOW lights</div></div>
+</section>
+<div class="lower"><section class="card"><h2>Live forces</h2><div id="forces"></div><div class="metrics"><div class="metric"><output id="peak">0</output><span>Peak km/h</span></div><div class="metric"><output id="slip">0°</output><span>Slip angle</span></div><div class="metric"><output id="score">0</output><span>Trick points</span></div><div class="metric"><output id="energy">0 kJ</output><span>Kinetic energy</span></div><div class="metric"><output id="brakeDist">—</output><span>Last stop (m)</span></div><div class="metric"><output id="landings">0 / 0</output><span>Clean / attempts</span></div><div class="metric"><output id="roofCount">0</output><span>Roof landings</span></div><div class="metric"><output id="maxAlt">0.8 m</output><span>World elevation</span></div><div class="metric"><output id="wallAngle">0°</output><span>Wall angle</span></div><div class="metric"><output id="wallBest">0°</output><span>Best wall angle</span></div><div class="metric"><output id="wallDist">0 m</output><span>Wall distance</span></div><div class="metric"><output id="grade">—</output><span>Landing grade</span></div><div class="metric"><output id="retention">—</output><span>Momentum retained</span></div><div class="metric"><output id="precision">0</output><span>Precision landings</span></div><div class="metric"><output id="chain">0</output><span>Best trick chain</span></div><div class="metric"><output id="railRides">0</output><span>Rail rides</span></div><div class="metric"><output id="railDistance">0 m</output><span>Rail distance</span></div><div class="metric"><output id="shortcutCount">0 / 2</output><span>Shortcut discoveries</span></div><div class="metric"><output id="slideCount">0</output><span>Slides initiated</span></div><div class="metric"><output id="slideBest">0°</output><span>Peak slide angle</span></div><div class="metric"><output id="slideExit">—</output><span>Exit / entry speed</span></div><div class="metric"><output id="counterCount">0</output><span>Countersteers</span></div><div class="metric"><output id="buffCount">0</output><span>Clean-trick buffs</span></div><div class="metric"><output id="spinCount">0</output><span>Clean ground spins</span></div><div class="metric"><output id="spinRetention">—</output><span>Spin speed retained</span></div><div class="metric"><output id="spinPerfect">0</output><span>Perfect spin locks</span></div><div class="metric"><output id="flowCount">0</output><span>Current flow stages</span></div><div class="metric"><output id="flowBest">0</output><span>Longest flow line</span></div><div class="metric"><output id="flowLinks">0</output><span>Unique links earned</span></div></div></section>
+<section class="card"><h2>Dynamics trace · last 12 s</h2><canvas class="graph" id="trace" width="600" height="150"></canvas><div class="legend"><span><i style="background:#a3f4df"></i>Speed 0–240 km/h</span><span><i style="background:#eeacd5"></i>Field 0–3600 N</span></div><p class="description" id="traceText">Ride and change tuning to compare speed, braking, and field response.</p><div class="labelrow"><span class="tag">TEST ZONES</span></div><p class="description"><b style="color:#a3f4df">Mint</b> high-grip magnetic rail · <b style="color:#c1a9eb">Violet</b> low-grip drift deck · <b style="color:#f7c6a3">Peach</b> launch ramp · gold timing lip · pink rooftop · blue-grey downhill ridges · <b style="color:#91f7e4">teal</b> magnetic facade · <b style="color:#f5dd9f">cream</b> precision pads · glowing thin lines are rideable magnetic rails.</p></section></div>
+<section class="card guide"><h2>Trick choreography</h2><table><thead><tr><th>Direction</th><th>F · Flip</th><th>G · Grab</th></tr></thead><tbody><tr><td>Neutral</td><td>Kickflip</td><td>Indy</td></tr><tr><td>W</td><td>Frontflip</td><td>Nose</td></tr><tr><td>S</td><td>Backflip</td><td>Tail</td></tr><tr><td>A</td><td>Heel flip</td><td>Left rail</td></tr><tr><td>D</td><td>360 shuvit</td><td>Right rail</td></tr></tbody></table><p class="description">F and G pop off the deck automatically if grounded. Use Space for a separate hop. Hold G to extend a grab; chain another flip after the previous rotation finishes. Combine distinct flips, grabs and Halo Spin before touchdown to increase the combo multiplier. A/D takes priority over W/S when choosing tricks. An unfinished flip causes a rough landing and momentum loss. <b>Shift + F</b> lifts and spins the deck twice above Fiji’s head, then returns it to her feet. Wait for HALO READY in midair. Hold Q for a stronger jump; the capacitor recharges only after landing.</p><p class="description"><b>Ground spins:</b> choose Reversal practice, hold W until Z / X READY lights. Tap Z (180°) to turn back or X (360°) to rotate while continuing in the original direction. Hold A/D at initiation for left/right. Tap Space at LOCK NOW to earn a perfect spin and stronger drive bonus. S, Q, F or G interrupt a spin; a short cooldown prevents immediate retriggers.<br><br><b>Freedom of Movement:</b> choose Flow circuit and hold W + E without steering to follow the Vesper wall, gold transfer spine, Tideglass rooftop, lavender transfer bridge and Moonspire Overlook. Release E to drop out of the route; brake or carve once you land. For a six-stage line, begin with W only. When SLIDE READY lights, briefly hold Shift + D, then release Shift/D and hold W + E. Link carves, spins, wall rides, grinds, vaults and clean trick landings without stopping. Keep E held for compatible airborne rail/wall transfers; Q vaults. A soft aligned transfer keeps up to 98% of speed. <br><br><b>Carving route:</b> select Carve practice, accelerate until SHIFT + A/D lights, and hold W + Shift + A/D to slide under propulsion. Release Shift and steer opposite the turn when the countersteer cue lights. Use S + A/D for a slower brake slide. <b>Clean-trick buff:</b> finish a trick and land cleanly to gain +26% W thrust for 2.5 seconds; a perfect or precision landing earns +42% for 3.125 seconds. The buff does not push without W. <br><br><b>Wall route:</b> choose Wall approach; hold W + E until the board latches. The field gently guides Fiji into the curve and climbs automatically with W. D climbs more quickly on the right facade, A descends (reversed on the left facade). Keep E held; Q vaults away, or release E to coast into the air. The field depletes and releases automatically at low speed or the end of the facade. <b>Landing test:</b> start with rolling momentum, hold Q, chain F/G tricks, then tap Space when LAND NOW illuminates. Hit the cream pad for a precision bonus. <br><br><b>Reverse:</b> hold S to brake. After a brief stationary delay, keep holding S to reverse. W+S locks position without shifting into reverse. W changes back to forward. <br><br><b>Rail route:</b> select Pearl cable or Coral railing, then hold W + E. E NOW illuminates near an eligible rail; keep E held to travel along the rail, W supplies thrust, S brakes and Q vaults off into a trick. Neon trim begins on the Lantern rooftop. Explore beyond Moonspire terrace and along the Lantern balcony to discover two alternate routes. <br><br><b>Rooftop route:</b> select Roof approach, hold W down the center, then press and hold Q when the gold strip lights and Q NOW appears. Use S or W+S to stop on the roof. Hill start places Fiji on a descending ridge; test coasting versus W.</p></section></div>
+<aside class="side"><h2>Ride profile</h2><div class="presets" id="presets"><button data-preset="coast" aria-pressed="true">Coastal cruiser</button><button data-preset="surf">Tidal surf</button><button data-preset="precision">Magnetic precision</button><button data-preset="trick">Aerial freestyle</button></div><p class="desc">Change the settings live; reset the ride when comparing two profiles from the same starting position.</p>
+<details class="cine-settings" open><summary>Cinematic &amp; audio</summary><div class="slider"><label for="fxIntensity">Chromatic wake <output id="fxIntensityValue">100%</output></label><input type="range" id="fxIntensity" min="0" max="1.6" step=".05" value="1"></div><div class="slider"><label for="fxLength">Trail persistence <output id="fxLengthValue">0.95 s</output></label><input type="range" id="fxLength" min=".3" max="1.8" step=".05" value=".95"></div><div class="slider"><label for="fxSparks">Magnetic sparks <output id="fxSparksValue">100%</output></label><input type="range" id="fxSparks" min="0" max="1.6" step=".05" value="1"></div><div class="slider"><label for="fxCamera">Camera motion <output id="fxCameraValue">90%</output></label><input type="range" id="fxCamera" min="0" max="1" step=".05" value=".9"></div><div class="slider"><label for="fxVolume">Sound volume <output id="fxVolumeValue">75%</output></label><input type="range" id="fxVolume" min="0" max="1" step=".05" value=".75"></div><p class="desc">Sound activates after a key or click. FX are independent of board physics. Turn camera motion down if preferred.</p></details><div id="settings"></div><button id="export" class="primary wide">Export tuning JSON</button><label class="desc" for="import">Import saved tuning JSON</label><input id="import" type="file" accept=".json,application/json" style="width:100%;font-size:11px"><div class="toast" id="notice" aria-live="polite"></div><button class="wide" id="defaults">Restore baseline</button><p class="desc">Game-feel simulation, not a physical design for an actual magnetic vehicle. Parameters are proposed and intentionally adjustable.</p></aside></div>
+</main><script>
+/* ANGELMECH / HOVERBOARD DYNAMICS 007
+   DOM-free game-feel model. SI-like units, +Y up, +Z forward at yaw 0.
+   Not a real magnetic levitation engineering model. */
+(function(root,factory){
+  const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.HoverboardPhysics=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  const C=(n,a,b)=>Math.max(a,Math.min(b,n)), lerp=(a,b,t)=>a+(b-a)*t, TAU=Math.PI*2;
+  const defaults=Object.freeze({mass:76,thrust:720,topSpeed:40,drag:0.13,brakeForce:1150,lockForce:2200,turnRate:2.6,grip:4.6,carveGrip:0.72,hoverHeight:0.78,spring:2450,damping:0.82,fieldRange:1.5,hopSpeed:7.1,airControl:0.35,flipTime:0.68,gravity:9.81,boostSpeed:7.8,boostAccel:16,boostDuration:.34,cornerBonus:3.5,cornerMinSpeed:8,cornerGrace:.15,slopeGain:1.15,overheadTime:1.05,overheadMinHeight:2.4,wallMinSpeed:5.5,wallClimbAccel:17,wallHoldTime:3.0,wallFieldG:5.6,wallPopSpeed:6.5,wallCaptureRange:4.4,wallCaptureAccel:12,wallAutoClimb:.58,landingWindow:.39,perfectRetention:1,cleanRetention:.91,hardRetention:.72,railMinSpeed:5,railReach:1.18,railDrag:.048,railPopSpeed:8.6,railThrust:.78,reverseSpeed:6.5,reverseThrust:.48,reverseDelay:.08,reverseStopSpeed:.16,driftMinSpeed:8,driftTurnGain:1.65,driftBrakeFactor:.38,driftMaxAngle:1.05,driftRecover:4.8,counterGrip:1.45,driftMomentum:.65,trickBuffTime:2.5,trickBuffPower:.26,perfectBuffPower:.42,spinMinSpeed:7.5,spin180Time:.88,spin360Time:1.08,spinDrag:.12,spinLockWindow:.27,spinCooldown:.75,transferReach:2.1,transferRedirect:.65,transferLandingRetention:.98,airWallReach:1.55,flowWindow:4.0});
+  const presets=Object.freeze({
+    coast:{...defaults},
+    surf:{...defaults,thrust:610,topSpeed:42,drag:0.075,grip:2.1,carveGrip:0.36,turnRate:2.15,brakeForce:900,hoverHeight:0.96,spring:1900,damping:0.64},
+    precision:{...defaults,thrust:670,topSpeed:31,drag:.22,grip:8.2,carveGrip:1.25,turnRate:3.4,brakeForce:1650,lockForce:3000,spring:3200,damping:1.03},
+    trick:{...defaults,thrust:780,topSpeed:44,grip:3.5,hopSpeed:8.6,airControl:.58,flipTime:.57,hoverHeight:.85}
+  });
+  const FLIPS={neutral:{name:'Kickflip',axis:'roll',angle:TAU},w:{name:'Frontflip',axis:'pitch',angle:TAU},s:{name:'Backflip',axis:'pitch',angle:-TAU},a:{name:'Heel flip',axis:'roll',angle:-TAU},d:{name:'360 shuvit',axis:'yaw',angle:TAU}};
+  const GRABS={neutral:'Indy grab',w:'Nose grab',s:'Tail grab',a:'Left rail grab',d:'Right rail grab'};
+  const direction=i=>i.a?'a':i.d?'d':i.w&&!i.s?'w':i.s&&!i.w?'s':'neutral';
+  const flat=()=>({height:0,magnet:1,grip:1,name:'Standard deck'});
+  function terrainAt(fn,x,z,s){
+    let t=fn(x,z,s)||{},base=Number.isFinite(t.height)?t.height:0,roof=Number.isFinite(t.roofHeight)?t.roofHeight:null;
+    const elevated=roof!==null&&s&&s.y>=roof+.12;
+    return {height:elevated?roof:base,base,roof,roofActive:!!elevated,solidRoof:t.solidRoof!==false,
+      magnet:C(t.magnet??1,0,2),grip:C(t.grip??1,0,3),name:elevated?(t.roofName||'Rooftop'):t.name||'Deck',
+      slopeX:elevated?0:(Number.isFinite(t.slopeX)?t.slopeX:0),slopeZ:elevated?0:(Number.isFinite(t.slopeZ)?t.slopeZ:0),
+      launch:!!t.launch,launchDirection:t.launchDirection||null,wall:t.wall||null,rails:t.rails||[],roofId:t.roofId||null,shortcutId:t.shortcutId||null,landingTarget:elevated?(t.roofTarget||null):(t.landingTarget||null)};
+  }
+  const smooth=t=>{t=C(t,0,1);return t*t*(3-2*t);};
+  function trickReady(s,p,t){
+    const clearance=Math.max(0,s.y-t.height-p.hoverHeight);
+    const remaining=(s.vy+Math.sqrt(s.vy*s.vy+2*p.gravity*clearance))/p.gravity;
+    return s.airborne&&s.airTime>=.20&&clearance>=p.overheadMinHeight&&remaining>=p.overheadTime+.09&&(!s.flip||s.flip.progress>=1)&&!s.overhead&&!s.haloUsed;
+  }
+  function createState(params=defaults,position={}){
+    return {x:position.x??0,z:position.z??-28,y:position.y??params.hoverHeight,vx:0,vz:0,vy:0,yaw:position.yaw??0,lean:0,pitch:0,roll:0,
+      speed:0,forwardSpeed:0,groundSpin:null,groundSpinYaw:0,spinCooldown:0,spinCount:0,spinPerfect:0,spinAt:-100,spinGrade:"",spinRetention:0,spinName:"",spinDirection:1,spinDeniedAt:-100,flowTags:[],flowBest:0,flowLastAt:-100,flowTotal:0,flowLast:"",flowActive:false,flowStartSpeed:0,flowRetention:0,railExitId:null,slip:0,reverse:false,reverseHold:0,reverseAt:-100,driftBlend:0,slideActive:false,slidePhase:"",slideCount:0,slideDistance:0,slideBest:0,slideEntrySpeed:0,slideExitRetention:0,slideTime:0,counterCount:0,counterActive:false,buffUntil:-100,buffPower:0,buffAt:-100,buffCount:0,wallGuiding:false,grounded:true,airborne:false,airTime:0,airLock:0,flip:null,grab:null,spin:0,trickYaw:0,grabPose:0,overhead:null,overheadLift:0,overheadYaw:0,qUsed:false,burn:0,cornerAt:-100,lastBoostAt:-100,lastBoost:"",roofLandings:0,roofAt:-100,onRoof:false,roofBlockedAt:-100,overheadDeniedAt:-100,wall:null,wallTilt:0,wallHeading:0,wallCharge:1,wallAt:-100,wallExitAt:-100,wallExitReason:"",wallCooldown:0,wallRides:0,wallBestAngle:0,wallDistance:0,haloUsed:false,braceAt:-100,landingGrade:"",landingRetention:0,precisionLandings:0,perfectLandings:0,maxChain:0,lastChain:0,landingReady:false,
+      rail:null,railRides:0,railDistance:0,railAt:-100,railExitAt:-100,railExitReason:"",railCooldown:0,shortcuts:[],time:0,score:0,combo:[],attempts:0,landed:0,rough:0,lastTrick:'',lastLanding:'',landingAt:-100,previous:{},events:[],
+      telemetry:{thrust:0,brake:0,magnetic:params.mass*params.gravity,lateral:0,accel:0,hoverError:0,zone:'Standard deck',mode:'Hover',magnet:1,kinetic:0}};
+  }
+  function hop(s,p){
+    if(!s.grounded)return false;s.vy=Math.max(s.vy,p.hopSpeed);s.airLock=.22;s.grounded=false;s.airborne=true;s.airTime=0;s.combo=[];s.events.push({type:'takeoff'});return true;
+  }
+  function landingCue(s,p,t){
+    const clearance=Math.max(0,s.y-t.height-p.hoverHeight-.32);
+    const vy=s.vy-(s.vx*t.slopeX+s.vz*t.slopeZ);
+    const eta=(vy+Math.sqrt(vy*vy+2*p.gravity*clearance))/p.gravity;
+    return s.airborne&&s.airTime>.18&&vy<-.8&&eta<=p.landingWindow;
+  }
+  const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  function grantBuff(s,p,perfect){
+    const power=perfect?p.perfectBuffPower:p.trickBuffPower,duration=p.trickBuffTime*(perfect?1.25:1);
+    s.buffPower=Math.max(s.buffUntil>s.time?s.buffPower:0,power);s.buffUntil=Math.max(s.buffUntil,s.time+duration);s.buffAt=s.time;s.buffCount++;
+    s.events.push({type:'trick-buff',power:s.buffPower,duration,perfect});
+  }
+  function spinReady(s,p){
+    return s.grounded&&!s.airborne&&!s.wall&&!s.rail&&!s.reverse&&!s.groundSpin&&s.spinCooldown<=0&&s.speed>=p.spinMinSpeed&&s.forwardSpeed>=1;
+  }
+  function startSpin(s,i,p,degrees){
+    const sign=i.a&&!i.d?-1:i.d&&!i.a?1:s.spinDirection;
+    const travel=Math.atan2(s.vx,s.vz);
+    s.groundSpin={degrees,sign,progress:0,duration:(degrees===180?p.spin180Time:p.spin360Time)*(degrees===180?1+Math.max(0,s.speed-12)*.018:1),entrySpeed:s.speed,travel,initialYaw:s.yaw,offset:wrap(s.yaw-travel),locked:false};
+    s.spinDirection=sign;s.spinName=degrees===180?'Nacre Reversal':'Pearl Pirouette';
+    s.driftBlend=0;s.slideActive=false;s.slidePhase='';s.counterActive=false;
+    s.events.push({type:'spin-enter',degrees,sign});
+  }
+  function finishSpin(s,p,interrupted=false){
+    if(!s.groundSpin)return;
+    const spin=s.groundSpin,ratio=spin.entrySpeed?Math.hypot(s.vx,s.vz)/spin.entrySpeed:0;
+    s.spinCooldown=p.spinCooldown;s.spinAt=s.time;s.spinRetention=ratio;
+    s.groundSpin=null;s.groundSpinYaw=interrupted?wrap(s.groundSpinYaw):0;
+    if(interrupted||ratio<.72){s.spinGrade='RELEASED';s.events.push({type:'spin-exit',degrees:spin.degrees,clean:false,retention:ratio});return;}
+    s.spinGrade=spin.locked?'PERFECT':'CLEAN';s.spinCount++;if(spin.locked)s.spinPerfect++;
+    s.score+=(spin.degrees===180?160:220)+(spin.locked?100:0);
+    grantBuff(s,p,spin.locked);
+    s.events.push({type:'spin-exit',degrees:spin.degrees,clean:true,perfect:spin.locked,retention:ratio});
+  }
+  function endAir(s,p,t,impact){
+    const flipOK=(!s.flip||s.flip.progress>=.97)&&(!s.overhead||s.overhead.progress>=.97);
+    const heading=Math.abs(Math.atan2(s.vx*Math.cos(s.yaw)-s.vz*Math.sin(s.yaw),Math.max(.25,s.vx*Math.sin(s.yaw)+s.vz*Math.cos(s.yaw))));
+    const timed=s.time-s.braceAt<=p.landingWindow+.22;
+    const target=!!t.landingTarget;
+    const clean=flipOK&&heading<1.05;
+    const perfect=clean&&timed&&heading<.45;
+    const hard=!clean||(!timed&&impact>11);
+    const gentleTransfer=clean&&!hard&&heading<.45&&impact<4&&(s.time-s.railExitAt<1.2||s.time-s.wallExitAt<1.2);
+    const retention=!clean?.53:perfect?p.perfectRetention:hard?p.hardRetention:gentleTransfer?Math.max(p.cleanRetention,p.transferLandingRetention):p.cleanRetention;
+    s.vx*=retention;s.vz*=retention;s.landingRetention=retention;
+    s.landingGrade=!clean?'ROUGH':perfect&&target?'PRECISION':perfect?'PERFECT':hard?'HARD':'CLEAN';
+    if(perfect)s.perfectLandings++;
+    if(perfect&&target)s.precisionLandings++;
+    s.lastChain=s.combo.length;s.maxChain=Math.max(s.maxChain,s.lastChain);
+    const kinds=new Set(s.combo.map(v=>v.name)),mult=1+Math.min(.75,Math.max(0,kinds.size-1)*.15);
+    const raw=s.combo.reduce((a,b)=>a+(b.kind==='overhead'?400:(b.kind==='wall'||b.kind==='rail')?b.points:b.kind==='flip'?150:60+Math.round((b.hold||0)*70)),0);
+    const bonus=(perfect&&target?200:perfect?100:0),points=clean?Math.round(raw*mult)+bonus:0;
+    if(s.combo.length){s.attempts++;if(clean)s.landed++;else s.rough++;}
+    s.score+=points;
+    if(clean&&!hard&&s.combo.length&&raw>0)grantBuff(s,p,perfect);
+    s.lastTrick=s.combo.length?s.combo.map(v=>v.name).join(' + '):'Landing';
+    s.lastLanding=s.landingGrade+' · '+Math.round(retention*100)+'% momentum'+(points?' · +'+points:'');
+    s.landingAt=s.time;s.events.push({type:'landing',clean,points,tricks:s.combo.map(v=>v.name),grade:s.landingGrade,retention,target:t.landingTarget||null,impact,chain:kinds.size,multiplier:mult});
+    s.flip=null;s.grab=null;s.combo=[];s.airTime=0;s.airborne=false;s.roll=0;s.pitch=0;s.spin=0;s.trickYaw=0;s.overhead=null;s.overheadLift=0;s.overheadYaw=0;s.haloUsed=false;s.qUsed=false;s.burn=0;s.braceAt=-100;
+  }
+  // Parametric quarter-pipe + vertical facade, facing the lane. Arc coordinate u is
+  // measured along the board centerline; a signed normal gives consistent hover clearance.
+  function wallPose(w,u,h){
+    const r=Math.max(1,w.radius-h),arc=r*Math.PI/2,side=w.side||1,a=C(u/r,0,Math.PI/2),v=Math.max(0,u-arc);
+    return {x:w.x0+side*r*Math.sin(a),y:w.radius-r*Math.cos(a)+v,angle:a,side,
+      tangent:[side*Math.cos(a),Math.sin(a),0],normal:[-side*Math.sin(a),Math.cos(a),0],maxU:arc+(w.verticalHeight||0),r};
+  }
+  function airWallCandidate(s,p,w){
+    if(!w||!s.airborne||s.wall||s.rail||s.wallCooldown>0||s.wallCharge<.65||s.speed<p.wallMinSpeed||s.overhead||s.flip&&s.flip.progress<.97)return null;
+    if(s.z<w.z0||s.z>w.z1-1||Math.abs(s.vz)<p.wallMinSpeed*.7)return null;
+    const side=w.side||1,r=Math.max(1,w.radius-p.hoverHeight),a=C(Math.atan2((s.x-w.x0)*side,w.radius-s.y),0,Math.PI/2);
+    const u=r*a+(a>=Math.PI/2-.001?C(s.y-w.radius,0,w.verticalHeight||0):0);
+    const pose=wallPose(w,u,p.hoverHeight),dist=Math.hypot(s.x-pose.x,s.y-pose.y);
+    const away=s.vx*pose.normal[0]+s.vy*pose.normal[1];
+    const offset=(s.x-pose.x)*pose.normal[0]+(s.y-pose.y)*pose.normal[1];
+    if(dist>p.airWallReach||offset< -p.hoverHeight*.8||away>4.5||s.y<p.hoverHeight-.1)return null;
+    return {u,pose,dist};
+  }
+  function wallReady(s,p,w){
+    if(airWallCandidate(s,p,w))return true;
+    if(!w||s.wall||s.rail||!s.grounded||s.airborne||s.reverse||s.wallCooldown>0||s.wallCharge<.65||s.speed<p.wallMinSpeed)return false;
+    const side=w.side||1,d=(s.x-w.x0)*side;
+    return s.z>=w.z0&&s.z<=w.z1-1&&d>=-p.wallCaptureRange&&d<=.85&&side*s.vx> -1.5&&Math.abs(s.vz)>2.4;
+  }
+  function beginWall(s,p,w,air=null){
+    const side=w.side||1,r=Math.max(1,w.radius-p.hoverHeight),d=C((s.x-w.x0)*side,0,r*.2);
+    const u=air?air.u:r*Math.asin(d/r),pose=wallPose(w,u,p.hoverHeight);
+    s.wall={surface:w,u,vu:air?side*s.vx*Math.cos(pose.angle)+s.vy*Math.sin(pose.angle):Math.max(0,side*s.vx*Math.cos(pose.angle)+s.vy*Math.sin(pose.angle)),vz:s.vz,time:0,distance:0,maxAngle:pose.angle};
+    const fromAir=s.airborne;if(s.groundSpin)finishSpin(s,p,true);s.groundSpinYaw=0;s.wallAt=s.time;s.wallRides++;s.wallGuiding=false;s.driftBlend=0;s.slideActive=false;s.slidePhase="";s.airborne=false;s.grounded=false;s.onRoof=false;s.airTime=0;s.burn=0;if(!fromAir)s.combo=[];s.flip=null;s.grab=null;s.overhead=null;s.overheadLift=0;s.overheadYaw=0;s.roll=0;s.spin=0;s.trickYaw=0;s.x=pose.x;s.y=pose.y;
+    s.events.push({type:'wall-enter',id:w.id,transfer:fromAir});
+  }
+  function leaveWall(s,p,reason,pop=false){
+    const w=s.wall,pose=wallPose(w.surface,w.u,p.hoverHeight),[tx,ty]=pose.tangent,[nx,ny]=pose.normal,kick=pop?p.wallPopSpeed:2.7;
+    s.vx=tx*w.vu+nx*kick;s.vy=ty*w.vu+ny*kick+(pop?3.5:0);s.vz=w.vz;
+    // A release always moves away from the face, even when the rider was climbing.
+    s.vx=pose.side*Math.min(-1.8,s.vx*pose.side);
+    s.yaw=Math.atan2(s.vx,s.vz);s.wallTilt=pose.side*pose.angle;s.wallHeading=s.yaw;
+    s.wallBestAngle=Math.max(s.wallBestAngle,w.maxAngle*180/Math.PI);s.wallDistance+=w.distance;
+    if(w.time>=.45&&w.maxAngle>=Math.PI/6)s.combo.push({kind:'wall',name:'Magnetic wall ride',points:Math.round(100+120*w.time+70*w.maxAngle)});
+    s.wall=null;s.wallExitAt=s.time;s.wallExitReason=reason;s.wallCooldown=.55;s.grounded=false;s.airborne=true;s.airTime=0;s.airLock=.22;
+    if(pop){s.qUsed=true;s.lastBoostAt=s.time;s.lastBoost='Wall vault';}
+    s.events.push({type:'wall-exit',reason,pop,angle:pose.angle,distance:w.distance});
+    s.events.push({type:'takeoff'});
+  }
+  function stepWall(s,i,dt,p){
+    const w=s.wall,wall=w.surface,pose=wallPose(wall,w.u,p.hoverHeight),side=pose.side;
+    const speed=Math.hypot(w.vu,w.vz),pop=i.q&&!s.previous.q;
+    const lock=i.w&&i.s,brake=i.s,steer=(i.d?1:0)-(i.a?1:0),climb=side*steer;
+    const normalDemand=p.gravity*(.55+Math.cos(pose.angle))+(w.u<pose.r*Math.PI/2?w.vu*w.vu/pose.r:0);
+    if(pop||!i.e||s.wallCharge<=0||speed<p.wallMinSpeed*.65||normalDemand>p.gravity*p.wallFieldG){
+      leaveWall(s,p,pop?'Vault':!i.e?'Field released':s.wallCharge<=0?'Field depleted':speed<p.wallMinSpeed*.65?'Low momentum':'Field overload',pop);
+      s.previous={...i};return;
+    }
+    // Downhill gravity acts along the cross-section; W drives along the facade.
+    const thrust=i.w&&!lock?p.thrust*Math.max(0,1-(Math.abs(w.vz)/p.topSpeed)**3):0;
+    const climbCommand=steer?climb:i.w?p.wallAutoClimb:0;
+    w.vu+=(climbCommand*p.wallClimbAccel-p.gravity*Math.sin(pose.angle)-w.vu*.38)*dt;
+    w.vz+=Math.sign(w.vz||1)*thrust/p.mass*dt;
+    const brakeForce=lock?p.lockForce:brake?p.brakeForce:0,mag=Math.hypot(w.vu,w.vz);
+    const d=mag?Math.min(1,brakeForce/p.mass*dt/mag):0,drag=Math.exp(-p.drag*dt);
+    w.vu*=drag*(1-d);w.vz*=drag*(1-d);
+    w.u+=w.vu*dt;s.z+=w.vz*dt;w.time+=dt;w.distance+=Math.hypot(w.vu,w.vz)*dt;
+    const drain=dt/p.wallHoldTime*(.72+.28*C(normalDemand/(p.gravity*p.wallFieldG),0,1));
+    s.wallCharge=C(s.wallCharge-drain,0,1);
+    w.u=C(w.u,0,pose.maxU);if(w.u>=pose.maxU)w.vu=Math.min(w.vu,0);
+    const next=wallPose(wall,w.u,p.hoverHeight);w.maxAngle=Math.max(w.maxAngle,next.angle);
+    s.x=next.x;s.y=next.y;s.vx=next.tangent[0]*w.vu;s.vy=next.tangent[1]*w.vu;s.vz=w.vz;
+    s.wallTilt=side*next.angle;s.wallHeading=Math.atan2(side*w.vu,w.vz);s.yaw=Math.atan2(s.vx,s.vz);
+    s.speed=Math.hypot(w.vu,w.vz);s.forwardSpeed=s.speed;s.slip=0;s.pitch=0;s.lean=0;s.roll=0;s.spin=0;s.trickYaw=0;
+    s.wallBestAngle=Math.max(s.wallBestAngle,w.maxAngle*180/Math.PI);
+    s.telemetry={boost:0,cornerReady:false,overheadReady:false,slopeAccel:p.gravity*Math.sin(next.angle),thrust,brake:brakeForce,magnetic:p.mass*normalDemand,lateral:0,accel:(s.speed-speed)/dt,hoverError:0,zone:wall.name||'Magnetic facade',mode:'Wall ride',magnet:1,kinetic:.5*p.mass*s.speed*s.speed,wallReady:false,landingReady:false,wallAngle:next.angle*180/Math.PI,wallCharge:s.wallCharge,wallLoad:normalDemand/p.gravity};
+    if(s.z<wall.z0||s.z>wall.z1||w.u<=0&&w.vu<0)leaveWall(s,p,s.z<wall.z0||s.z>wall.z1?'Facade end':'Return to deck');
+    s.previous={...i};
+  }
+  // Prevent crossing the facade from its lane side while not latched. The curve
+  // is a one-sided analytic boundary; real scenes should use swept mesh collision.
+  function wallLimit(w,y){
+    const r=w.radius,yy=C(y,0,r);
+    return w.x0+(w.side||1)*Math.sqrt(Math.max(0,r*r-(r-yy)*(r-yy)));
+  }
+
+
+  // Rail paths are prepared once from the authored polyline. The physics core
+  // projects the rider onto the nearest admissible segment, then integrates
+  // signed arc distance instead of teleporting between waypoints.
+  const railCache=new WeakMap();
+  function railGeometry(r){
+    if(railCache.has(r))return railCache.get(r);
+    const segments=[];let length=0;
+    for(let j=0;j<r.points.length-1;j++){
+      const a=r.points[j],b=r.points[j+1],d=b.map((v,k)=>v-a[k]),len=Math.hypot(...d);
+      if(len<1e-7)continue;segments.push({a,b,len,start:length,tangent:d.map(v=>v/len)});length+=len;
+    }
+    const geo={segments,length};railCache.set(r,geo);return geo;
+  }
+  function railPose(r,u){
+    const g=railGeometry(r);if(!g.length)return null;
+    u=C(u,0,g.length);const seg=g.segments.find(v=>u<=v.start+v.len)||g.segments.at(-1);
+    const d=C(u-seg.start,0,seg.len),point=seg.a.map((v,j)=>v+seg.tangent[j]*d);
+    return {point,tangent:seg.tangent,length:g.length,u};
+  }
+  function railCandidate(s,p,rails){
+    if(s.rail||s.wall||s.speed<p.railMinSpeed||s.overhead||s.flip&&s.flip.progress<.97)return null;
+    let best=null;
+    for(const r of rails){
+      if(s.railCooldown>(r.id===s.railExitId?0:.53))continue;
+      const g=railGeometry(r);for(const seg of g.segments){
+        // Compare against rail top + board clearance, in 3 dimensions.
+        const d=[s.x-seg.a[0],s.y-.32-seg.a[1],s.z-seg.a[2]],u=C(d.reduce((n,v,j)=>n+v*seg.tangent[j],0),0,seg.len);
+        const dist=Math.hypot(...d.map((v,j)=>v-u*seg.tangent[j]));
+        const along=s.vx*seg.tangent[0]+s.vy*seg.tangent[1]+s.vz*seg.tangent[2];
+        const transfer=s.airborne&&(s.time-s.wallExitAt<2.5||s.time-s.railExitAt<2.5||s.airTime>.1),reach=transfer?p.transferReach:p.railReach;
+        if(dist<=reach&&Math.abs(along)>=p.railMinSpeed*.86&&Math.abs(along)>=s.speed*.65&&(!best||dist<best.dist)){
+          const mag=Math.hypot(s.vx,s.vy,s.vz);
+          best={rail:r,u:seg.start+u,along:transfer?Math.sign(along)*lerp(Math.abs(along),mag,p.transferRedirect):along,dist,transfer};
+        }
+      }
+    }
+    return best;
+  }
+  function beginRail(s,p,c){
+    const pose=railPose(c.rail,c.u);
+    s.rail={surface:c.rail,u:c.u,v:c.along,time:0,distance:0};
+    if(s.groundSpin)finishSpin(s,p,true);s.groundSpinYaw=0;s.railAt=s.time;s.railRides++;s.airborne=false;s.grounded=false;s.onRoof=false;s.airTime=0;s.burn=0;s.flip=null;s.grab=null;s.overhead=null;s.roll=0;s.spin=0;s.trickYaw=0;s.overheadLift=0;s.overheadYaw=0;s.wallTilt=0;
+    s.x=pose.point[0];s.y=pose.point[1]+.32;s.z=pose.point[2];
+    s.events.push({type:'rail-enter',id:c.rail.id,distance:c.dist,transfer:c.transfer});
+  }
+  function leaveRail(s,p,reason,pop=false){
+    const r=s.rail,pose=railPose(r.surface,r.u),t=pose.tangent;
+    s.vx=t[0]*r.v;s.vy=t[1]*r.v;s.vz=t[2]*r.v;
+    // A vault retains tangential speed and adds vertical pop; a soft release
+    // falls naturally. Re-capture is cooled down, so no repeated free boost.
+    if(pop)s.vy=Math.max(s.vy,p.railPopSpeed);
+    s.yaw=Math.atan2(s.vx,s.vz);
+    if(r.distance>=5)s.combo.push({kind:'rail',name:'Grind · '+r.surface.name,points:Math.round(75+r.distance*3)});
+    s.railDistance+=r.distance;s.railExitId=r.surface.id;s.railExitAt=s.time;s.railExitReason=reason;
+    s.rail=null;s.railCooldown=.65;s.airborne=true;s.grounded=false;s.airTime=0;s.airLock=.18;
+    if(pop){s.qUsed=true;s.lastBoostAt=s.time;s.lastBoost='Rail vault';}
+    s.events.push({type:'rail-exit',id:r.surface.id,reason,pop,distance:r.distance});
+    s.events.push({type:'takeoff'});
+  }
+  function stepRail(s,i,dt,p){
+    const r=s.rail,pose=railPose(r.surface,r.u),t=pose.tangent,pop=i.q&&!s.previous.q,lock=i.w&&i.s,brake=i.s,speed=Math.abs(r.v);
+    if(pop||!i.e||speed<p.railMinSpeed*.55){leaveRail(s,p,pop?'Vault':!i.e?'Latch released':'Low momentum',pop);s.previous={...i};return;}
+    const sign=Math.sign(r.v)||1,thrust=i.w&&!lock?p.thrust*p.railThrust*Math.max(0,1-(speed/p.topSpeed)**3):0,force=lock?p.lockForce:brake?p.brakeForce:0;
+    r.v+=(sign*thrust/p.mass-p.gravity*t[1])*dt;
+    r.v=Math.sign(r.v)*Math.max(0,Math.abs(r.v)-force/p.mass*dt)*Math.exp(-p.railDrag*dt);
+    const old=r.u;r.u=C(r.u+r.v*dt,0,pose.length);r.distance+=Math.abs(r.u-old);r.time+=dt;
+    const n=railPose(r.surface,r.u),q=n.point;
+    s.x=q[0];s.y=q[1]+.32;s.z=q[2];s.vx=n.tangent[0]*r.v;s.vy=n.tangent[1]*r.v;s.vz=n.tangent[2]*r.v;
+    s.yaw=Math.atan2(s.vx,s.vz);s.speed=Math.abs(r.v);s.forwardSpeed=s.speed;s.slip=0;s.pitch=Math.atan2(s.vy,Math.hypot(s.vx,s.vz));s.lean=0;s.roll=0;s.spin=0;s.trickYaw=0;
+    s.telemetry={boost:0,cornerReady:false,overheadReady:false,slopeAccel:-p.gravity*t[1]*sign,thrust,brake:force,magnetic:p.mass*p.gravity,lateral:0,accel:(s.speed-speed)/dt,hoverError:0,zone:r.surface.name,mode:'Magnetic grind',magnet:1,kinetic:.5*p.mass*s.speed*s.speed,wallReady:false,landingReady:false,wallAngle:0,wallCharge:s.wallCharge,wallLoad:0,railReady:false,railActive:true};
+    const sh=r.surface.shortcut;if(sh&&s.z>=sh.z0&&s.z<=sh.z1&&!s.shortcuts.includes(sh.id)){s.shortcuts.push(sh.id);s.events.push({type:"shortcut",id:sh.id});}
+    if(r.u<=1e-5&&r.v<0||r.u>=pose.length-1e-5&&r.v>0)leaveRail(s,p,'Rail end',false);
+    s.previous={...i};
+  }
+
+  function simulateStep(s,i,dt,p=defaults,terrain=flat){
+    dt=C(dt,0,1/60);if(!dt)return s;
+    s.time+=dt;if(!s.groundSpin)s.groundSpinYaw*=Math.exp(-16*dt);s.spinCooldown=Math.max(0,s.spinCooldown-dt);const t=terrainAt(terrain,s.x,s.z,s),speed=Math.hypot(s.vx,s.vz),prevGround=s.grounded;
+    if(s.wall){s.reverse=false;s.reverseHold=0;s.driftBlend=0;s.slideActive=false;s.slidePhase="";s.wallGuiding=false;stepWall(s,i,dt,p);return s;}
+    if(s.rail){s.reverse=false;s.reverseHold=0;s.driftBlend=0;s.slideActive=false;s.slidePhase="";s.wallGuiding=false;stepRail(s,i,dt,p);return s;}
+    s.railCooldown=Math.max(0,s.railCooldown-dt);
+    const railPick=railCandidate(s,p,t.rails);
+    if(i.e&&!i.s&&railPick){beginRail(s,p,railPick);stepRail(s,i,dt,p);return s;}
+    s.wallCooldown=Math.max(0,s.wallCooldown-dt);
+    if(s.grounded)s.wallCharge=C(s.wallCharge+dt*.65,0,1);
+    s.wallTilt*=Math.exp(-8*dt);
+    const airCatch=i.e&&!i.s?airWallCandidate(s,p,t.wall):null;
+    if(airCatch){beginWall(s,p,t.wall,airCatch);stepWall(s,i,dt,p);return s;}
+    s.wallGuiding=!!(i.e&&!i.s&&wallReady(s,p,t.wall)&&!s.airborne);
+    if(s.wallGuiding&&(s.x-t.wall.x0)*(t.wall.side||1)>=-.14){beginWall(s,p,t.wall);stepWall(s,i,dt,p);return s;}
+
+    const fieldLock=!!(i.w&&i.s),steer=(i.d?1:0)-(i.a?1:0);
+    let pHop=i.hop&&!s.previous.hop;const f=i.f&&!s.previous.f&&!i.overhead, g=i.g&&!s.previous.g;
+    const q=i.q&&!s.previous.q, over=i.overhead&&!s.previous.overhead;
+    const spin180=!!i.turn180&&!s.previous.turn180,spin360=!!i.turn360&&!s.previous.turn360;
+    if((spin180||spin360)&&!s.groundSpin&&!i.s&&!q&&!f&&!g&&!over&&!s.wallGuiding){
+      if(spinReady(s,p))startSpin(s,i,p,spin360?360:180);else{s.spinDeniedAt=s.time;s.events.push({type:'spin-denied'});}
+    }
+    if(s.groundSpin&&(!s.grounded||i.s||q||f||g||over||s.wallGuiding)){finishSpin(s,p,true);}
+    const gs=s.groundSpin;
+    if(gs&&pHop){if(gs.progress>=1-p.spinLockWindow){gs.locked=true;s.events.push({type:'spin-lock'});}pHop=false;}
+    const forwardLaunch=!t.launchDirection||(s.vx*t.launchDirection[0]+s.vz*t.launchDirection[1])>p.cornerMinSpeed*.72;
+    const cornerNow=t.launch&&speed>=p.cornerMinSpeed&&forwardLaunch&&(s.grounded||s.airTime<.20);
+    if(cornerNow)s.cornerAt=s.time;
+    const cornerReady=s.time-s.cornerAt<=p.cornerGrace&&!s.qUsed;
+    if(q&&!s.qUsed){
+      if(s.grounded)hop(s,p);
+      s.qUsed=true;s.burn=p.boostDuration;s.airLock=Math.max(s.airLock,.24);
+      s.vy=Math.max(s.vy,p.boostSpeed+(cornerReady?p.cornerBonus+Math.min(1.2,speed*.035):0));
+      s.lastBoostAt=s.time;s.lastBoost=cornerReady?'Corner impulse':'Vertical thrust';
+      s.events.push({type:'boost',corner:cornerReady});
+    }
+    if(!i.q)s.burn=0;
+    const liftBoost=s.burn>0&&i.q?p.mass*p.boostAccel:0;
+    s.burn=Math.max(0,s.burn-dt);
+    if(over){
+      if(trickReady(s,p,t)){s.overhead={progress:0};s.haloUsed=true;s.grab=null;s.combo.push({kind:'overhead',name:'Halo spin'});s.events.push({type:'overhead',name:'Halo spin'});}
+      else{s.overheadDeniedAt=s.time;s.events.push({type:'trick-denied',name:'Halo spin'});}
+    }
+    s.airLock=Math.max(0,s.airLock-dt);
+    if(pHop&&s.airborne&&landingCue(s,p,t)){s.braceAt=s.time;s.events.push({type:"landing-brace"});}
+    if(pHop||f||g)hop(s,p);
+    if(f&&s.airborne&&(!s.flip||s.flip.progress>=1)&&!s.overhead){
+      const move=FLIPS[direction(i)];s.flip={...move,progress:0};s.combo.push({kind:'flip',name:move.name});s.events.push({type:'flip',name:move.name});
+    }
+    if(g&&s.airborne&&!s.grab&&!s.overhead){
+      const dir=direction(i),entry={kind:'grab',name:GRABS[dir],hold:0};s.grab={dir,entry};s.combo.push(entry);s.events.push({type:'grab',name:entry.name});
+    }
+    if(s.grab){if(i.g)s.grab.entry.hold+=dt;else s.grab=null;}
+    const surfaceVy=s.vx*t.slopeX+s.vz*t.slopeZ;
+    const fieldContact=s.airLock<=0&&s.y-t.height-p.hoverHeight<=.50&&s.vy-surfaceVy<3.5;
+    const contact=fieldContact&&!s.airborne;
+    const headingSpeed=s.vx*Math.sin(s.yaw)+s.vz*Math.cos(s.yaw);
+    const canReverse=contact&&!gs&&i.s&&!i.w&&!i.q&&!i.f&&!i.g&&!i.hop&&!i.overhead;
+    if(!canReverse){s.reverse=false;s.reverseHold=0;}
+    else if(!s.reverse){
+      // Stop and hold briefly before entering the distinct reverse gear.
+      if(speed<=p.reverseStopSpeed){s.reverseHold+=dt;if(s.reverseHold>=p.reverseDelay){
+        s.reverse=true;s.reverseAt=s.time;s.events.push({type:'reverse-engage'});
+      }}else s.reverseHold=0;
+    }
+    // W cancels reverse and applies forward thrust (with opposing brake while
+    // travelling backwards); W+S always holds magnetic polarity lock.
+    const forwardBrake=!gs&&!!i.w&&!i.s&&contact&&headingSpeed<-.18;
+    const brake=!!i.s&&!fieldLock&&!s.reverse||forwardBrake,carve=brake&&!!steer&&!forwardBrake;
+    const reverseMotion=s.reverse||headingSpeed<-.18&&contact&&!brake;
+    const preLateral=s.vx*Math.cos(s.yaw)-s.vz*Math.sin(s.yaw),preSlip=Math.atan2(preLateral,Math.max(.25,headingSpeed));
+    const slideIntent=!gs&&contact&&!s.reverse&&!fieldLock&&!s.wallGuiding&&headingSpeed>2&&speed>=p.driftMinSpeed&&!!steer&&(carve||i.shift&&!i.s&&!i.f);
+    const counter=!gs&&contact&&!s.reverse&&s.driftBlend>.13&&Math.abs(preSlip)>.13&&steer*preSlip>0;
+    const slideDemand=slideIntent&&!counter;
+    if(slideDemand&&!s.slideActive){s.slideActive=true;s.slideCount++;s.slideEntrySpeed=speed;s.slideTime=0;s.events.push({type:'slide-enter',braking:carve});}
+    if(counter&&!s.counterActive){s.counterCount++;s.events.push({type:'countersteer'});}
+    s.counterActive=counter;
+    const recovery=counter?p.driftRecover*1.5:p.driftRecover;
+    s.driftBlend=lerp(s.driftBlend,slideDemand?1:0,1-Math.exp(-(slideDemand?8:recovery)*dt));
+    if(!contact||s.reverse||fieldLock){s.driftBlend=0;s.counterActive=false;}
+    if(s.slideActive){s.slideTime+=dt;s.slideDistance+=speed*dt;s.slideBest=Math.max(s.slideBest,Math.abs(preSlip)*180/Math.PI);
+      if(!contact||s.reverse||fieldLock||s.driftBlend<.08&&!slideDemand){s.slideActive=false;s.slideExitRetention=s.slideEntrySpeed?speed/s.slideEntrySpeed:0;s.events.push({type:'slide-exit',retention:s.slideExitRetention,duration:s.slideTime});}}
+    s.slidePhase=counter?'Countersteer':slideDemand?(carve?'Brake slide':'Powerslide'):s.driftBlend>.10?'Grip recovery':'';
+    const turnEffect=contact?1:p.airControl;
+    const slideTurn=lerp(1,p.driftTurnGain,s.driftBlend),angleLimit=(s.driftBlend>.13&&steer*preSlip<0)?C((p.driftMaxAngle-Math.abs(preSlip))/.23,0,1):1;
+    const turn=p.turnRate*(.30+.70*Math.min(speed/6,1))*slideTurn*(fieldLock?.70:1)*turnEffect*angleLimit;
+    if(gs){
+      const old=gs.progress;gs.progress=C(old+dt/gs.duration,0,1);
+      const theta=gs.sign*(gs.degrees===180?Math.PI:TAU);
+      // Broad, continuous direction bend. No acceleration or braking command is applied in a spin.
+      if(gs.degrees===180){
+        const delta=theta*(smooth(gs.progress)-smooth(old)),v=Math.hypot(s.vx,s.vz),heading=Math.atan2(s.vx,s.vz)+delta;
+        s.vx=Math.sin(heading)*v;s.vz=Math.cos(heading)*v;s.yaw=heading+gs.offset*(1-smooth(Math.min(1,gs.progress*3)));
+        s.groundSpinYaw=gs.sign*.48*Math.sin(gs.progress*Math.PI);
+      }else{
+        s.yaw=gs.travel+gs.offset*(1-smooth(Math.min(1,gs.progress*3)));
+        s.groundSpinYaw=theta*smooth(gs.progress);
+      }
+    }else s.yaw+=steer*(reverseMotion?-1:1)*turn*dt/(1+speed*.023);
+    s.yaw=Math.atan2(Math.sin(s.yaw),Math.cos(s.yaw));
+    const fx=Math.sin(s.yaw),fz=Math.cos(s.yaw),rx=Math.cos(s.yaw),rz=-Math.sin(s.yaw);
+    let forward=s.vx*fx+s.vz*fz,lateral=s.vx*rx+s.vz*rz;
+    const buff=s.buffUntil>s.time?s.buffPower:0,driveBuff=contact&&!s.reverse?buff:0;
+    const thrust=!gs&&i.w&&!fieldLock&&!forwardBrake?p.thrust*(1+driveBuff)*(contact?1:.25)*Math.max(0,1-(Math.max(0,forward)/(p.topSpeed*(1+driveBuff*.35)))**3):s.reverse?p.thrust*p.reverseThrust*Math.max(0,1-(Math.max(0,-forward)/p.reverseSpeed)**3):0;
+    const driveSign=s.reverse?-1:1;
+    s.vx+=driveSign*fx*thrust/p.mass*dt;s.vz+=driveSign*fz*thrust/p.mass*dt;
+    // Gravity projected onto a continuous slope, not a scripted speed multiplier.
+    const slopeFactor=contact?p.gravity*p.slopeGain/(1+t.slopeX*t.slopeX+t.slopeZ*t.slopeZ):0;
+    s.vx-=t.slopeX*slopeFactor*dt;s.vz-=t.slopeZ*slopeFactor*dt;
+    const grip=gs?0:(contact?lerp(p.grip,p.carveGrip,s.driftBlend)*t.grip*Math.sqrt(t.magnet)*(counter?p.counterGrip:1):(p.airControl*.24));
+    const beforeMag=Math.hypot(s.vx,s.vz),beforeLat=s.vx*rx+s.vz*rz,latDelta=beforeLat*(1-Math.exp(-grip*dt));
+    s.vx-=rx*latDelta;s.vz-=rz*latDelta;
+    // Redirect part of the lateral momentum on recovery, without adding energy.
+    const afterGrip=Math.hypot(s.vx,s.vz);
+    if(contact&&afterGrip>.1&&s.driftBlend>.06){const factor=lerp(1,beforeMag/afterGrip,p.driftMomentum*(counter?1:.35));s.vx*=factor;s.vz*=factor;}
+    // Hold E to guide toward a compatible wall entry instead of requiring a
+    // perfect steering angle; bounded acceleration, never a long position snap.
+    if(s.wallGuiding&&contact){const side=t.wall.side||1,d=(s.x-t.wall.x0)*side,target=C(2.1-d*1.2,2.1,6.8),along=side*s.vx;s.vx+=side*C(target-along,-p.wallCaptureAccel*dt,p.wallCaptureAccel*dt);}
+    const after=Math.hypot(s.vx,s.vz),brakeRequest=(fieldLock?p.lockForce:brake?p.brakeForce*(carve&&s.driftBlend>.1?lerp(.62,p.driftBrakeFactor,s.driftBlend):carve?.62:1):0)*(contact?Math.max(.16,t.magnet):.10);
+    const brakeMag=Math.min(after,brakeRequest/p.mass*dt),d=after?brakeMag/after:0,drag=Math.exp(-(p.drag+(contact&&t.magnet>1.3?.05:0))*(gs?p.spinDrag:1)*dt);
+    s.vx*= (1-d)*drag;s.vz*= (1-d)*drag;
+    if(Math.hypot(s.vx,s.vz)<.035&&!i.w&&!s.reverse&&(slopeFactor*Math.hypot(t.slopeX,t.slopeZ)<.05||brake||fieldLock)){s.vx=0;s.vz=0}
+    const oldX=s.x,oldZ=s.z;
+    let nextX=s.x+s.vx*dt,nextZ=s.z+s.vz*dt,nt=terrainAt(terrain,nextX,nextZ,s);
+    if(nt.wall&&s.y<nt.wall.radius+(nt.wall.verticalHeight||0)+.15){
+      const w=nt.wall,side=w.side||1,limit=wallLimit(w,s.y)-side*.18;
+      if((nextX-limit)*side>0&&(oldX-limit)*side<=.4){
+        nextX=limit;s.vx=-side*Math.abs(s.vx)*.18;
+      }
+    }
+    // No invisible vertical snap through a building. Host may provide its own richer collision.
+    if(nt.roof!==null&&nt.solidRoof&&!nt.roofActive){
+      const xOnly=terrainAt(terrain,nextX,oldZ,s),zOnly=terrainAt(terrain,oldX,nextZ,s);
+      if(xOnly.roof!==null&&!xOnly.roofActive){nextX=oldX;s.vx*=.12;}
+      if(zOnly.roof!==null&&!zOnly.roofActive){nextZ=oldZ;s.vz*=.12;}
+      nt=terrainAt(terrain,nextX,nextZ,s);
+      if(nt.roof!==null&&!nt.roofActive){nextX=oldX;nextZ=oldZ;s.vx*=.2;s.vz*=.2;}
+      s.roofBlockedAt=s.time;
+    }
+    s.x=nextX;s.z=nextZ;nt=terrainAt(terrain,s.x,s.z,s);
+    const gap=s.y-nt.height,err=p.hoverHeight-gap,nextSurfaceVy=s.vx*nt.slopeX+s.vz*nt.slopeZ;
+    let mag=0;
+    if(s.airLock<=0&&gap<p.hoverHeight+p.fieldRange&&(!s.airborne||s.vy<=0)){
+      const k=p.spring*nt.magnet, damping=2*p.damping*Math.sqrt(k*p.mass);
+      // Upward-only active field; weight compensation gives correct equilibrium on a flat deck.
+      const falloff=C(1-Math.max(0,gap-p.hoverHeight)/p.fieldRange,0,1);
+      mag=C((p.mass*p.gravity*nt.magnet+k*err-damping*(s.vy-nextSurfaceVy))*falloff,0,p.mass*p.gravity*4.5);
+    }
+    s.vy+=((mag+liftBoost)/p.mass-p.gravity)*dt;s.y+=s.vy*dt;
+    const impact=Math.max(0,nextSurfaceVy-s.vy);
+    const floor=nt.height+.14;
+    if(s.y<floor){s.y=floor;if(s.vy<0)s.vy=0;}
+    let nowGround=s.airLock<=0&&s.y-nt.height<=p.hoverHeight+.32&&s.vy-nextSurfaceVy<2.5&&nt.magnet>.06;
+    if(!nowGround&&!s.airborne){s.airborne=true;s.airTime=0;s.combo=[];s.events.push({type:'takeoff'});}
+    if(s.airborne)s.airTime+=dt;
+    if(nowGround&&s.airborne){
+      if(nt.roofActive){s.roofLandings++;s.roofAt=s.time;s.events.push({type:'roof-landing',id:nt.roofId});}
+      endAir(s,p,nt,impact);
+    }
+    s.onRoof=nowGround&&nt.roofActive;
+    if(s.onRoof&&nt.shortcutId&&!s.shortcuts.includes(nt.shortcutId)){s.shortcuts.push(nt.shortcutId);s.events.push({type:"shortcut",id:nt.shortcutId});}
+    s.grounded=nowGround;if(gs&&!nowGround)finishSpin(s,p,true);else if(gs&&gs.progress>=1)finishSpin(s,p,false);
+    if(s.flip){s.flip.progress=Math.min(1,s.flip.progress+dt/p.flipTime);}
+    if(s.overhead){s.overhead.progress=Math.min(1,s.overhead.progress+dt/p.overheadTime);if(s.overhead.progress>=1)s.overhead=null;}
+    const op=s.overhead?.progress??0;
+    s.overheadLift=s.overhead?2.25*Math.min(smooth(op/.26),smooth((1-op)/.27)):0;
+    s.overheadYaw=s.overhead?TAU*2*smooth((op-.23)/.53):0;
+    const flipP=s.flip?s.flip.progress:0,rotation=s.flip?s.flip.angle*(flipP*flipP*(3-2*flipP)):0;
+    s.lean=lerp(s.lean,gs?-gs.sign*.29*Math.sin(gs.progress*Math.PI):-steer*lerp(.38,.78,s.driftBlend)*Math.min(speed/4+.25,1),1-Math.exp(-8*dt));
+    s.pitch=lerp(s.pitch,fieldLock?-.17:brake?-.12:s.reverse?-.06:i.w?.08:0,1-Math.exp(-8*dt));
+    s.roll=s.lean+(s.flip?.axis==='roll'?rotation:0);
+    s.spin=s.flip?.axis==='pitch'?rotation:0;
+    s.trickYaw=s.flip?.axis==='yaw'?rotation:0;
+    s.grabPose=lerp(s.grabPose,s.grab?1:0,1-Math.exp(-11*dt));
+    s.speed=Math.hypot(s.vx,s.vz);s.forwardSpeed=s.vx*fx+s.vz*fz;s.slip=Math.atan2(s.vx*rx+s.vz*rz,Math.max(.25,Math.abs(s.forwardSpeed)));
+    s.telemetry={boost:liftBoost,cornerReady:cornerReady&&!s.qUsed,overheadReady:trickReady(s,p,nt),slopeAccel:Math.hypot(t.slopeX,t.slopeZ)*slopeFactor,thrust,brake:dt>0?brakeMag*p.mass/dt:0,magnetic:mag,lateral:Math.abs(latDelta)*p.mass/dt,accel:(s.speed-speed)/dt,hoverError:p.hoverHeight-(s.y-nt.height),zone:nt.name,mode:s.airborne?(liftBoost?'Vertical thrust':'Airborne'):fieldLock?'Polarity lock':s.reverse?'Reverse':s.groundSpin?s.spinName:s.slidePhase|| (carve?'Brake carve':brake?'Magnetic brake':i.w?'Propulsion':Math.abs(steer)>0?'Carving':'Inertial coast'),magnet:nt.magnet,kinetic:.5*p.mass*s.speed*s.speed};
+    s.landingReady=landingCue(s,p,nt);s.telemetry.driftBlend=s.driftBlend;s.telemetry.slidePhase=s.slidePhase;s.telemetry.counterReady=s.driftBlend>.13&&Math.abs(s.slip)>.13;s.telemetry.wallGuiding=s.wallGuiding;s.telemetry.buffPower=s.buffUntil>s.time?s.buffPower:0;s.telemetry.buffRemaining=Math.max(0,s.buffUntil-s.time);s.telemetry.driveGear=s.reverse?'R':s.forwardSpeed<-.1?'R coast':i.w?'D':'N';s.telemetry.reverseReady=canReverse&&!s.reverse&&speed<=p.reverseStopSpeed;s.telemetry.reverseProgress=C(s.reverseHold/p.reverseDelay,0,1);s.telemetry.landingReady=s.landingReady;s.telemetry.landingTarget=nt.landingTarget;s.telemetry.railReady=!!railCandidate(s,p,nt.rails);s.telemetry.railActive=false;s.telemetry.wallReady=wallReady(s,p,nt.wall);s.telemetry.wallCharge=s.wallCharge;s.telemetry.wallAngle=0;s.telemetry.wallLoad=0;
+    s.previous={turn180:!!i.turn180,turn360:!!i.turn360,shift:!!i.shift,e:!!i.e,q:!!i.q,overhead:!!i.overhead,w:!!i.w,s:!!i.s,a:!!i.a,d:!!i.d,f:!!i.f,g:!!i.g,hop:!!i.hop};return s;
+  }
+  // The flow ledger follows actual events and keeps a live line only while moving.
+  function updateFlow(s,p,events){
+    const sustained=!!(s.wall||s.rail||s.groundSpin||s.slideActive);
+    if(s.flowActive&&s.speed<2&&!s.airborne&&!sustained||s.flowActive&&s.time-s.flowLastAt>p.flowWindow&&!sustained){
+      s.flowActive=false;s.flowTags=[];s.flowLast='';s.flowRetention=0;
+    }
+    if(s.flowActive&&sustained)s.flowLastAt=s.time;
+    function add(label,key){
+      if(s.flowTags.some(t=>t.key===key))return;
+      if(!s.flowActive){s.flowActive=true;s.flowStartSpeed=Math.max(.1,s.speed);s.flowTags=[];}
+      s.flowTags.push({label,key});s.flowLast=label;s.flowLastAt=s.time;s.flowBest=Math.max(s.flowBest,s.flowTags.length);
+      if(s.flowTags.length>1){s.flowTotal++;s.events.push({type:'flow-link',label,count:s.flowTags.length});}
+    }
+    for(const e of events){
+      if(e.type==='slide-enter')add('Carve','carve');
+      if(e.type==='spin-exit'&&e.clean)add(e.degrees+'° spin','spin'+e.degrees);
+      if(e.type==='wall-enter')add('Wall ride','wall:'+e.id);
+      if(e.type==='rail-enter')add('Rail grind','rail:'+e.id);
+      if((e.type==='wall-exit'||e.type==='rail-exit')&&e.pop)add('Vault','vault');
+      if(e.type==='roof-landing'&&!events.some(v=>v.type==='landing'&&(!v.clean||v.grade==='HARD')))add('Rooftop','roof:'+(e.id||'deck'));
+      if(e.type==='landing'&&e.clean&&e.tricks.some(t=>!t.startsWith('Grind')&&t!=='Magnetic wall ride'))add('Trick landing','trick');
+      if(e.type==='landing'&&!e.clean||e.type==='landing'&&e.grade==='HARD'){s.flowActive=false;s.flowTags=[];s.flowLast='';}
+    }
+    if(s.flowActive)s.flowRetention=s.speed/s.flowStartSpeed;
+    s.telemetry.flowCount=s.flowTags.length;s.telemetry.flowBest=s.flowBest;
+    s.telemetry.spinReady=spinReady(s,p);s.telemetry.spinLockReady=!!(s.groundSpin&&!s.groundSpin.locked&&s.groundSpin.progress>=1-p.spinLockWindow);
+  }
+  function step(s,i,dt,p=defaults,terrain=flat){
+    const at=s.events.length;simulateStep(s,i,dt,p,terrain);updateFlow(s,p,s.events.slice(at));return s;
+  }
+  // Host can call once per animation tick; substeps maintain stability without a DOM.
+  function advance(s,input,dt,p=defaults,terrain=flat){let remaining=C(dt,0,.1);s.events.length=0;while(remaining>1e-7){const d=Math.min(1/120,remaining);step(s,input,d,p,terrain);remaining-=d;}return s;}
+  return {defaults,presets,createState,advance,step,flat,FLIPS,GRABS,terrainAt,trickReady,wallPose,wallReady,landingCue,railPose,railGeometry,railCandidate,spinReady,airWallCandidate};
+});
+
+</script><script>
+/* HBL-007 coastal freeride district; geometry/terrain metadata independent of renderer. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.RooftopCourse=api;})(globalThis,function(){
+ 'use strict';
+ const bounds={x:108,z0:-126,z1:306},roof={id:'origin',name:'Rooftop deck',x0:-12,x1:12,z0:36,z1:102,height:7.2};
+ const wall={id:'vesper-arc',name:'Vesper Arc facade',x0:38,z0:54,z1:111,radius:9,verticalHeight:3,side:1};
+ const wall2={id:'moon-basin',name:'Moon Basin facade',x0:-92,z0:190,z1:260,radius:8,verticalHeight:3,side:-1};
+ const walls=[wall,wall2];
+ const wallStart={x:34.8,z:56,y:null,yaw:.18},landingStart={x:0,z:-32,yaw:0};
+ const landingPad={x0:-5,x1:5,z0:-6,z1:8,id:'Tidal precision pad'},roofPad={x0:-5,x1:5,z0:66,z1:85,id:'Roof precision pad'};
+ const northRoof={id:'north',name:'Moonspire terrace',x0:-18,x1:18,z0:192,z1:250,height:9};
+ const bridge={id:'bridge',name:'Pearl seam shortcut',x0:-5,x1:5,z0:250,z1:264,height:9,hidden:true};
+ const highRoof={id:'high',name:'Moonspire overlook',x0:-20,x1:20,z0:264,z1:294,height:9};
+ const eastRoof={id:'east',name:'Lantern balcony',x0:60,x1:91,z0:150,z1:224,height:8.2};
+ const annex={id:"annex",name:"Tideglass annex",x0:28,x1:49,z0:174,z1:250,height:8.2},annexBridge={id:"annex-pass",name:"Tideglass passage shortcut",x0:49,x1:60,z0:190,z1:200,height:8.2,hidden:true};
+ const roofs=[roof,northRoof,bridge,highRoof,eastRoof,annex,annexBridge];
+ const pads=[landingPad,{...roofPad,y:roof.height},{id:'Moonspire precision pad',x0:-7,x1:7,z0:218,z1:237,y:9},{id:'Overlook precision pad',x0:-6,x1:6,z0:270,z1:287,y:9},{id:'Lantern precision pad',x0:68,x1:84,z0:179,z1:199,y:8.2},{id:'Cable landing pad',x0:-91,x1:-65,z0:165,z1:183,y:0}];
+ const ramps=[{id:'original',x0:-6,x1:6,z0:12,z1:24,height:2.82,lip:3.5,name:'Launch ramp'},
+ {id:'moonspire',x0:-9,x1:9,z0:150,z1:174,height:4.6,lip:4.5,name:'Moonspire launch ramp'},
+ {id:'lantern',x0:64,x1:87,z0:111,z1:135,height:4.2,lip:4.5,name:'Lantern launch ramp'},
+ {id:'freestyle',x0:22,x1:34,z0:-96,z1:-78,height:3,lip:4,name:'Freestyle kicker'}];
+ // Each control point [x,y,z] describes actual rail top. A curved path is represented
+ // by a densely sampled rounded polyline, with interpolation in the physics module.
+ function rounded(points,steps=9){
+   const out=[points[0]];
+   for(let j=1;j<points.length-1;j++){
+     const a=points[j-1],b=points[j],c=points[j+1];
+     const l=b.map((v,k)=>v+(a[k]-v)*.18),r=b.map((v,k)=>v+(c[k]-v)*.18);
+     out.push(l);for(let i=1;i<=steps;i++){const t=i/steps;out.push(l.map((v,k)=>(1-t)**2*v+2*t*(1-t)*b[k]+t*t*r[k]));}
+   }out.push(points.at(-1));return out;
+ }
+ const rails=[
+ {id:'cable',name:'Pearl current cable',kind:'Suspended cable',color:'#8ef6e7',points:rounded([[-78,.45,36],[-78,1.2,66],[-82,5.8,100],[-87,8,127],[-78,7,154]])},
+ {id:'promenade',name:'Coral promenade railing',kind:'Balcony railing',color:'#f0b4df',points:rounded([[76,.45,-72],[76,.9,-42],[83,1.8,-12],[88,1.5,18],[80,.7,44]])},
+ {id:'balcony',name:'Lantern neon trim',kind:'Architectural trim',color:'#ffe2a8',points:rounded([[85,8.48,158],[85,8.48,178],[85,8.48,202],[85,8.48,207]])},
+ {id:'vesper-link',name:'Vesper transfer spine',kind:'Wall-to-roof magnetic link',color:'#ffd69e',points:rounded([[45.8,9.25,117],[44.7,9.35,125],[43.4,8.55,143],[41.4,8.50,163],[39,8.48,180],[39,8.48,195]])},
+ {id:'overlook-link',name:'Moonspire transfer bridge',kind:'Roof-to-roof magnetic link',color:'#d5b8ff',points:rounded([[39,8.48,232],[39,8.65,239],[34,9.28,252],[24,9.65,261],[16,9.55,271],[12,9.28,278]])},
+ {id:'seam',shortcut:{id:'bridge',z0:250,z1:264},name:'Pearl seam railing',kind:'Roof-to-roof shortcut',color:'#b9a5ff',points:rounded([[3.2,9.28,227],[3.2,9.28,244],[3.2,9.28,264],[3.2,9.28,284]])}
+ ];
+ const starts={reversal:{x:0,z:-100,yaw:0},flow:{...wallStart},carve:{x:-57,z:112,yaw:0},speed:{x:-57,z:-112,yaw:0},cable:{x:-78,z:16,yaw:0},promenade:{x:76,z:-94,yaw:0},moonspire:{x:0,z:116,yaw:0},lantern:{x:75,z:79,yaw:0},balcony:{x:85,z:153,y:8.2,yaw:0},seam:{x:3.2,z:213,y:9,yaw:0},ridge:{x:-78,z:-36,yaw:0},freestyle:{x:28,z:-119,yaw:0},moonwall:{x:-88.8,z:192,yaw:-.18}};
+ const contains=(a,x,z)=>x>=a.x0&&x<=a.x1&&z>=a.z0&&z<=a.z1;
+ function mound(x,z,x0,x1,z0,z1,h){
+   const a=(x-x0)/(x1-x0),b=(z-z0)/(z1-z0);
+   if(a<=0||a>=1||b<=0||b>=1)return {height:0,slopeX:0,slopeZ:0};
+   const X=Math.sin(Math.PI*a),Z=Math.sin(Math.PI*b);
+   return {height:h*X*X*Z*Z,slopeX:h*Math.PI/(x1-x0)*Math.sin(2*Math.PI*a)*Z*Z,slopeZ:h*Math.PI/(z1-z0)*Math.sin(2*Math.PI*b)*X*X};
+ }
+ function hill(x,z){
+   if(Math.abs(x)>24&&Math.abs(x)<48&&z>-42&&z<54)return mound(x,z,x<0?-48:24,x<0?-24:48,-42,54,11);
+   if(x>-96&&x<-60&&z>-114&&z<14)return mound(x,z,-96,-60,-114,14,17);
+   if(x>62&&x<98&&z>51&&z<105)return mound(x,z,62,98,51,105,6);
+   return {height:0,slopeX:0,slopeZ:0};
+ }
+ const railBoxes=rails.map(r=>({r,x0:Math.min(...r.points.map(p=>p[0]))-4,x1:Math.max(...r.points.map(p=>p[0]))+4,z0:r.points[0][2]-4,z1:r.points.at(-1)[2]+4}));
+ const nearbyRails=(x,z)=>railBoxes.filter(a=>contains(a,x,z)).map(a=>a.r);
+ function terrain(x,z){
+   let t={height:0,magnet:1,grip:1,name:'Standard deck',slopeX:0,slopeZ:0};
+   if(x>=-24&&x<-12){t.name='Magnetic rail';t.magnet=1.38;t.grip=1.42;}
+   if(x>=12&&x<24){t.name='Drift deck';t.magnet=.70;t.grip=.26;}
+   if(x>=-61&&x<=-53){t.name='Longline speedway';t.grip=1.18;}
+   const h=hill(x,z);if(h.height>0){Object.assign(t,h);t.name=x<-60?'Breakwater descent':x>60?'Lantern rolling street':'Tidal ridge';}
+   const ramp=ramps.find(r=>contains(r,x,z)&&z<r.z1);
+   if(ramp){t.height=(z-ramp.z0)*ramp.height/(ramp.z1-ramp.z0);t.name=ramp.name;t.slopeX=0;t.slopeZ=ramp.height/(ramp.z1-ramp.z0);t.launch=z>=ramp.z1-ramp.lip;t.launchDirection=[0,1];}
+   const w=walls.find(w=>z>=w.z0&&z<=w.z1&&(x-w.x0)*(w.side||1)>=-6);if(w)t.wall=w;
+   const r=roofs.find(r=>x>=r.x0&&x<r.x1&&z>=r.z0&&z<r.z1);
+   const groundPad=pads.find(a=>!a.y&&contains(a,x,z));if(groundPad)t.landingTarget=groundPad.id;
+   if(r){const pad=pads.find(a=>a.y===r.height&&contains(a,x,z));t.roofTarget=pad?.id||null;t.roofHeight=r.height;t.roofName=r.name;t.solidRoof=true;t.roofId=r.id;t.shortcutId=r.hidden?r.id:null;}
+   t.rails=nearbyRails(x,z);return t;
+ }
+ return {terrain,bounds,roof,hill,wall,wallStart,landingPad,roofPad,landingStart,roofs,walls,ramps,pads,rails,starts,bridge,area:2*bounds.x*(bounds.z1-bounds.z0)};
+});
+
+</script><script>
+/* HBL-007 — Vesper Drive, original procedural sound engine. No external samples. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.HoverboardAudio=api;})(globalThis,function(){
+ 'use strict';
+ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+ function mixFor(state,params){
+  const t=state.telemetry||{},speed=clamp((state.speed||0)/42),load=clamp((t.thrust||0)/(params.thrust||720)),boost=clamp((t.boost||0)/1800),
+  brake=clamp((t.brake||0)/(params.brakeForce||1150)),rail=state.rail?1:0,wall=state.wall?1:0,reverse=state.reverse?1:0,slide=clamp(state.driftBlend||0),buff=state.buffUntil>state.time?state.buffPower:0;
+  const base=62+speed*65+load*22+boost*12+reverse*8+buff*13;
+  return {base,sub:.055+.15*load+.055*speed+.07*boost,glass:.022+.085*load+.075*speed+.045*boost+buff*.05,wind:.006+.21*speed**1.7+.09*boost,windHz:350+speed*1580+boost*650,
+   magnetic:(rail*.13+wall*.10+brake*.075+slide*.08)*(.35+.65*speed),magHz:750+speed*1170+rail*480,railHz:240+speed*270,railTone:(rail*.055+wall*.026+slide*.018)*(.35+.65*speed),pan:clamp((state.lean||0)*1.3,-.6,.6)};
+ }
+ class Engine{
+  constructor(Context){this.Context=Context;this.ctx=null;this.enabled=true;this.volume=.75;this.active=true;this.failed=false;this.nodes=[];}
+  async unlock(){
+   if(!this.enabled||this.failed||!this.Context)return false;
+   try{if(!this.ctx)this.build();if(this.ctx.state!=='running'&&this.ctx.state!=='closed')await this.ctx.resume();return this.ctx.state==='running';}catch(e){this.failed=true;return false;}
+  }
+  build(){
+   const c=this.ctx=new this.Context(),master=this.master=c.createGain(),comp=this.comp=c.createDynamicsCompressor();
+   master.gain.value=0;comp.threshold.value=-14;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.006;comp.release.value=.19;master.connect(comp);const limit=c.createDynamicsCompressor();limit.threshold.value=-3;limit.knee.value=0;limit.ratio.value=12;limit.attack.value=.002;limit.release.value=.12;comp.connect(limit);limit.connect(c.destination);
+   this.bus=c.createGain();this.bus.gain.value=1.35;this.bus.connect(master);
+   // A short diffuse, stereo glass chamber: deterministic noise impulse, no downloaded media.
+   if(c.createConvolver){const rev=c.createConvolver(),wet=c.createGain(),len=Math.floor(c.sampleRate*1.8),ir=c.createBuffer(2,len,c.sampleRate);let rng=14073;
+    for(let ch=0;ch<2;ch++){const a=ir.getChannelData(ch);for(let j=0;j<len;j++){rng=(Math.imul(rng,1664525)+1013904223)>>>0;a[j]=(rng/2147483648-1)*Math.pow(1-j/len,3.5)*.7;}}
+    rev.buffer=ir;wet.gain.value=.25;this.bus.connect(rev);rev.connect(wet);wet.connect(master);
+   }
+   this.pan=c.createStereoPanner?c.createStereoPanner():null;if(this.pan){this.pan.connect(this.bus);}
+   const out=this.pan||this.bus;
+   const osc=(type,freq)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.value=0;o.connect(g);g.connect(out);o.start();this.nodes.push(o);return {o,g};};
+   this.sub=osc('triangle',48);this.glass=osc('sine',144);this.shimmer=osc('sine',240);this.railTone=osc('sine',330);
+   const buffer=c.createBuffer(1,c.sampleRate*2,c.sampleRate);let arr=buffer.getChannelData(0),seed=18371,last=0;
+   for(let i=0;i<arr.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let white=seed/2147483648-1;last=.68*last+.32*white;arr[i]=last;}
+   const noise=(type,freq,q)=>{let o=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();o.buffer=buffer;o.loop=true;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.value=0;o.connect(f);f.connect(g);g.connect(out);o.start();this.nodes.push(o);return {o,f,g};};
+   this.wind=noise('bandpass',550,.55);this.magnetic=noise('bandpass',1200,1.8);
+  }
+  setEnabled(x){this.enabled=!!x;if(this.ctx)this.set(this.master.gain,this.enabled&&this.active?this.volume:0,.07);}
+  setVolume(x){this.volume=clamp(x);if(this.ctx)this.set(this.master.gain,this.enabled&&this.active?this.volume:0,.045);}
+  setActive(x){this.active=!!x;if(this.ctx)this.set(this.master.gain,this.enabled&&this.active?this.volume:0,.08);}
+  set(param,val,tc=.045){if(this.ctx)param.setTargetAtTime(val,this.ctx.currentTime,tc);}
+  update(state,params){
+   if(!this.ctx||this.failed||!this.enabled||!this.active||this.ctx.state!=='running')return;
+   const v=mixFor(state,params);this.set(this.master.gain,this.volume,.10);
+   this.set(this.sub.o.frequency,v.base,.07);this.set(this.sub.g.gain,v.sub,.07);
+   this.set(this.glass.o.frequency,v.base*2.01,.08);this.set(this.glass.g.gain,v.glass,.08);
+   this.set(this.shimmer.o.frequency,v.base*3.005,.10);this.set(this.shimmer.g.gain,v.glass*.65,.09);
+   this.set(this.wind.f.frequency,v.windHz,.12);this.set(this.wind.g.gain,v.wind,.07);
+   this.set(this.magnetic.f.frequency,v.magHz,.06);this.set(this.magnetic.g.gain,v.magnetic,.04);
+   this.set(this.railTone.o.frequency,v.railHz,.07);this.set(this.railTone.g.gain,v.railTone,.055);
+   if(this.pan)this.set(this.pan.pan,v.pan,.13);
+  }
+  tone(from,to,amp,duration,type='sine',delay=0){
+   if(!this.ctx||!this.enabled||!this.active||this.ctx.state!=='running')return;
+   amp=Math.min(.27,amp*2.35);duration*=1.32;
+   const c=this.ctx,n=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
+   o.type=type;o.frequency.setValueAtTime(from,n);o.frequency.exponentialRampToValueAtTime(Math.max(15,to),n+duration);
+   g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),n+.016);g.gain.exponentialRampToValueAtTime(.0001,n+duration);
+   o.connect(g);g.connect(this.bus);o.start(n);o.stop(n+duration+.025);o.onended=()=>{o.disconnect();g.disconnect();};
+  }
+  event(e,state){
+   if(!this.enabled||!this.active)return;
+   switch(e.type){
+    case 'boost':this.tone(54,145,.11,.31,'triangle');this.tone(255,e.corner?700:530,.045,.38,'sine',.025);break;
+    case 'rail-enter':this.tone(420,590,.042,.18);this.tone(630,760,.026,.22,'sine',.07);break;
+    case 'wall-enter':this.tone(140,280,.05,.23,'triangle');this.tone(450,625,.026,.25);break;
+    case 'rail-exit':case 'wall-exit':if(e.pop){this.tone(115,310,.09,.27,'triangle');this.tone(480,720,.026,.29);}else this.tone(220,116,.036,.18);break;
+    case 'flip':this.tone(220,350,.022,.15);break;
+    case 'grab':this.tone(390,300,.018,.12);break;
+    case 'overhead':this.tone(320,680,.037,.32);this.tone(480,960,.018,.40,'sine',.14);break;
+    case 'trick-buff':this.tone(392,392,.068,.53);this.tone(588,588,.044,.65,'sine',.065);this.tone(784,784,.034,.76,'sine',.13);this.tone(1176,1176,.015,.75,'sine',.19);break;
+    case 'spin-enter':this.tone(180,420,.047,.48,'triangle');this.tone(475,890,.026,.5);break;
+    case 'spin-lock':this.tone(660,660,.042,.31);this.tone(990,990,.028,.46,'sine',.06);break;
+    case 'spin-exit':if(e.clean)this.tone(e.degrees===180?330:440,660,.034,.32);break;
+    case 'flow-link':this.tone(440+Math.min(5,e.count)*55,660+Math.min(5,e.count)*55,.032,.42);break;
+    case 'slide-enter':this.tone(165,285,.05,.25,'triangle');this.tone(355,510,.032,.38);break;
+    case 'countersteer':this.tone(510,330,.035,.28);break;
+    case 'slide-exit':this.tone(330,495,.025,.22);break;
+    case 'reverse-engage':this.tone(135,90,.045,.18,'triangle');break;
+    case 'landing':
+      this.tone(e.clean?85:128,39,Math.min(.13,.035+(e.impact||0)*.006),.20,'triangle');
+      if(e.grade==='PERFECT'||e.grade==='PRECISION'){this.tone(440,440,.033,.38);this.tone(660,660,.025,.43,'sine',.075);this.tone(880,880,.015,.48,'sine',.14);}
+      break;
+    case 'shortcut':this.tone(440,660,.028,.30);this.tone(660,880,.018,.35,'sine',.12);break;
+   }
+  }
+ }
+ return {Engine,mixFor};
+});
+
+</script><script>
+(()=>{'use strict';
+const P=window.HoverboardPhysics,Course=window.RooftopCourse,$=id=>document.getElementById(id),cv=$('view'),ctx=cv.getContext('2d'),map=$('map'),mc=map.getContext('2d'),trace=$('trace'),tc=trace.getContext('2d');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+const params={...P.defaults};
+const reduced=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const fx={enabled:true,intensity:1,length:.95,sparks:1,camera:reduced?0:.9,volume:.75};
+const AudioAPI=window.HoverboardAudio, audio=AudioAPI?new AudioAPI.Engine(window.AudioContext||window.webkitAudioContext):null;
+let soundEnabled=true,audioPending=false;
+function updateSoundButton(){const b=$('sound');b.textContent=!soundEnabled?'Sound: Off':!audio?.Context||audio.failed?'Sound: Unavailable':audio.ctx?.state==='running'?'Sound: On':'Sound: Ready';b.setAttribute('aria-pressed',String(soundEnabled));}
+function unlockSound(){if(!soundEnabled||audioPending||!audio||audio.failed)return;audio.setActive(!paused);if(audio.ctx?.state==='running')return;audioPending=true;audio.unlock().finally(()=>{audioPending=false;updateSoundButton();});}
+const fxControls=[['Intensity','intensity',0,1.6],['Length','length',.3,1.8],['Sparks','sparks',0,1.6],['Camera','camera',0,1],['Volume','volume',0,1]];
+function syncFX(){for(const [id,k] of fxControls){$('fx'+id).value=fx[k];$('fx'+id+'Value').textContent=k==='length'?fx[k].toFixed(2)+' s':Math.round(fx[k]*100)+'%';}audio?.setVolume(fx.volume);$('cinema').textContent=fx.enabled?'FX: On':'FX: Off';$('cinema').setAttribute('aria-pressed',String(fx.enabled));}
+for(const [id,k,lo,hi] of fxControls)$('fx'+id).addEventListener('input',()=>{fx[k]=clamp(Number($('fx'+id).value),lo,hi);syncFX();});
+$('cinema').onclick=()=>{fx.enabled=!fx.enabled;syncFX();if(!fx.enabled)clearFX();cv.focus({preventScroll:true});};
+$('sound').onclick=()=>{if(soundEnabled&&audio?.ctx?.state!=='running'){unlockSound();}else{soundEnabled=!soundEnabled;audio?.setEnabled(soundEnabled);if(soundEnabled)unlockSound();}updateSoundButton();cv.focus({preventScroll:true});};
+syncFX();updateSoundButton();
+ let s=P.createState(params),paused=false,overhead=false,last=0,cam=null,peak=0,history=[],run=[],sampleAt=0,brakeDist=null,braking=null,lastMode='',activePreset='coast',boundaryAt=-100;
+const held=new Set(),touchHeld=new Map(),inputs=()=>{let o={};for(let k of held)o[k]=true;for(let k of touchHeld.values())o[k]=true;o.overhead=!!(o.overhead||(o.shift&&o.f));return o};
+const bound=Course.bounds,roof=Course.roof,terrain=Course.terrain,wall=Course.wall;
+const surface=()=>P.terrainAt(terrain,s.x,s.z,s);
+const groups=[
+ ['Propulsion & inertia',true,[['mass','System mass',45,130,1,'kg'],['thrust','Propulsive force',200,1400,10,'N'],['topSpeed','Target speed',10,65,.5,'m/s'],['drag','Coast drag',.02,.5,.01,'s⁻¹'],['slopeGain','Downhill gravity',.5,2.4,.05,'×']]],
+ ['Magnetic suspension',true,[['hoverHeight','Hover clearance',.35,1.4,.05,'m'],['spring','Field stiffness',700,5000,50,'N/m'],['damping','Damping ratio',.25,1.4,.05,'ζ'],['fieldRange','Field reach',.6,2.5,.05,'m']]],
+ ['Stopping & turning',true,[['brakeForce','Magnetic brake',350,2200,25,'N'],['reverseSpeed','Reverse speed target',2,10,.5,'m/s'],['reverseThrust','Reverse propulsion',.2,.8,.05,'×'],['reverseDelay','Reverse stop delay',.03,.75,.01,'s'],['lockForce','Polarity lock',800,3500,50,'N'],['turnRate','Steer response',1,4.4,.1,'rad/s'],['grip','Lateral grip',.6,10,.1,'s⁻¹'],['carveGrip','Brake-carve grip',.1,2,.05,'s⁻¹']]],
+ ['The Art of Carving',true,[['driftMinSpeed','Slide entry speed',4,16,.5,'m/s'],['driftTurnGain','Slide steering',1,2.5,.05,'×'],['driftBrakeFactor','Slide brake strength',.15,.8,.05,'×'],['driftMaxAngle','Maximum slip',.45,1.35,.05,'rad'],['driftRecover','Grip recovery',2,10,.1,'s⁻¹'],['counterGrip','Countersteer grip',.8,2.5,.05,'×'],['driftMomentum','Slide momentum redirect',0,1,.05,'×']]],
+ ['The Art of Reversal',true,[['spinMinSpeed','Spin entry speed',3,16,.5,'m/s'],['spin180Time','180° base duration',.55,1.7,.01,'s'],['spin360Time','360° duration',.65,1.8,.01,'s'],['spinDrag','Spin coast drag fraction',0,.8,.02,'×'],['spinLockWindow','Lock timing fraction',.12,.5,.01,'×'],['spinCooldown','Spin recovery',.2,2,.05,'s']]],
+ ['Freedom of Movement',true,[['transferReach','Air rail capture range',1.2,3,.05,'m'],['transferRedirect','Velocity redirection',0,1,.05,'×'],['transferLandingRetention','Soft transfer retention',.8,1,.01,'×'],['airWallReach','Air wall capture range',.5,2.2,.05,'m'],['flowWindow','Flow link grace',2,8,.25,'s']]],
+ ['Clean-trick propulsion',true,[['trickBuffTime','Clean boost duration',.5,6,.1,'s'],['trickBuffPower','Clean extra thrust',.05,.75,.01,'×'],['perfectBuffPower','Perfect extra thrust',.1,1,.01,'×']]],
+ ['Vertical thrust & corner launch',true,[['boostSpeed','Q initial vertical speed',5,12,.1,'m/s'],['boostAccel','Q sustained lift',5,26,.5,'m/s²'],['boostDuration','Q burn duration',.15,.55,.01,'s'],['cornerBonus','Edge impulse bonus',.5,6,.1,'m/s'],['cornerMinSpeed','Min. corner speed',4,16,.5,'m/s'],['cornerGrace','Lip timing grace',.05,.30,.01,'s']]],
+ ['Magnetic wall riding',true,[['wallMinSpeed','Entry speed',4,16,.5,'m/s'],['wallClimbAccel','Climb response',8,24,.5,'m/s²'],['wallHoldTime','Field reserve',.8,5,.1,'s'],['wallFieldG','Max field load',2,8,.1,'g'],['wallPopSpeed','Vault impulse',3,10,.1,'m/s'],['wallCaptureRange','Capture preview',.5,6,.1,'m'],['wallCaptureAccel','Magnetic guidance',3,24,.5,'m/s²'],['wallAutoClimb','Automatic climb',0,1,.05,'×']]],
+ ['Rail grinding',true,[['railMinSpeed','Rail entry speed',3,12,.5,'m/s'],['railReach','Latch reach',.5,1.8,.05,'m'],['railDrag','Rail glide drag',.015,.15,.005,'s⁻¹'],['railPopSpeed','Rail vault speed',5,12,.1,'m/s'],['railThrust','Rail propulsion',.3,1.2,.05,'×']]],
+ ['Landing dynamics',true,[['landingWindow','Brace timing window',.18,.6,.01,'s'],['perfectRetention','Perfect retention',.85,1,.01,'×'],['cleanRetention','Clean retention',.5,1,.01,'×'],['hardRetention','Hard retention',.35,.95,.01,'×']]],
+ ['Aerial dynamics',false,[['hopSpeed','Pop velocity',4,10,.1,'m/s'],['airControl','Air steering',.05,.85,.05,'×'],['flipTime','Flip time',.38,1.1,.01,'s'],['gravity','Gravity',5,14,.1,'m/s²'],['overheadMinHeight','Halo clearance',1.8,4.5,.1,'m'],['overheadTime','Halo spin time',.75,1.5,.05,'s']]]
+];
+const controls={};for(const [title,open,fields] of groups){let detail=document.createElement('details');detail.open=open;let summary=document.createElement('summary');summary.textContent=title;detail.append(summary);
+ for(let [key,label,min,max,step,unit] of fields){let row=document.createElement('div');row.className='slider';let l=document.createElement('label');l.htmlFor='p_'+key;l.textContent=label;let out=document.createElement('output');l.append(out);let input=document.createElement('input');Object.assign(input,{type:'range',min,max,step,id:'p_'+key,value:params[key]});row.append(l,input);detail.append(row);controls[key]={input,out,unit,min,max};input.addEventListener('input',()=>{params[key]=+input.value;activePreset='custom';sync()});}
+ $('settings').append(detail);}
+function sync(){for(const [k,o] of Object.entries(controls)){o.input.value=params[k];o.out.textContent=Number(params[k].toFixed(2))+' '+o.unit;}document.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===activePreset)));}
+function preset(key){Object.assign(params,P.presets[key]||P.defaults);activePreset=key;sync();$('notice').textContent='Profile loaded. Reset for a comparable run.';}
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>preset(b.dataset.preset)));$('defaults').onclick=()=>preset('coast');sync();
+function reset(where='default'){held.clear();touchHeld.clear();let pos=where==='hill'?{x:-36,z:18,y:terrain(-36,18).height+params.hoverHeight}:where==='roof'?{x:0,z:0,y:params.hoverHeight}:where==='wall'?{...Course.wallStart,y:params.hoverHeight}:where==='landing'?{...Course.landingStart,y:params.hoverHeight}:Course.starts[where]?{...Course.starts[where],y:(Course.starts[where].y??terrain(Course.starts[where].x,Course.starts[where].z).height)+params.hoverHeight}:{};s=P.createState(params,pos);if(where==='landing'){s.vz=12;s.speed=12;}peak=0;history=[];run=[];sampleAt=0;brakeDist=null;braking=null;cam=null;clearFX();boundaryAt=-100;lastMode='';$('notice').textContent=where==='hill'?'Ridge start — coast downhill or hold W.':where==='roof'?'Roof approach — W, then Q at the luminous lip.':where==='wall'?'Hold W + E; the field guides Fiji in and climbs automatically. D climbs faster, A descends.':where==='landing'?'Rolling start — Q, chain tricks, Space at LAND NOW.':where==='reversal'?'W to gain speed. Tap Z for 180° or X for 360°. A/D selects direction; Space at LOCK NOW.':where==='flow'?'Hold W + E: wall → gold spine → Tideglass roof → lavender bridge → Moonspire Overlook. Release E to leave the route; brake or carve on landing.':where==='carve'?'Hold W, then Shift + A/D when ready. Countersteer with the opposite direction.':where==='speed'?'Longline: hold W to reach cruising speed, then brake or carve.':where==='ridge'?'Breakwater: coast down the slope to gain speed.':['cable','promenade','balcony'].includes(where)?'Hold W + E; E NOW lights when rail capture is allowed.':['moonspire','lantern','freestyle'].includes(where)?'Hold W; Q at the lit ramp lip.':where==='moonwall'?'Hold W + E; A climbs faster on the left facade.':'New ride. Same tuning.';readout();drawMap();drawTrace();cv.focus({preventScroll:true});}
+$('reset').onclick=()=>reset();$('roofStart').onclick=()=>reset('roof');$('hillStart').onclick=()=>reset('hill');$('wallStart').onclick=()=>reset('wall');$('landingStart').onclick=()=>reset('landing');for(const k of ['speed','ridge','cable','promenade','moonspire','lantern','balcony','freestyle','moonwall','carve','reversal','flow'])$(k+'Start').onclick=()=>reset(k);$('camera').onclick=()=>{overhead=!overhead;cam=null;$('camera').textContent='Camera: '+(overhead?'Survey':'Chase');$('camera').setAttribute('aria-pressed',String(overhead));cv.focus({preventScroll:true});};
+function togglePause(){paused=!paused;audio?.setActive(!paused);if(paused){held.clear();touchHeld.clear();document.querySelectorAll('.touch button').forEach(b=>b.classList.remove('held'));}$('pause').textContent=paused?'Resume':'Pause';$('pause').setAttribute('aria-pressed',String(paused));last=0;cv.focus({preventScroll:true});}
+$('pause').onclick=togglePause;
+const keys={z:'turn180',x:'turn360',w:'w',a:'a',s:'s',d:'d',f:'f',g:'g',q:'q',e:'e',shift:'shift',' ':'hop'};
+window.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='r'&&!e.repeat){e.preventDefault();reset();return;}if(k==='p'&&!e.repeat){e.preventDefault();togglePause();return;}if(keys[k]){unlockSound();if(k===' '&&e.target.tagName==='BUTTON')return;e.preventDefault();held.add(keys[k]);}});
+window.addEventListener('keyup',e=>{let key=keys[e.key.toLowerCase()];if(key)held.delete(key);});window.addEventListener('focus',()=>audio?.setActive(!paused));window.addEventListener('blur',()=>{audio?.setActive(false);held.clear();touchHeld.clear();document.querySelectorAll('.touch button').forEach(b=>b.classList.remove('held'));});
+document.querySelectorAll('.touch button').forEach(b=>{b.addEventListener('pointerdown',e=>{unlockSound();e.preventDefault();b.setPointerCapture(e.pointerId);touchHeld.set(e.pointerId,b.dataset.key);b.classList.add('held')});const release=e=>{touchHeld.delete(e.pointerId);b.classList.remove('held')};b.addEventListener('pointerup',release);b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',release);});
+function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+$('export').onclick=()=>{dl('HBL-007-tuning.json',JSON.stringify({version:7,lab:'AngelMech Hoverboard Dynamics 007',profile:activePreset,parameters:params,cinematic:{...fx}},null,2),'application/json');$('notice').textContent='Tuning exported.'};
+$('import').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let data=JSON.parse(await f.text()),p=data.parameters||data;if(!p||typeof p!=='object')throw Error();let n=0;for(let [k,o] of Object.entries(controls))if(typeof p[k]==='number'&&Number.isFinite(p[k])){params[k]=clamp(p[k],o.min,o.max);n++;}if(!n)throw Error();if(data.cinematic){for(const [,k,lo,hi] of fxControls)if(Number.isFinite(data.cinematic[k]))fx[k]=clamp(data.cinematic[k],lo,hi);if(typeof data.cinematic.enabled==='boolean')fx.enabled=data.cinematic.enabled;syncFX();}activePreset='custom';sync();$('notice').textContent='Tuning imported.';}catch{$('notice').textContent='Could not import: expected valid tuning JSON.';}e.target.value='';};
+$('exportRun').onclick=()=>{const meta='time_s,x_m,z_m,speed_kmh,height_m,magnetic_N,thrust_N,brake_N,slip_deg,world_y_m,vertical_boost_N,roof_landings,wall_angle_deg,wall_reserve,landing_retention,precision_landings,rail_rides,rail_distance_m,shortcuts,forward_speed_mps,reverse,mode,landing_grade,slide_phase,slide_count,counter_count,drift_blend,buff_remaining_s,buff_power,spin_name,spin_grade,spin_progress,spin_count,spin_retention,flow_count,flow_best,flow_links';dl('HBL-007-ride.csv',meta+'\n'+run.map(r=>r.join(',')).join('\n'),'text/csv');$('notice').textContent=run.length+' samples exported.';};
+const bars=[['thrust','Propulsion',1400],['boost','Vertical thrust',3000],['magnetic','Magnetic lift',3600],['brake','Brake',3500],['lateral','Lateral force',2400]];for(let [k,n,m] of bars){const d=document.createElement('div');d.className='meterrow';d.innerHTML='<span>'+n+'</span><div class="meter"><i id="bar_'+k+'"></i></div><output id="read_'+k+'">0 N</output>';$('forces').append(d);}
+function integrate(dt){const input=inputs(),x=s.x,z=s.z;P.advance(s,input,dt,params,terrain);
+ for(const e of s.events)if(e.type==="shortcut"){$('notice').textContent="Shortcut discovered — "+(Course.roofs.find(r=>r.id===e.id)?.name||e.id);}
+ if(s.x<-bound.x+1||s.x>bound.x-1||s.z<bound.z0+1||s.z>bound.z1-1){s.x=clamp(s.x,-bound.x+1,bound.x-1);s.z=clamp(s.z,bound.z0+1,bound.z1-1);s.vx*=.35;s.vz*=.35;boundaryAt=s.time;}
+ peak=Math.max(peak,s.speed*3.6);
+ const brakingNow=(s.telemetry.brake||0)>0&&!s.reverse;if(brakingNow&&!braking&&s.speed>1)braking={distance:0};if(braking){braking.distance+=Math.hypot(s.x-x,s.z-z);if(s.speed<.2){brakeDist=braking.distance;braking=null;}else if(!brakingNow)braking=null;}
+ updateFX(dt);audio?.update(s,params);for(const e of s.events)audio?.event(e,s);
+ if(s.time>=sampleAt){sampleAt=s.time+.10;let h=s.y-surface().height;history.push([s.time,s.speed*3.6,s.telemetry.magnetic]);while(history.length&&history[0][0]<s.time-12)history.shift();run.push([s.time,s.x,s.z,s.speed*3.6,h,s.telemetry.magnetic,s.telemetry.thrust,s.telemetry.brake,s.slip*180/Math.PI,s.y,s.telemetry.boost||0,s.roofLandings,s.telemetry.wallAngle||0,s.wallCharge,s.landingRetention,s.precisionLandings,s.railRides,s.railDistance+(s.rail?.distance||0),s.shortcuts.length,s.forwardSpeed,s.reverse?1:0].map(v=>v.toFixed(3)).concat(s.telemetry.mode,s.landingGrade,s.slidePhase,s.slideCount,s.counterCount,s.driftBlend.toFixed(3),Math.max(0,s.buffUntil-s.time).toFixed(3),s.buffUntil>s.time?s.buffPower:0,s.spinName,s.spinGrade,s.groundSpin?.progress.toFixed(3)||'0',s.spinCount,s.spinRetention.toFixed(3),s.flowTags.length,s.flowBest,s.flowTotal));if(run.length>18000)run.shift();}
+}
+function readout(){const t=s.telemetry,h=s.rail ? .32 :s.wall?params.hoverHeight:s.y-surface().height;$('speed').textContent=(s.speed*3.6).toFixed(1);$('zone').textContent=t.zone;$('state').textContent=paused?'PAUSED':t.mode.toUpperCase();const g=$('gear');g.textContent=s.reverse||s.forwardSpeed<-.18&&!s.wall&&!s.rail&&!s.groundSpin?'R':t.mode==='Polarity lock'?'L':t.mode==='Propulsion'||s.speed>.5?'D':'N';g.className=g.textContent==='R'?'gear reverse':'gear';const rcue=$('reverseCue');rcue.textContent=s.reverse?'S · REVERSE ENGAGED':t.reverseReady?'S · HOLD TO REVERSE '+Math.round((t.reverseProgress||0)*100)+'%':'S · BRAKE / REVERSE';rcue.className=s.reverse||t.reverseReady?'liftcue ready':'liftcue';$('alt').textContent=h.toFixed(2)+' m · FIELD '+Math.round(t.magnet*100)+'%';
+ for(let [k,n,m] of bars){$('bar_'+k).style.width=clamp((t[k]||0)/m*100,0,100)+'%';$('read_'+k).textContent=Math.round(t[k]||0)+' N';}
+ $('peak').textContent=peak.toFixed(1);$('slip').textContent=(s.slip*180/Math.PI).toFixed(0)+'°';$('score').textContent=s.score;$('energy').textContent=(t.kinetic/1000).toFixed(1)+' kJ';$('brakeDist').textContent=brakeDist===null?'—':brakeDist.toFixed(1);$('landings').textContent=s.landed+' / '+s.attempts;
+ $('roofCount').textContent=s.roofLandings;$('maxAlt').textContent=s.y.toFixed(1)+' m';
+ const cue=$('liftCue');cue.textContent=s.rail?'Q · RAIL VAULT':s.wall?'Q · WALL VAULT':t.cornerReady?'Q NOW · CORNER IMPULSE':s.qUsed?'Q · RECHARGES ON LANDING':t.zone.toLowerCase().includes('ramp')?'HOLD W · WAIT FOR Q NOW':'Q · VERTICAL THRUST READY';cue.className=t.cornerReady||s.rail||s.wall?'liftcue ready':'liftcue';
+ $('haloCue').textContent=t.overheadReady?'SHIFT + F · HALO READY':s.overhead&&s.overhead.progress<1?'HALO · '+Math.round(s.overhead.progress*100)+'%':'SHIFT + F · NEED AIR';
+ $('haloCue').className=t.overheadReady?'liftcue ready':'liftcue';
+ const wc=$('wallCue');wc.textContent=s.wall?'FIELD LATCHED · '+Math.round(s.wallCharge*100)+'%':s.wallGuiding?'MAGNETIC GUIDE · KEEP E':t.wallReady?'E NOW · HOLD TO LATCH':s.wallCharge<.65?'E · FIELD RECHARGING':'E · MAGNETIC WALL';
+ wc.className=s.wall||s.wallGuiding||t.wallReady?'liftcue ready':'liftcue';$('wallReserve').style.width=(s.wallCharge*100)+'%';
+ const cc=$('carveCue'),counter=t.counterReady,slidePossible=s.grounded&&!s.reverse&&s.speed>=params.driftMinSpeed;cc.textContent=s.counterActive?'COUNTERSTEER · GRIP RETURNING':counter?(s.slip<0?'A':'D')+' NOW · COUNTERSTEER':s.slidePhase?s.slidePhase.toUpperCase():slidePossible?'SHIFT + A/D · SLIDE READY':'SHIFT + A/D · GAIN SPEED';cc.className=counter||slidePossible||s.slidePhase?'liftcue ready':'liftcue';
+ const spinCue=$('spinCue'),gs=s.groundSpin;spinCue.textContent=gs?gs.locked?'✧ SPIN LOCKED':t.spinLockReady?'SPACE · LOCK NOW':s.spinName.toUpperCase()+' · '+Math.round(gs.progress*100)+'%':t.spinReady?'Z 180° / X 360° · READY':s.spinCooldown>0?'GROUND SPIN · RECOVERING':'Z / X · GAIN SPEED';spinCue.className=gs||t.spinReady?'liftcue ready':'liftcue';
+ $('spinMeter').style.width=(gs?gs.progress*100:0)+'%';$('spinCount').textContent=s.spinCount;$('spinRetention').textContent=s.spinAt>-50?Math.round(s.spinRetention*100)+'%':'—';$('spinPerfect').textContent=s.spinPerfect;
+ $('flowCount').textContent=s.flowTags.length;$('flowBest').textContent=s.flowBest;$('flowLinks').textContent=s.flowTotal;
+ $('flowTitle').textContent=s.flowActive?s.flowTags.length+' STAGE'+(s.flowTags.length===1?'':'S')+' · FLOW':'FLOW · READY';$('flowTitle').className=s.flowActive?'flow-title live':'flow-title';
+ $('flowLine').textContent=s.flowActive?s.flowTags.map(v=>v.label).join(' → '):'Link moves without stopping';$('flowTime').style.width=(s.flowActive?clamp(1-(s.time-s.flowLastAt)/params.flowWindow)*100:0)+'%';
+ const rem=Math.max(0,s.buffUntil-s.time),bc=$('buffCue');bc.textContent=rem>0?'✧ +'+Math.round(s.buffPower*100)+'% DRIVE · '+rem.toFixed(1)+'s':'✧ CLEAN TRICK · DRIVE BONUS';bc.className=rem>0?'liftcue buff-ready':'liftcue';$('buffMeter').style.width=clamp(rem/(params.trickBuffTime*(s.buffPower>=params.perfectBuffPower?1.25:1)))*100+'%';
+ $('slideCount').textContent=s.slideCount;$('slideBest').textContent=Math.round(s.slideBest)+'°';$('slideExit').textContent=s.slideExitRetention?Math.round(s.slideExitRetention*100)+'%':'—';$('counterCount').textContent=s.counterCount;$('buffCount').textContent=s.buffCount;
+ const rc=$('railCue');rc.textContent=s.rail?'RAIL LATCHED · '+s.rail.distance.toFixed(1)+' m':t.railReady?'E NOW · RAIL GRIND':'E · MAGNETIC RAIL';rc.className=s.rail||t.railReady?'liftcue ready':'liftcue';
+ const fc=$('flipCue');const canFlip=!s.wall&&!s.rail&&!s.overhead&&(!s.flip||s.flip.progress>=1);
+ fc.textContent=s.rail||s.wall?'Q · VAULT INTO F / G':s.overhead?'HALO IN PROGRESS':s.flip&&s.flip.progress<1?'F · ROTATION '+Math.round(s.flip.progress*100)+'%':s.grab?'G · GRAB HELD':s.airborne?'F / G · TRICK READY':'F / G · POP / GRAB';fc.className=s.airborne&&canFlip?'liftcue ready':'liftcue';
+ $('railRides').textContent=s.railRides;$('railDistance').textContent=(s.railDistance+(s.rail?.distance||0)).toFixed(1)+' m';$('shortcutCount').textContent=s.shortcuts.length+' / '+Course.roofs.filter(r=>r.hidden).length;
+ const lc=$('landCue');lc.textContent=gs?(gs.locked?'SPACE · SPIN LOCKED':t.spinLockReady?'SPACE · LOCK NOW':'SPACE · WAIT FOR LOCK'):s.time-s.braceAt<.6?'BRACE LOCKED':t.landingReady?'SPACE · LAND NOW':s.airborne?'SPACE · WAIT FOR LANDING':'SPACE · HOP / BRACE';
+ lc.className=t.spinLockReady||gs?.locked||t.landingReady||s.time-s.braceAt<.6?'liftcue ready':'liftcue';
+ $('wallAngle').textContent=Math.round(t.wallAngle||0)+'°';$('wallBest').textContent=Math.round(s.wallBestAngle)+'°';$('wallDist').textContent=(s.wallDistance+(s.wall?.distance||0)).toFixed(1)+' m';
+ $('grade').textContent=s.landingGrade||'—';$('retention').textContent=s.landingGrade?Math.round(s.landingRetention*100)+'%':'—';$('precision').textContent=s.precisionLandings;$('chain').textContent=s.maxChain;
+
+ let trick=$('trick'),title='',detail='';if(gs){title=s.spinName+' · '+gs.degrees+'°';detail=gs.locked?'Magnetic lock · perfect timing':t.spinLockReady?'SPACE NOW · perfect finish':'Rotating · '+Math.round(gs.progress*100)+'%';}else if(s.time-s.spinAt<1.65){title=s.spinName;detail=s.spinGrade+' · '+Math.round(s.spinRetention*100)+'% entry speed';}else if(s.rail){title=s.rail.surface.name;detail='Magnetic grind · '+s.rail.distance.toFixed(1)+' m · Q vault / release E';}else if(s.time-s.railExitAt<1.0){title=s.railExitReason==='Vault'?'Rail vault':'Rail release';detail=s.railExitReason+' · F / G in the air';}else if(s.wall){title='Magnetic wall ride';detail=Math.round(t.wallAngle||0)+'° · '+Math.round(s.wallCharge*100)+'% field · '+(s.wall.surface.side===-1?'A climb / D descend':'D climb / A descend')+' / Q vault';}else if(s.time-s.wallExitAt<1.0){title=s.wallExitReason==='Vault'?'Wall vault':'Wall release';detail=s.wallExitReason+' · continue with F / G';}else if(s.time-s.roofAt<2.4){title='Rooftop reached';detail=s.lastLanding+' · Brake or carve to stay on the deck.';}else if(s.combo.length){title=s.combo.map(v=>v.name).join(' + ');detail=(s.overhead?'Halo rotation '+Math.round(s.overhead.progress*100)+'% · ':s.flip?'Rotation '+Math.round(s.flip.progress*100)+'% · ':'')+s.airTime.toFixed(2)+'s air';}else if(s.time-s.landingAt<2.3){title=s.lastTrick;detail=s.lastLanding;}else if(s.time-s.overheadDeniedAt<1.3){title='Halo needs more air';detail='Boost with Q, then Shift + F when ready.';}else if(s.time-s.roofBlockedAt<1.3){title='Roof clearance not reached';detail='Try Q at the gold launch lip.';}else if(s.time-s.lastBoostAt<1.25){title=s.lastBoost;detail='Vertical momentum · '+s.vy.toFixed(1)+' m/s';}else if(s.slidePhase){title=s.slidePhase;detail='Slip '+Math.abs(s.slip*180/Math.PI).toFixed(0)+'° · '+(counter?'countersteer to regain grip':'release Shift for grip');}else if(s.time-boundaryAt<1.3){title='Safety boundary';detail='Turn back into the proving ground.';}
+ if(title){trick.classList.add('active');trick.replaceChildren(Object.assign(document.createElement('strong'),{textContent:title}),document.createTextNode(detail));}else trick.classList.remove('active');
+ $('traceText').textContent='Field deviation '+(t.hoverError>=0?'+':'')+t.hoverError.toFixed(2)+' m · Grade acceleration '+(t.slopeAccel||0).toFixed(2)+' m/s² · Air time '+s.airTime.toFixed(2)+' s · '+(braking?'Measuring stop: '+braking.distance.toFixed(1)+' m':'Hold S until still for stopping distance.');
+}
+// Perspective software renderer. Uses world coordinates from the independent physics core.
+let W=0,H=0;const mul=(a,k)=>a.map(x=>x*k),add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((n,x,i)=>n+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>mul(a,1/(Math.hypot(...a)||1));
+function resize(){let r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=Math.max(300,Math.round(r.width*d));H=Math.max(280,Math.round(r.height*d));if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}}
+let eye,forward,right,up,focal;
+let wake=[],sparks=[],lastWake=-100,spawnAcc=0,impactPulse=0,boostPulse=0,seed=9137;
+function clearFX(){wake=[];sparks=[];lastWake=-100;spawnAcc=0;impactPulse=0;boostPulse=0;}
+const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+function burst(n,power=1,hue=174){
+ for(let j=0;j<n&&sparks.length<185;j++){
+  const a=rnd()*Math.PI*2,m=(1+rnd()*3.4)*power,life=.22+rnd()*.48;
+  sparks.push({x:s.x+(rnd()-.5)*.9,y:s.y-.11+(rnd()-.5)*.35,z:s.z+(rnd()-.5)*1.6,vx:-s.vx*.24+Math.cos(a)*m,vy:(rnd()*2.7+.3)*power-s.vy*.10,vz:-s.vz*.24+Math.sin(a)*m,life,max:life,hue:(hue+rnd()*125)%360,size:.8+rnd()*1.9});
+ }
+}
+function updateFX(dt){
+ impactPulse*=Math.exp(-7*dt);boostPulse*=Math.exp(-4*dt);
+ if(!fx.enabled)return;
+ for(const e of s.events){
+  if(e.type==='boost'||((e.type==='wall-exit'||e.type==='rail-exit')&&e.pop)){boostPulse=1;burst(Math.round(21*fx.sparks),1.15,160);}
+  if(e.type==='rail-enter'||e.type==='wall-enter')burst(Math.round(24*fx.sparks),1.05,174);
+  if(e.type==='landing'){impactPulse=Math.min(1,.22+(e.impact||0)/14);burst(Math.round((e.clean?12:24)*fx.sparks),e.clean?.8:1.35,e.clean?165:19);}
+  if(e.type==='trick-buff')burst(Math.round(34*fx.sparks),1.4,47);
+  if(e.type==='slide-enter'||e.type==='countersteer')burst(Math.round(15*fx.sparks),.9,286);
+  if(e.type==='spin-enter')burst(Math.round(20*fx.sparks),.95,220);
+  if(e.type==='spin-lock'||e.type==='spin-exit'&&e.clean)burst(Math.round(24*fx.sparks),1.2,e.perfect?44:190);
+  if(e.type==='flow-link')burst(Math.round(20*fx.sparks),1,167+e.count*24);
+  if(e.type==='reverse-engage')burst(Math.round(7*fx.sparks),.65,295);
+ }
+ const intensity=clamp(s.speed/32,0,1),rail=!!s.rail,wall=!!s.wall;
+ const active=s.speed>2.3||rail||wall||(s.telemetry.boost||0)>20;
+ if(active&&s.time-lastWake>=.035&&fx.intensity>0){
+  if(s.time-lastWake>.20)wake=[];
+  const yaw=s.wall?s.wallHeading:s.yaw+(s.groundSpinYaw||0),tilt=s.wallTilt||0,rx=Math.cos(yaw),rz=-Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),w=.43+.11*intensity;
+  const point=sign=>[s.x+sign*w*rx*ct,s.y-.09+sign*w*rx*st,s.z+sign*w*rz];
+  wake.push({a:point(-1),b:point(1),time:s.time,power:.32+.68*intensity,hue:rail?161:wall?279:s.reverse?320:s.groundSpin?210:s.buffUntil>s.time?44:s.driftBlend>.15?285:166});lastWake=s.time;
+ }
+ while(wake.length&&(s.time-wake[0].time>fx.length||wake.length>68))wake.shift();
+ const friction=rail||wall?28+intensity*22:s.driftBlend>.15?18+intensity*20:(s.telemetry.brake||0)>250&&s.speed>4?12+intensity*13:(s.telemetry.boost||0)>50?34:0;
+ spawnAcc+=friction*fx.sparks*dt;const n=Math.floor(spawnAcc);spawnAcc-=n;if(n)burst(n,rail||wall?.75:.9,rail?155:wall||s.driftBlend>.15?278:28);
+ for(const p of sparks){p.life-=dt;p.vy-=3.4*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;}
+ sparks=sparks.filter(p=>p.life>0);
+}
+function setupCamera(dt){
+ const motion=fx.enabled&&!overhead?fx.camera:0,sp=clamp(s.speed/40,0,1);
+ // Direction of velocity does not affect the chase heading.
+ const targetYaw=s.yaw;
+ if(!cam)cam={heading:targetYaw,eye:null,aim:null,bank:0,fov:1};
+ const turn=Math.atan2(Math.sin(targetYaw-cam.heading),Math.cos(targetYaw-cam.heading));cam.heading+=turn*(1-Math.exp(-5*Math.max(dt,.016)));
+ const sin=Math.sin(cam.heading),cos=Math.cos(cam.heading);
+ const dist=overhead?17:8.2+Math.min(7,s.speed*.14)+motion*(sp*2.0+boostPulse*1.4)-(s.airborne?1.1:0);
+ const side=motion*clamp(s.lean||0,-.65,.65)*1.6;
+ const dest=[s.x-sin*dist+cos*side-(s.wall?3.5:0),s.y+(overhead?27:4.9+Math.min(2.1,s.speed*.06)+motion*(sp*.6+boostPulse*.45-impactPulse*.26)),s.z-cos*dist-sin*side];
+ const look=overhead?3:5.5+motion*sp*5.0;
+ const aim=[s.x+sin*look,s.y+.38+motion*boostPulse*.5,s.z+cos*look];
+ if(!cam.eye){cam.eye=dest;cam.aim=aim;}
+ const ease=1-Math.exp(-8*Math.max(dt,.016));cam.eye=cam.eye.map((v,i)=>mix(v,dest[i],ease));cam.aim=cam.aim.map((v,i)=>mix(v,aim[i],ease));
+ cam.bank=mix(cam.bank,motion*clamp(s.lean||0,-.65,.65)*.14,ease);
+ cam.fov=mix(cam.fov,1-motion*(sp*.12+boostPulse*.045),ease);
+ eye=cam.eye;forward=norm(sub(cam.aim,eye));const r=norm(cross([0,1,0],forward)),u=cross(forward,r),b=cam.bank;right=add(mul(r,Math.cos(b)),mul(u,Math.sin(b)));up=add(mul(u,Math.cos(b)),mul(r,-Math.sin(b)));
+ focal=H*.92*cam.fov;
+}
+const local=p=>{let d=sub(p,eye);return [dot(d,right),dot(d,up),dot(d,forward)]};
+const screen=p=>[W/2+p[0]/p[2]*focal,H*.48-p[1]/p[2]*focal];
+function clip(poly){let out=[];for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],aa=a[2]>.3,bb=b[2]>.3;if(aa)out.push(a);if(aa!==bb){let t=(.3-a[2])/(b[2]-a[2]);out.push(a.map((v,n)=>mix(v,b[n],t)));}}return out;}
+function poly(points,fill,stroke,width=1){let p=clip(points.map(local));if(p.length<3)return;ctx.beginPath();p.forEach((v,i)=>{let q=screen(v);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+function line(a,b,color,w=1){let u=local(a),v=local(b);if(u[2]<.3&&v[2]<.3)return;if(u[2]<.3)u=u.map((n,i)=>mix(n,v[i],(.3-u[2])/(v[2]-u[2])));if(v[2]<.3)v=v.map((n,i)=>mix(n,u[i],(.3-v[2])/(u[2]-v[2])));ctx.beginPath();ctx.moveTo(...screen(u));ctx.lineTo(...screen(v));ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();}
+function dot3(p,r,c){let q=local(p);if(q[2]<.3)return;q=screen(q);ctx.fillStyle=c;ctx.beginPath();ctx.arc(q[0],q[1],r,0,Math.PI*2);ctx.fill();}
+function drawWake(){
+ if(!fx.enabled)return;
+ ctx.save();ctx.globalCompositeOperation='screen';ctx.lineCap='round';
+ for(let j=1;j<wake.length;j++){
+  const a=wake[j-1],b=wake[j],age=(s.time-b.time)/fx.length,fade=clamp(1-age,0,1)**1.65*fx.intensity*b.power;
+  if(fade<.008||b.time-a.time>.18)continue;
+  for(let side=0;side<2;side++){
+   const h=(b.hue+side*65+age*105+18*Math.sin(b.time*6))%360,p=side?'b':'a';
+   line(a[p],b[p],'hsla('+h+',95%,63%,'+clamp(fade*.17)+')',10*fade+3);
+   line(a[p],b[p],'hsla('+h+',96%,66%,'+clamp(fade*.60)+')',4.5*fade+1.1);
+   line(a[p],b[p],'hsla('+h+',100%,83%,'+clamp(fade*.83)+')',1.15*fade+.65);
+  }
+ }
+ for(const p of sparks){const f=clamp(p.life/p.max),a=clamp(f*.92*fx.sparks);if(a<.025)continue;
+  const q=[p.x,p.y,p.z],tail=[p.x-p.vx*.045,p.y-p.vy*.045,p.z-p.vz*.045];line(tail,q,'hsla('+p.hue+',95%,63%,'+a*.24+')',p.size*3);line(tail,q,'hsla('+p.hue+',95%,83%,'+a+')',p.size);dot3(q,p.size*.65,'hsla('+p.hue+',100%,92%,'+a+')');
+ }
+ ctx.restore();
+}
+function speedVeil(){
+ if(!fx.enabled||fx.intensity<=0||reduced||fx.camera<=0)return;
+ const intensity=clamp((s.speed-12)/25,0,1)*fx.intensity*fx.camera;if(intensity<=0)return;
+ ctx.save();ctx.strokeStyle='rgba(190,235,255,'+clamp(.16*intensity)+')';ctx.lineWidth=1.25;
+ for(let j=0;j<18;j++){const a=j*Math.PI*2/18+.19,ux=Math.cos(a),uy=Math.sin(a),cycle=((s.time*(.8+s.speed*.018)+j*.317)%1),d=.67+cycle*.36,len=.055+.08*intensity;const x=W/2+ux*W*.56*d,y=H/2+uy*H*.63*d;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+ux*W*len,y+uy*H*len);ctx.stroke();}
+ ctx.restore();
+}
+function sky(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b152b');g.addColorStop(.45,'#3b3b60');g.addColorStop(1,'#13242e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);let moon=(x,y,r,c)=>{let g=ctx.createRadialGradient(x,y,0,x,y,r*3);g.addColorStop(0,c);g.addColorStop(.34,c);g.addColorStop(.36,'#d5bfe55a');g.addColorStop(1,'#d5bfe500');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*3,0,Math.PI*2);ctx.fill();};moon(W*.72,H*.13,H*.036,'#fff0db');moon(W*.80,H*.075,H*.018,'#b9e4e3');ctx.fillStyle='#191c32';ctx.beginPath();ctx.moveTo(0,H*.34);for(let j=0;j<=16;j++)ctx.lineTo(W*j/16,H*(.31+.025*Math.sin(j*2.4)+.025*Math.cos(j*.7)));ctx.lineTo(W,H*.49);ctx.lineTo(0,H*.49);ctx.fill();}
+ // Static terrain tiles are cached once; per-frame work is limited to nearby cells.
+const tileCell=6,tileCols=Math.ceil(2*bound.x/tileCell),tileRows=Math.ceil((bound.z1-bound.z0)/tileCell),tileGrid=[];
+for(let iz=0;iz<tileRows;iz++)for(let ix=0;ix<tileCols;ix++){
+ const x=-bound.x+ix*tileCell,z=bound.z0+iz*tileCell,cell=tileCell,t=terrain(x+3,z+3),h=Course.hill(x+3,z+3),heavy=t.name==='Longline speedway',hill=h.height>0;
+ const connector=[-120,24,108,216,288].some(v=>z>=v&&z<v+6)&&!hill&&!heavy;
+ const c=connector?'#34384c':heavy?'#243e49':t.name==='Magnetic rail'?'#254849':t.name==='Drift deck'?'#423454':hill?(Math.abs((x+z)/cell)%2?'#323b50':'#29364a'):(Math.abs((x+z)/cell)%2?'#292939':'#252738');
+ const edge=connector?'#aea1d46f':heavy?'#74b8c16a':t.name==='Magnetic rail'?'#70c1b08c':t.name==='Drift deck'?'#ad8fcd68':hill?'#83b8d57a':'#767c9942';
+ const yy=(xx,zz)=>Course.hill(xx,zz).height;tileGrid.push({mid:[x+3,h.height,z+3],p:[[x,yy(x,z),z],[x+cell,yy(x+cell,z),z],[x+cell,yy(x+cell,z+cell),z+cell],[x,yy(x,z+cell),z+cell]],c,edge});
+}
+function renderCoast(){
+ const x=bound.x+1,z0=Math.max(bound.z0,s.z-155),z1=Math.min(bound.z1,s.z+155);
+ poly([[x,-.38,z0],[x+95,-.38,z0],[x+95,-.38,z1],[x,-.38,z1]],'#24445a','#71c6d380',1);
+ for(let k=0;k<8;k++){let xx=x+3+k*8+Math.sin(s.time*.7+k)*.7;line([xx,-.34,z0],[xx,-.34,z1],k%2?'#7ccac04d':'#bfc8e43c',1.2);}
+}
+function terrainRender(){
+ const tiles=[],cell=tileCell,range=130,xmin=Math.max(-bound.x,Math.floor((s.x-range)/cell)*cell),xmax=Math.min(bound.x,s.x+range),zmin=Math.max(bound.z0,Math.floor((s.z-range)/cell)*cell),zmax=Math.min(bound.z1,s.z+range);
+ for(let iz=Math.max(0,Math.floor((zmin-bound.z0)/cell));iz<tileRows&&bound.z0+iz*cell<zmax;iz++)for(let ix=Math.max(0,Math.floor((xmin+bound.x)/cell));ix<tileCols&&-bound.x+ix*cell<xmax;ix++){
+  const t=tileGrid[iz*tileCols+ix],d=local(t.mid)[2];if(d<-15||(t.mid[0]-s.x)**2+(t.mid[2]-s.z)**2>range*range)continue;
+  tiles.push({d,p:t.p,c:t.c,edge:t.edge});
+ }
+ tiles.sort((a,b)=>b.d-a.d);for(const t of tiles)poly(t.p,t.c,t.edge);
+ for(let z=zmin;z<zmax;z+=6){
+  for(const [x,col] of [[-24,'#a8f2d8'],[-12,'#8be1cd'],[12,'#c0a6ed'],[24,'#c0a6ed'],[-61,'#90eee1'],[-53,'#90eee1']])line([x,.025,z],[x,.025,z+6],col,1.4);
+  for(const x of [-57,0])if(!Course.ramps.some(r=>x>=r.x0&&x<=r.x1&&z>=r.z0-3&&z<r.z1)&&!Course.roofs.some(r=>x>=r.x0&&x<=r.x1&&z>=r.z0-2&&z<r.z1))poly([[x-.09,.025,z],[x+.09,.025,z],[x+.09,.025,z+2.8],[x-.09,.025,z+2.8]],'#dbbbcf8c');
+ }
+ for(let z=zmin;z<zmax;z+=12)for(const x of [-bound.x,bound.x]){line([x,0,z],[x,1.9,z],'#9c85b8',2);dot3([x,1.9,z],2,'#d0f4ec');line([x,.1,z],[x,.1,Math.min(z+12,bound.z1)],'#c886b9',2);}
+ for(let x=xmin;x<xmax;x+=6)for(const z of [bound.z0,bound.z1])line([x,.05,z],[x+6,.05,z],'#c48aaa',2);
+ const structures=[...Course.ramps.map(r=>({r,type:'ramp'})),...Course.roofs.map(r=>({r,type:'roof'})),...Course.walls.map(r=>({r,type:'wall'}))];
+ structures.sort((a,b)=>local([(b.r.x0+(b.r.x1??b.r.x0))/2,0,(b.r.z0+b.r.z1)/2])[2]-local([(a.r.x0+(a.r.x1??a.r.x0))/2,0,(a.r.z0+a.r.z1)/2])[2]);
+ for(const a of structures){const r=a.r;if(Math.hypot(r.x0-s.x,(r.z0+r.z1)/2-s.z)>190)continue;if(a.type==='ramp')renderRamp(r);else if(a.type==='roof')renderRoof(r);else renderWall(r);}
+ for(const p of Course.pads.filter(p=>!p.y))renderPad(p,.045);
+ for(const r of Course.rails)renderRail(r);
+ for(const q of [[-57,0,-108,'LONGLINE'],[-78,0,34,'PEARL CABLE'],[76,0,-74,'CORAL RAIL'],[0,0,148,'MOONSPIRE'],[75,0,109,'LANTERN'],[-88,0,190,'MOON BASIN']])labelWorld(q);
+}
+function renderRamp(r){
+ const h=(x,z)=>[x,(z-r.z0)*r.height/(r.z1-r.z0)+.02,z],{x0,x1,z0,z1}=r;
+ poly([[x0,0,z1],[x1,0,z1],h(x1,z1),h(x0,z1)],'#302639','#d9b0a3',1.3);
+ poly([[x0,0,z0],[x0,0,z1],h(x0,z1)],'#382c42','#e4b2a0');poly([[x1,0,z0],[x1,0,z1],h(x1,z1)],'#382c42','#e4b2a0');
+ for(let z=z0;z<z1;z+=3){const e=Math.min(z1,z+3);poly([h(x0,z),h(x1,z),h(x1,e),h(x0,e)],'#694b51','#b4897f',1);}
+ const lip=z1-r.lip;poly([h(x0,lip),h(x1,lip),h(x1,z1),h(x0,z1)],s.telemetry.cornerReady?'#f6f2b7':'#ba8a70','#ffe1bd',1.8);
+ for(let x=x0+2;x<x1;x+=2.2)poly([h(x-.7,lip+.4),h(x+.7,lip+.4),h(x,z1-.4)],'#ffebc5');
+}
+function renderRail(r){
+ const p=r.points,active=s.rail?.surface.id===r.id,col=active?'#fff5bd':r.color;
+ for(let j=0;j<p.length-1;j++){const a=p[j],b=p[j+1];if(Math.hypot(a[0]-s.x,a[2]-s.z)>180)continue;line(a,b,'#141624',7);line(a,b,col,active?5:3.6);}
+ const len=P.railGeometry(r).length;for(let u=0;u<=len;u+=7){const q=P.railPose(r,u).point;let floor=Course.terrain(q[0],q[2]);const base=floor.roofHeight&&floor.roofHeight<q[1]?floor.roofHeight:floor.height; if(r.kind!=='Suspended cable'||u%28<1)line(q,[q[0],base,q[2]],'#716b86',1.6);dot3(q,active?3:2.3,col);}
+}
+function labelWorld([x,y,z,name]){const q=local([x,y+2.8,z]);if(q[2]<9||q[2]>95)return;const [sx,sy]=screen(q);if(sx<35||sx>W-35||sy<30||sy>H-30)return;ctx.font='bold 10px monospace';ctx.textAlign='center';ctx.fillStyle='#172337df';ctx.fillRect(sx-45,sy-10,90,19);ctx.strokeStyle='#a0d9d8';ctx.strokeRect(sx-45,sy-10,90,19);ctx.fillStyle='#f5e3ce';ctx.fillText(name,sx,sy+3);}
+function renderPad(p,h){
+ const point=(x,z)=>[x,h,z];
+ poly([point(p.x0,p.z0),point(p.x1,p.z0),point(p.x1,p.z1),point(p.x0,p.z1)],'#bb9b5e45','#ffdf9c',2);
+ const cx=(p.x0+p.x1)/2,cz=(p.z0+p.z1)/2;
+ line(point(cx-1.3,cz),point(cx+1.3,cz),'#ffebba',2.4);line(point(cx,cz-1.3),point(cx,cz+1.3),'#ffebba',2.4);
+ for(let i=0;i<4;i++){const z=p.z0+.6+i*.65;line(point(p.x0+.45,z),point(p.x0+1.6,z),'#ffe3a6',2);line(point(p.x1-.45,z),point(p.x1-1.6,z),'#ffe3a6',2)}
+}
+function renderWall(w){
+ const r=w.radius,arc=r*Math.PI/2,total=arc+w.verticalHeight;
+ const point=(u,z,h=0)=>{const pose=P.wallPose(w,u,h);return [pose.x,pose.y,z]};
+ const panels=[];
+ for(let z=w.z0;z<w.z1;z+=5.7)for(let j=0;j<12;j++){
+  const a=j*total/12,b=(j+1)*total/12,z1=Math.min(w.z1,z+5.7);
+  const p=[point(a,z),point(b,z),point(b,z1),point(a,z1)];
+  if(local(point((a+b)/2,(z+z1)/2))[2]<-5)continue;
+  panels.push({p,d:local(point((a+b)/2,(z+z1)/2))[2],j,z});
+ }
+ panels.sort((a,b)=>b.d-a.d);
+ for(const v of panels){const c=v.j%3===0?'#354f60':v.j%2?'#294c56':'#293b50';poly(v.p,c,'#82c9cf55',1);}
+ for(let j of [0,3,6,9,12])line(point(j*total/12,w.z0,.028),point(j*total/12,w.z1,.028),j===0?'#aaf6dc':'#7ac7c4',j===0?3:1.8);
+ for(let z=w.z0;z<w.z1;z+=5.7){
+  const glow=s.wall?.surface.id===w.id?'#e0ffe9':s.telemetry.wallReady?'#ffefae':'#80d8d1';
+  for(let j=0;j<12;j++)line(point(j*total/12,z,.035),point((j+1)*total/12,z,.035),glow,j%3===0?2.2:1);
+  const c=Math.min(w.z1-.3,z+2.2);poly([point(1.2,c-1,.03),point(2.3,c,.03),point(1.2,c+1,.03)],glow);
+ }
+}
+function renderRoof(roof){
+ const {x0,x1,z0,z1,height:h}=roof;
+ const walls=[
+ {p:[[x0,0,z0],[x1,0,z0],[x1,h,z0],[x0,h,z0]],c:'#463951',visible:eye[2]<z0},
+ {p:[[x0,0,z1],[x1,0,z1],[x1,h,z1],[x0,h,z1]],c:'#302b40',visible:eye[2]>z1},
+ {p:[[x0,0,z0],[x0,0,z1],[x0,h,z1],[x0,h,z0]],c:'#36364d',visible:eye[0]<x0},
+ {p:[[x1,0,z0],[x1,0,z1],[x1,h,z1],[x1,h,z0]],c:'#333347',visible:eye[0]>x1}
+ ];
+ for(let w of walls.filter(w=>w.visible).sort((a,b)=>local(b.p[0])[2]-local(a.p[0])[2])){
+  poly(w.p,w.c,'#a584aa',1.4);const [a,b]=w.p;
+  const pane=(t,y)=>[mix(a[0],b[0],t),y,mix(a[2],b[2],t)];
+  for(let k=0;k<10;k++){const l=(k+.16)/10,r=(k+.84)/10;poly([pane(l,2.6),pane(r,2.6),pane(r,5.3),pane(l,5.3)],k%3?'#415969':'#ac829e','#d9c0c9aa',.7);}
+  line(pane(0,h-.18),pane(1,h-.18),'#ffc4e5',2.4);line(pane(0,.14),pane(1,.14),'#81d8c4',1.4);
+ }
+ if(eye[1]>h-.4){poly([[x0,h,z0],[x1,h,z0],[x1,h,z1],[x0,h,z1]],'#4b4359','#f7bbd7',2);
+  for(let x=x0;x<=x1;x+=4)line([x,h+.02,z0],[x,h+.02,z1],'#a1a1b86b',1);
+  for(let z=z0;z<z1;z+=6)line([x0,h+.02,z],[x1,h+.02,z],'#a1a1b86b',1);
+  poly([[x0+.4,h+.03,z0+.4],[x1-.4,h+.03,z0+.4],[x1-.4,h+.03,z0+3],[x0+.4,h+.03,z0+3]],'#a9ebcd','#f7eedc',1.1);
+  for(let z=z0+7;z<z1-6;z+=7)poly([[0,h+.035,z+2],[-.75,h+.035,z],[.75,h+.035,z]],'#c5e9de9e');
+  for(const p of Course.pads.filter(p=>p.y===h&&p.x0>=x0&&p.x1<=x1&&p.z0>=z0&&p.z1<=z1))renderPad(p,h+.045);
+  poly([[x0+.5,h+.04,z1-2],[x1-.5,h+.04,z1-2],[x1-.5,h+.04,z1-.5],[x0+.5,h+.04,z1-.5]],'#f5a8bd');
+ }
+}
+const rot=(x,y,ang)=>[x*Math.cos(ang)-y*Math.sin(ang),x*Math.sin(ang)+y*Math.cos(ang)];
+function board(){
+ const wallPose=s.wall?P.wallPose(s.wall.surface,s.wall.u,params.hoverHeight):null;const ground=surface().height,groundPoint=s.rail?[s.x,s.y-.32,s.z]:wallPose?[s.x-wallPose.normal[0]*params.hoverHeight,s.y-wallPose.normal[1]*params.hoverHeight,s.z]:[s.x,ground+.03,s.z],q=local(groundPoint);
+ if(q[2]>.3){let [x,y]=screen(q),r=clamp(focal/q[2]*1.45,8,210),g=ctx.createRadialGradient(x,y,1,x,y,r);g.addColorStop(0,'#0507108a');g.addColorStop(.3,'#09131a60');g.addColorStop(.52,'#a0f1d05c');g.addColorStop(.8,'#4abed014');g.addColorStop(1,'#69e4d000');ctx.fillStyle=g;ctx.save();ctx.translate(x,y);ctx.scale(1,.44);ctx.translate(-x,-y);ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();}
+ const yaw=s.wall?s.wallHeading:s.yaw+(s.groundSpinYaw||0),fx=Math.sin(yaw),fz=Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
+ const tilt=s.wallTilt||0,ct=Math.cos(tilt),st=Math.sin(tilt);
+ const world=(x,y,z)=>{const across=x*rx+z*fx;return [s.x+across*ct-y*st,s.y+across*st+y*ct,s.z+x*rz+z*fz]};
+ if(s.rail){for(let j=0;j<7;j++){const z=-1.25+j*.39;line(world(0,-.12,z),world(0,-.4,z),'#fff2c5',2.3);}}
+ if(s.wall){for(let j=0;j<9;j++){const z=-1.25+j*.31;line(world(0,-.12,z),world(0,-params.hoverHeight,z),'#a8ffd9bb',1.8);}}
+
+ if(s.groundSpin){const gs=s.groundSpin,glow=gs.locked?'#ffe6a7':s.telemetry.spinLockReady?'#fff3ce':'#accff8';for(let j=0;j<32;j++){const a=j/32*Math.PI*2,b=(j+.72)/32*Math.PI*2,r=1.95;line([s.x+Math.cos(a)*r,s.y-.24,s.z+Math.sin(a)*r],[s.x+Math.cos(b)*r,s.y-.24,s.z+Math.sin(b)*r],j/32<gs.progress?glow:'#8597ba65',j/32<gs.progress?3:1);}}
+ const transform=(x,y,z)=>{[x,z]=rot(x,z,(s.trickYaw||0)+(s.overheadYaw||0));[y,z]=rot(y,z,s.spin+s.pitch);[x,y]=rot(x,y,s.roll);return world(x,y+(s.overheadLift||0),z)};
+ const shape=[[-.28,-1.5],[-.54,-1.18],[-.58,-.65],[-.46,.35],[-.58,.98],[-.34,1.46],[0,1.64],[.34,1.46],[.58,.98],[.46,.35],[.58,-.65],[.54,-1.18],[.28,-1.5],[0,-1.65]];
+ let a=shape.map(([x,z])=>transform(x,.08,z)),b=shape.map(([x,z])=>transform(x,-.13,z));
+ for(let i=0;i<a.length;i++)poly([a[i],a[(i+1)%a.length],b[(i+1)%a.length],b[i]],i%2?'#828097':'#b3a1b9','#ffcee8',.9);
+ poly(b,'#202f45','#a6f7df',2.5);poly(a,'#1c192a','#eee1e7',1.8);
+ poly([transform(-.20,.09,-1.24),transform(.20,.09,-1.24),transform(.16,.09,1.15),transform(0,.09,1.42),transform(-.16,.09,1.15)],'#807492','#bedfdc',1);
+ for(let sign of [-1,1]){let c=sign<0?'#a5f4e0':'#f4a7cf';line(transform(sign*.52,.01,-.9),transform(sign*.51,.01,1.02),c,3);line(transform(sign*.23,.10,-.6),transform(sign*.23,.10,.62),'#f0d6dd',1.5);}
+ // Layered propulsion exhaust, aligned with facing direction; trail reflects thrust only.
+ if(s.telemetry.boost>10){for(let j=0;j<14;j++){const a=j*Math.PI*2/14,xx=Math.cos(a)*.3,zz=Math.sin(a)*.85;line(transform(xx,-.13,zz),transform(xx*1.2,-1.1-(j%3)*.18,zz*1.1),j%2?'#e8c0ff':'#9ef4db',2.5);}}
+ if(s.telemetry.thrust>10){for(let j=0;j<12;j++){let v=j/12,tail=(1.6+v*(.7+s.speed*.09))*(s.reverse?-1:1),offset=Math.sin(j*3.7+s.time*19)*.11;line(transform(offset,-.02,-tail),transform(offset,-.03,-tail-.18),'rgba(116,240,224,'+(.72*(1-v))+')',2.4*(1-v)+.4);}}
+ // Rider stays upright relative to the flight path; crouch and reach make grabs readable.
+ const body=(x,y,z)=>{const lean=s.lean;return world(x*Math.cos(lean)-y*Math.sin(lean),x*Math.sin(lean)+y*Math.cos(lean),z)};
+ let crouch=s.grabPose*.46+(s.airborne?.19:0)+(s.groundSpin?.progress?Math.sin(s.groundSpin.progress*Math.PI)*.24:0),hip=body(0,.91-crouch,0),shoulder=body(0,1.48-crouch,.02),head=body(0,1.75-crouch,.04);
+ function limb(a,b,c,w){line(a,b,'#121421',w+3);line(a,b,c,w);}
+ let scale=clamp(focal/local(hip)[2],15,115);
+ for(let side of [-1,1]){let foot=s.overhead?body(side*.18,.15+(s.overheadLift||0)*.22,side*.45):transform(side*.18,.13,side*.55),knee=body(side*.22,.53-crouch*.45,side*.44+.14);limb(hip,knee,'#30263c',scale*.17);limb(knee,foot,'#4d3c55',scale*.16);limb(foot,add(foot,[fx*.12,0,fz*.12]),'#c9c1cb',scale*.12);}
+ limb(hip,shoulder,'#706485',scale*.31);let arm=body(-.48,1.19-crouch,.13),arm2=body(.48,1.18-crouch,-.04);
+ if(s.overhead&&s.overheadLift>.6){arm=body(-.46,1.69+(s.overheadLift-1.2)*.42,.03);arm2=body(.46,1.69+(s.overheadLift-1.2)*.42,.03);}else if(s.grab){let d=s.grab.dir;let hand=transform(d==='a'?-.52:d==='d'?.52:.31,.1,d==='w'?1.30:d==='s'?-1.28:0);if(d==='a')arm=hand;else arm2=hand;}
+ limb(shoulder,arm,'#e6bfcf',scale*.115);limb(shoulder,arm2,'#d9c8dc',scale*.115);dot3(head,scale*.155,'#e7c4cc');dot3(body(0,1.84-crouch,.04),scale*.17,'#c1a1de');line(body(-.15,1.78-crouch,.14),body(.15,1.78-crouch,.14),'#a9f6e7',scale*.055);
+}
+function drawMap(){
+ const w=map.width,h=map.height;mc.clearRect(0,0,w,h);const mx=x=>(x+bound.x)/(2*bound.x)*(w-14)+7,mz=z=>h-7-(z-bound.z0)/(bound.z1-bound.z0)*(h-14);
+ mc.fillStyle='#222437';mc.fillRect(7,7,w-14,h-14);
+ const rect=(x,z,x2,z2,col)=>{mc.fillStyle=col;mc.fillRect(mx(x),mz(z2),mx(x2)-mx(x),mz(z)-mz(z2));};
+ rect(-48,-42,-24,54,'#526477');rect(24,-42,48,54,'#526477');rect(-96,-114,-60,14,'#526477');rect(62,51,98,105,'#526477');
+ for(const z of [-120,24,108,216,288])rect(-bound.x,z,bound.x,z+6,'#3a4056');rect(-61,bound.z0,-53,bound.z1,'#79bdba');rect(-24,bound.z0,-12,bound.z1,'#426f69');rect(12,bound.z0,24,bound.z1,'#765990');
+ for(const r of Course.ramps){rect(r.x0,r.z0,r.x1,r.z1,'#e0ac97');rect(r.x0,r.z1-r.lip,r.x1,r.z1,'#fff0a7');}
+ for(const r of Course.roofs)if(!r.hidden||s.shortcuts.includes(r.id))rect(r.x0,r.z0,r.x1,r.z1,'#be9abe');
+ for(const r of Course.walls)rect(Math.min(r.x0,r.x0+r.side*r.radius),r.z0,Math.max(r.x0,r.x0+r.side*r.radius),r.z1,'#80d8d1');
+ for(const p of Course.pads)rect(p.x0,p.z0,p.x1,p.z1,'#f4da9a');
+ for(const r of Course.rails){if(r.shortcut&&!s.shortcuts.includes(r.shortcut.id))continue;mc.beginPath();r.points.forEach((p,j)=>j?mc.lineTo(mx(p[0]),mz(p[2])):mc.moveTo(mx(p[0]),mz(p[2])));mc.strokeStyle=r.color;mc.lineWidth=2;mc.stroke();}
+ mc.strokeStyle='#9095aa55';mc.strokeRect(7,7,w-14,h-14);mc.save();mc.translate(mx(s.x),mz(s.z));mc.rotate(s.yaw);mc.fillStyle='#fcf0c2';mc.beginPath();mc.moveTo(0,-6);mc.lineTo(4,5);mc.lineTo(-4,5);mc.closePath();mc.fill();mc.restore();
+}
+function drawTrace(){let w=trace.width,h=trace.height;tc.fillStyle='#101320';tc.fillRect(0,0,w,h);tc.strokeStyle='#44465a';tc.lineWidth=1;for(let j=0;j<=4;j++){let y=j*h/4;tc.beginPath();tc.moveTo(0,y);tc.lineTo(w,y);tc.stroke();}for(let j=0;j<=12;j++){let x=j*w/12;tc.beginPath();tc.moveTo(x,0);tc.lineTo(x,h);tc.stroke();}
+ for(let [idx,max,color] of [[1,240,'#a3f4df'],[2,3600,'#eeacd5']]){tc.beginPath();history.forEach((v,i)=>{let x=(v[0]-(s.time-12))/12*w,y=h-clamp(v[idx]/max,0,1)*(h-5);i?tc.lineTo(x,y):tc.moveTo(x,y);});tc.strokeStyle=color;tc.lineWidth=2;tc.stroke();}}
+let lastUI=0;function tick(now){let dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!paused&&dt)integrate(dt);resize();setupCamera(dt);sky();renderCoast();terrainRender();drawWake();board();speedVeil();if(now-lastUI>70){readout();drawMap();drawTrace();lastUI=now;}requestAnimationFrame(tick);}
+cv.addEventListener('pointerdown',()=>{unlockSound();cv.focus({preventScroll:true});});requestAnimationFrame(tick);
+})();
+
+</script></body></html>

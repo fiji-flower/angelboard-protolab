@@ -15,6 +15,7 @@ class Context{constructor(){this.state='suspended';this.currentTime=1;this.sampl
  state.rail={};engine.update(state,P.defaults);assert.ok(engine.railTone.g.gain.value>0&&engine.magnetic.g.gain.value>0);
  const count=engine.ctx.created.length;engine.event({type:'boost',corner:true},state);engine.event({type:'landing',grade:'PRECISION',clean:true,impact:7},state);assert.ok(engine.ctx.created.length>count+5);
  const before=engine.ctx.created.length;engine.event({type:"trick-buff"},state);engine.event({type:"slide-enter"},state);engine.event({type:"countersteer"},state);assert.ok(engine.ctx.created.length>=before+14);
+ const spinBefore=engine.ctx.created.length;engine.event({type:'spin-enter',degrees:360},state);engine.event({type:'spin-lock'},state);engine.event({type:'spin-exit',degrees:360,clean:true},state);engine.event({type:'flow-link',count:3},state);assert.ok(engine.ctx.created.length>=spinBefore+12);
  engine.setVolume(.25);assert.equal(engine.master.gain.value,.25);engine.setEnabled(false);assert.equal(engine.master.gain.value,0);engine.setEnabled(true);engine.setActive(false);assert.equal(engine.master.gain.value,0);
  engine.setActive(true);assert.equal(engine.master.gain.value,.25);
  console.log('PASS — gesture unlock, graph reuse, speed/load response, magnetic rail layer, boost/landing event envelopes, mute, volume and pause.');

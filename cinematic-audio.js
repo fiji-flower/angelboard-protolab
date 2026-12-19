@@ -1,4 +1,4 @@
-/* HBL-006 — Vesper Drive, original procedural sound engine. No external samples. */
+/* HBL-007 — Vesper Drive, original procedural sound engine. No external samples. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.HoverboardAudio=api;})(globalThis,function(){
  'use strict';
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -67,6 +67,10 @@
     case 'grab':this.tone(390,300,.018,.12);break;
     case 'overhead':this.tone(320,680,.037,.32);this.tone(480,960,.018,.40,'sine',.14);break;
     case 'trick-buff':this.tone(392,392,.068,.53);this.tone(588,588,.044,.65,'sine',.065);this.tone(784,784,.034,.76,'sine',.13);this.tone(1176,1176,.015,.75,'sine',.19);break;
+    case 'spin-enter':this.tone(180,420,.047,.48,'triangle');this.tone(475,890,.026,.5);break;
+    case 'spin-lock':this.tone(660,660,.042,.31);this.tone(990,990,.028,.46,'sine',.06);break;
+    case 'spin-exit':if(e.clean)this.tone(e.degrees===180?330:440,660,.034,.32);break;
+    case 'flow-link':this.tone(440+Math.min(5,e.count)*55,660+Math.min(5,e.count)*55,.032,.42);break;
     case 'slide-enter':this.tone(165,285,.05,.25,'triangle');this.tone(355,510,.032,.38);break;
     case 'countersteer':this.tone(510,330,.035,.28);break;
     case 'slide-exit':this.tone(330,495,.025,.22);break;

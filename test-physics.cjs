@@ -173,3 +173,47 @@ step(buff,{},3);assert.ok(buff.buffUntil<buff.time&&buff.telemetry.buffPower===0
 assert.equal(rough.buffCount,0);
 let noTrick=P.createState(p);step(noTrick,{hop:true},.05);step(noTrick,{},2);assert.equal(noTrick.buffCount,0);
 console.log('PASS — reward only clean trick touchdowns, time expiry, no automatic launch, no rough or empty-hop reward.');
+// HBL-007: 180° redirects travel, 360° rotates the pose without reversing it.
+for(const [degrees,dir] of [[180,'d'],[180,'a'],[360,'d'],[360,'a']]){
+ const r=P.createState(p);step(r,{w:true},3);const entry=r.speed,tag=degrees===180?'turn180':'turn360',startX=r.x,startZ=r.z;let maxVisual=0,tapped=false;
+ P.advance(r,{[tag]:true,[dir]:true},1/120,p,P.flat);assert.ok(r.groundSpin&&r.groundSpin.degrees===degrees);
+ for(let j=0;j<300&&r.groundSpin;j++){let hop=!tapped&&r.telemetry.spinLockReady;if(hop)tapped=true;P.advance(r,{[tag]:true,hop},1/120,p,P.flat);maxVisual=Math.max(maxVisual,Math.abs(r.groundSpinYaw));}
+ assert.ok(tapped&&r.spinCount===1&&r.spinPerfect===1&&r.spinGrade==='PERFECT'&&!r.airborne&&r.buffPower===p.perfectBuffPower);
+ assert.ok(r.spinRetention>.97&&r.spinRetention<=1.001);
+ if(degrees===180){assert.ok(r.vz< -entry*.97&&Math.abs(r.vx)<.1&&Math.abs(Math.abs(r.yaw)-Math.PI)<.1);assert.ok((r.x-startX)*(dir==='d'?1:-1)>2);}
+ else{assert.ok(r.vz>entry*.97&&Math.abs(r.vx)<.1&&Math.abs(r.x-startX)<.1&&maxVisual>6);assert.ok(r.z>startZ);}
+ console.log(degrees,dir,'retained',Math.round(r.spinRetention*1000)/10+'%','perfect lock',r.spinCount);
+ step(r,{[tag]:true},2);assert.equal(r.spinCount,1,'held input never spams spin');
+}
+const denied=P.createState(p);step(denied,{turn180:true},.1);assert.equal(denied.spinCount,0);assert.ok(denied.spinDeniedAt>0);
+const cancelled=P.createState(p);step(cancelled,{w:true},3);step(cancelled,{turn360:true},.2);step(cancelled,{s:true},.1);assert.ok(!cancelled.groundSpin&&cancelled.spinCount===0&&cancelled.buffCount===0,'S cancels without reward');
+const spinClean=P.createState(p);step(spinClean,{w:true},3);step(spinClean,{turn360:true},1.2);assert.equal(spinClean.spinGrade,'CLEAN');assert.equal(spinClean.buffPower,p.trickBuffPower);
+console.log('PASS — left/right reversal, traveling pirouette, perfect and clean rewards, hold/retrigger guard, braking cancellation and low-speed exclusion.');
+// Start airborne just off a real wall curve; only E may latch, with existing trick chain intact.
+const wall7=Course.wall,pose7=P.wallPose(wall7,4,p.hoverHeight);
+const airState=()=>{const s=P.createState(p,{x:pose7.x+pose7.normal[0]*.6,y:pose7.y+pose7.normal[1]*.6,z:77,yaw:0});s.vz=15;s.speed=15;s.grounded=false;s.airborne=true;s.airTime=.3;s.combo=[{kind:'flip',name:'Kickflip'}];s.flip={progress:1};return s;};
+const catch7=airState();P.advance(catch7,{w:true,e:true},1/120,p,Course.terrain);assert.ok(catch7.wall&&catch7.combo.some(e=>e.name==='Kickflip'),'air wall transfer preserves chain');
+const omit7=airState();P.advance(omit7,{w:true},1/120,p,Course.terrain);assert.equal(omit7.wall,null,'no E no airborne latch');
+const unfinished7=airState();unfinished7.flip.progress=.4;P.advance(unfinished7,{w:true,e:true},1/120,p,Course.terrain);assert.equal(unfinished7.wall,null,'unfinished flip cannot wall catch');
+const flow=start4('flow'),seen7=[];
+for(let j=0;j<1500;j++){P.advance(flow,{w:true,e:true},1/120,p,Course.terrain);
+ seen7.push(...flow.events.map(e=>({...e,time:flow.time})));if(flow.onRoof&&flow.roofLandings)break;}
+const wallOut=seen7.find(e=>e.type==='wall-exit'),railIn=seen7.find(e=>e.type==='rail-enter'&&e.id==='vesper-link'),land7=seen7.find(e=>e.type==='landing');
+assert.ok(wallOut&&railIn&&railIn.transfer&&railIn.time-wallOut.time<.5);
+assert.ok(flow.onRoof&&flow.roofLandings===1&&flow.flowTags.length===3&&flow.flowBest===3&&flow.flowTotal===2);
+assert.ok(land7.clean&&land7.tricks.some(t=>t==='Magnetic wall ride')&&land7.tricks.some(t=>t.includes('Vesper transfer spine'))&&land7.retention>=.91&&flow.buffCount===1);
+console.log('PASS — no reset wall → rail in', (railIn.time-wallOut.time).toFixed(3),'s → rooftop at',flow.time.toFixed(2),'s; retention',land7.retention,'score',flow.score,'flow',flow.flowTags.map(t=>t.label).join(' > '));
+step(flow,{w:true,s:true},3,p,Course.terrain);assert.ok(!flow.flowActive&&flow.flowBest===3,'stopping ends flow, preserves record');
+const uninterrupted=start4('flow');let secondLand=null;
+for(let j=0;j<2000;j++){P.advance(uninterrupted,{w:true,e:true},1/120,p,Course.terrain);
+ if(uninterrupted.roofLandings===2){secondLand=uninterrupted.events.find(e=>e.type==='landing');break;}}
+assert.ok(secondLand?.clean&&secondLand.retention===p.transferLandingRetention&&uninterrupted.flowBest===5&&uninterrupted.flowTotal===4&&uninterrupted.buffCount===2&&uninterrupted.flowTags.at(-1).key==='roof:high');
+console.log('PASS — complete five-stage line in',uninterrupted.time.toFixed(2),'s, two roof landings, two buffs, no reset.');
+// Short, powered right carve feeds the Vesper approach before E is held.
+const carvedFlow=start4('flow');let carveAt=-1;
+for(let j=0;j<1800;j++){if(carveAt<0&&carvedFlow.speed>9)carveAt=carvedFlow.time;
+ const movingCarve=carveAt>=0&&carvedFlow.time-carveAt<.24;
+ P.advance(carvedFlow,{w:true,e:carveAt>=0&&!movingCarve,shift:movingCarve,d:movingCarve},1/120,p,Course.terrain);
+ if(carvedFlow.roofLandings===2)break;}
+assert.ok(carvedFlow.roofLandings===2&&carvedFlow.flowBest===6&&carvedFlow.flowTags[0].key==='carve');
+console.log('PASS — powered carve → wall → rail → roof → rail → roof, six stages without reset.');

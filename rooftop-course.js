@@ -1,4 +1,4 @@
-/* HBL-006 coastal freeride district; geometry/terrain metadata independent of renderer. */
+/* HBL-007 coastal freeride district; geometry/terrain metadata independent of renderer. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.RooftopCourse=api;})(globalThis,function(){
  'use strict';
  const bounds={x:108,z0:-126,z1:306},roof={id:'origin',name:'Rooftop deck',x0:-12,x1:12,z0:36,z1:102,height:7.2};
@@ -11,7 +11,7 @@
  const bridge={id:'bridge',name:'Pearl seam shortcut',x0:-5,x1:5,z0:250,z1:264,height:9,hidden:true};
  const highRoof={id:'high',name:'Moonspire overlook',x0:-20,x1:20,z0:264,z1:294,height:9};
  const eastRoof={id:'east',name:'Lantern balcony',x0:60,x1:91,z0:150,z1:224,height:8.2};
- const annex={id:"annex",name:"Tideglass annex",x0:28,x1:49,z0:174,z1:214,height:8.2},annexBridge={id:"annex-pass",name:"Tideglass passage shortcut",x0:49,x1:60,z0:190,z1:200,height:8.2,hidden:true};
+ const annex={id:"annex",name:"Tideglass annex",x0:28,x1:49,z0:174,z1:250,height:8.2},annexBridge={id:"annex-pass",name:"Tideglass passage shortcut",x0:49,x1:60,z0:190,z1:200,height:8.2,hidden:true};
  const roofs=[roof,northRoof,bridge,highRoof,eastRoof,annex,annexBridge];
  const pads=[landingPad,{...roofPad,y:roof.height},{id:'Moonspire precision pad',x0:-7,x1:7,z0:218,z1:237,y:9},{id:'Overlook precision pad',x0:-6,x1:6,z0:270,z1:287,y:9},{id:'Lantern precision pad',x0:68,x1:84,z0:179,z1:199,y:8.2},{id:'Cable landing pad',x0:-91,x1:-65,z0:165,z1:183,y:0}];
  const ramps=[{id:'original',x0:-6,x1:6,z0:12,z1:24,height:2.82,lip:3.5,name:'Launch ramp'},
@@ -32,9 +32,11 @@
  {id:'cable',name:'Pearl current cable',kind:'Suspended cable',color:'#8ef6e7',points:rounded([[-78,.45,36],[-78,1.2,66],[-82,5.8,100],[-87,8,127],[-78,7,154]])},
  {id:'promenade',name:'Coral promenade railing',kind:'Balcony railing',color:'#f0b4df',points:rounded([[76,.45,-72],[76,.9,-42],[83,1.8,-12],[88,1.5,18],[80,.7,44]])},
  {id:'balcony',name:'Lantern neon trim',kind:'Architectural trim',color:'#ffe2a8',points:rounded([[85,8.48,158],[85,8.48,178],[85,8.48,202],[85,8.48,207]])},
+ {id:'vesper-link',name:'Vesper transfer spine',kind:'Wall-to-roof magnetic link',color:'#ffd69e',points:rounded([[45.8,9.25,117],[44.7,9.35,125],[43.4,8.55,143],[41.4,8.50,163],[39,8.48,180],[39,8.48,195]])},
+ {id:'overlook-link',name:'Moonspire transfer bridge',kind:'Roof-to-roof magnetic link',color:'#d5b8ff',points:rounded([[39,8.48,232],[39,8.65,239],[34,9.28,252],[24,9.65,261],[16,9.55,271],[12,9.28,278]])},
  {id:'seam',shortcut:{id:'bridge',z0:250,z1:264},name:'Pearl seam railing',kind:'Roof-to-roof shortcut',color:'#b9a5ff',points:rounded([[3.2,9.28,227],[3.2,9.28,244],[3.2,9.28,264],[3.2,9.28,284]])}
  ];
- const starts={carve:{x:-57,z:112,yaw:0},speed:{x:-57,z:-112,yaw:0},cable:{x:-78,z:16,yaw:0},promenade:{x:76,z:-94,yaw:0},moonspire:{x:0,z:116,yaw:0},lantern:{x:75,z:79,yaw:0},balcony:{x:85,z:153,y:8.2,yaw:0},seam:{x:3.2,z:213,y:9,yaw:0},ridge:{x:-78,z:-36,yaw:0},freestyle:{x:28,z:-119,yaw:0},moonwall:{x:-88.8,z:192,yaw:-.18}};
+ const starts={reversal:{x:0,z:-100,yaw:0},flow:{...wallStart},carve:{x:-57,z:112,yaw:0},speed:{x:-57,z:-112,yaw:0},cable:{x:-78,z:16,yaw:0},promenade:{x:76,z:-94,yaw:0},moonspire:{x:0,z:116,yaw:0},lantern:{x:75,z:79,yaw:0},balcony:{x:85,z:153,y:8.2,yaw:0},seam:{x:3.2,z:213,y:9,yaw:0},ridge:{x:-78,z:-36,yaw:0},freestyle:{x:28,z:-119,yaw:0},moonwall:{x:-88.8,z:192,yaw:-.18}};
  const contains=(a,x,z)=>x>=a.x0&&x<=a.x1&&z>=a.z0&&z<=a.z1;
  function mound(x,z,x0,x1,z0,z1,h){
    const a=(x-x0)/(x1-x0),b=(z-z0)/(z1-z0);
