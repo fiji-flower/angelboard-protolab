@@ -1,24 +1,29 @@
-/* HBL-005 — Vesper Drive, original procedural sound engine. No external samples. */
+/* HBL-006 — Vesper Drive, original procedural sound engine. No external samples. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.HoverboardAudio=api;})(globalThis,function(){
  'use strict';
  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
  function mixFor(state,params){
   const t=state.telemetry||{},speed=clamp((state.speed||0)/42),load=clamp((t.thrust||0)/(params.thrust||720)),boost=clamp((t.boost||0)/1800),
-  brake=clamp((t.brake||0)/(params.brakeForce||1150)),rail=state.rail?1:0,wall=state.wall?1:0,reverse=state.reverse?1:0;
-  const base=45+speed*60+load*22+boost*12+reverse*8;
-  return {base,sub:.025+.095*load+.025*speed+.035*boost,glass:.006+.026*load+.020*speed+.018*boost,wind:.002+.105*speed**1.7+.045*boost,windHz:350+speed*1580+boost*650,
-   magnetic:(rail*.065+wall*.05+brake*.044)*(.35+.65*speed),magHz:750+speed*1170+rail*480,railHz:240+speed*270,railTone:(rail*.018+wall*.009)*(.35+.65*speed),pan:clamp((state.lean||0)*1.3,-.6,.6)};
+  brake=clamp((t.brake||0)/(params.brakeForce||1150)),rail=state.rail?1:0,wall=state.wall?1:0,reverse=state.reverse?1:0,slide=clamp(state.driftBlend||0),buff=state.buffUntil>state.time?state.buffPower:0;
+  const base=62+speed*65+load*22+boost*12+reverse*8+buff*13;
+  return {base,sub:.055+.15*load+.055*speed+.07*boost,glass:.022+.085*load+.075*speed+.045*boost+buff*.05,wind:.006+.21*speed**1.7+.09*boost,windHz:350+speed*1580+boost*650,
+   magnetic:(rail*.13+wall*.10+brake*.075+slide*.08)*(.35+.65*speed),magHz:750+speed*1170+rail*480,railHz:240+speed*270,railTone:(rail*.055+wall*.026+slide*.018)*(.35+.65*speed),pan:clamp((state.lean||0)*1.3,-.6,.6)};
  }
  class Engine{
-  constructor(Context){this.Context=Context;this.ctx=null;this.enabled=true;this.volume=.55;this.active=true;this.failed=false;this.nodes=[];}
+  constructor(Context){this.Context=Context;this.ctx=null;this.enabled=true;this.volume=.75;this.active=true;this.failed=false;this.nodes=[];}
   async unlock(){
    if(!this.enabled||this.failed||!this.Context)return false;
    try{if(!this.ctx)this.build();if(this.ctx.state!=='running'&&this.ctx.state!=='closed')await this.ctx.resume();return this.ctx.state==='running';}catch(e){this.failed=true;return false;}
   }
   build(){
    const c=this.ctx=new this.Context(),master=this.master=c.createGain(),comp=this.comp=c.createDynamicsCompressor();
-   master.gain.value=0;comp.threshold.value=-22;comp.knee.value=14;comp.ratio.value=3;comp.attack.value=.012;comp.release.value=.18;master.connect(comp);comp.connect(c.destination);
-   this.bus=c.createGain();this.bus.gain.value=.75;this.bus.connect(master);
+   master.gain.value=0;comp.threshold.value=-14;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.006;comp.release.value=.19;master.connect(comp);const limit=c.createDynamicsCompressor();limit.threshold.value=-3;limit.knee.value=0;limit.ratio.value=12;limit.attack.value=.002;limit.release.value=.12;comp.connect(limit);limit.connect(c.destination);
+   this.bus=c.createGain();this.bus.gain.value=1.35;this.bus.connect(master);
+   // A short diffuse, stereo glass chamber: deterministic noise impulse, no downloaded media.
+   if(c.createConvolver){const rev=c.createConvolver(),wet=c.createGain(),len=Math.floor(c.sampleRate*1.8),ir=c.createBuffer(2,len,c.sampleRate);let rng=14073;
+    for(let ch=0;ch<2;ch++){const a=ir.getChannelData(ch);for(let j=0;j<len;j++){rng=(Math.imul(rng,1664525)+1013904223)>>>0;a[j]=(rng/2147483648-1)*Math.pow(1-j/len,3.5)*.7;}}
+    rev.buffer=ir;wet.gain.value=.25;this.bus.connect(rev);rev.connect(wet);wet.connect(master);
+   }
    this.pan=c.createStereoPanner?c.createStereoPanner():null;if(this.pan){this.pan.connect(this.bus);}
    const out=this.pan||this.bus;
    const osc=(type,freq)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.value=0;o.connect(g);g.connect(out);o.start();this.nodes.push(o);return {o,g};};
@@ -37,7 +42,7 @@
    const v=mixFor(state,params);this.set(this.master.gain,this.volume,.10);
    this.set(this.sub.o.frequency,v.base,.07);this.set(this.sub.g.gain,v.sub,.07);
    this.set(this.glass.o.frequency,v.base*2.01,.08);this.set(this.glass.g.gain,v.glass,.08);
-   this.set(this.shimmer.o.frequency,v.base*3.005,.10);this.set(this.shimmer.g.gain,v.glass*.26,.09);
+   this.set(this.shimmer.o.frequency,v.base*3.005,.10);this.set(this.shimmer.g.gain,v.glass*.65,.09);
    this.set(this.wind.f.frequency,v.windHz,.12);this.set(this.wind.g.gain,v.wind,.07);
    this.set(this.magnetic.f.frequency,v.magHz,.06);this.set(this.magnetic.g.gain,v.magnetic,.04);
    this.set(this.railTone.o.frequency,v.railHz,.07);this.set(this.railTone.g.gain,v.railTone,.055);
@@ -45,6 +50,7 @@
   }
   tone(from,to,amp,duration,type='sine',delay=0){
    if(!this.ctx||!this.enabled||!this.active||this.ctx.state!=='running')return;
+   amp=Math.min(.27,amp*2.35);duration*=1.32;
    const c=this.ctx,n=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();
    o.type=type;o.frequency.setValueAtTime(from,n);o.frequency.exponentialRampToValueAtTime(Math.max(15,to),n+duration);
    g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),n+.016);g.gain.exponentialRampToValueAtTime(.0001,n+duration);
@@ -60,6 +66,10 @@
     case 'flip':this.tone(220,350,.022,.15);break;
     case 'grab':this.tone(390,300,.018,.12);break;
     case 'overhead':this.tone(320,680,.037,.32);this.tone(480,960,.018,.40,'sine',.14);break;
+    case 'trick-buff':this.tone(392,392,.068,.53);this.tone(588,588,.044,.65,'sine',.065);this.tone(784,784,.034,.76,'sine',.13);this.tone(1176,1176,.015,.75,'sine',.19);break;
+    case 'slide-enter':this.tone(165,285,.05,.25,'triangle');this.tone(355,510,.032,.38);break;
+    case 'countersteer':this.tone(510,330,.035,.28);break;
+    case 'slide-exit':this.tone(330,495,.025,.22);break;
     case 'reverse-engage':this.tone(135,90,.045,.18,'triangle');break;
     case 'landing':
       this.tone(e.clean?85:128,39,Math.min(.13,.035+(e.impact||0)*.006),.20,'triangle');

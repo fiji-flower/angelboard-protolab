@@ -4,10 +4,10 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const P=require('./hoverboard-physics.js'),ids=new Map();
 function Node(tag='DIV',dataset={}){this.tagName=tag;this.dataset=dataset;this.children=[];this.style={};this.events={};this.classList={add(){},remove(){}};this.attrs={};this.width=600;this.height=150;}
 Node.prototype={append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,v){this.events[k]=v},getBoundingClientRect(){return {width:900,height:500}},getContext(){return new Proxy({createLinearGradient(){return {addColorStop(){}}},createRadialGradient(){return {addColorStop(){}}}},{get(t,k){return k in t?t[k]:()=>{}},set(t,k,v){t[k]=v;return true}})},focus(){},setPointerCapture(){}};
-const presets=['coast','surf','precision','trick'].map(k=>new Node('BUTTON',{preset:k})),touch=['a','w','s','d','f','g','hop','q','overhead','e'].map(k=>new Node('BUTTON',{key:k}));
+const presets=['coast','surf','precision','trick'].map(k=>new Node('BUTTON',{preset:k})),touch=['a','w','s','d','f','g','hop','q','overhead','e','shift'].map(k=>new Node('BUTTON',{key:k}));
 const doc={getElementById(id){if(!ids.has(id))ids.set(id,new Node());return ids.get(id)},createElement(t){return new Node(t.toUpperCase())},createTextNode(s){return s},querySelectorAll(s){return s.includes('preset')?presets:touch}};
 let next=null;const window={HoverboardPhysics:P,RooftopCourse:require('./rooftop-course.js'),events:{},addEventListener(k,v){this.events[k]=v}};
-vm.runInNewContext(fs.readFileSync(__dirname+'/lab.js','utf8'),{window,document:doc,devicePixelRatio:1,performance,requestAnimationFrame(f){next=f},console,Math,Number,JSON,URL,Blob,setTimeout});
+vm.runInNewContext(fs.readFileSync(__dirname+'/lab.js','utf8').replace('requestAnimationFrame(tick);\n})();','window.testState=()=>({state:s,cam});requestAnimationFrame(tick);\n})();'),{window,document:doc,devicePixelRatio:1,performance,requestAnimationFrame(f){next=f},console,Math,Number,JSON,URL,Blob,setTimeout});
 const evt=k=>({key:k,target:{tagName:'BODY'},preventDefault(){}});
 window.events.keydown(evt('w'));for(let i=1;i<=110;i++){let f=next;assert.equal(typeof f,'function');f(i*16.67)}window.events.keyup(evt('w'));
 assert.ok(parseFloat(ids.get('speed').textContent)>20,'UI driven speed');
@@ -73,16 +73,30 @@ assert.equal(ids.get('grade').textContent,'PERFECT');assert.ok(parseFloat(ids.ge
 ids.get('speedStart').onclick();window.events.keydown(evt('w'));frames(600);assert.ok(parseFloat(ids.get('speed').textContent)>110,'longline reaches full cruise');
 for(const id of ['speedStart','ridgeStart','cableStart','promenadeStart','moonspireStart','lanternStart','balconyStart','freestyleStart','moonwallStart','railCue','flipCue','railRides','railDistance','shortcutCount'])assert.ok(html.includes('id="'+id+'"'),id);
 console.log('PASS — rail UI route, Q vault, F combo, brace timing, acceleration shortcut, markup.');
-ids.get('speedStart').onclick();window.events.keydown(evt('w'));frames(90);window.events.keyup(evt('w'));window.events.keydown(evt('s'));let reverseSeen=false,stopped=false;
+ids.get('speedStart').onclick();window.events.keydown(evt('w'));frames(90);window.events.keyup(evt('w'));window.events.keydown(evt('s'));let reverseHeading=window.testState().cam.heading,reverseSeen=false,stopped=false;
 for(let j=0;j<260;j++){
  frames(1);
  if(parseFloat(ids.get('speed').textContent)<.7)stopped=true;
  if(ids.get('gear').textContent==='R'&&ids.get('state').textContent==='REVERSE'){reverseSeen=true;break;}
 }
 assert.ok(reverseSeen&&stopped,'keyboard S brakes then reverse cue');
-frames(80);assert.ok(parseFloat(ids.get('speed').textContent)>5&&parseFloat(ids.get('speed').textContent)<24);
+frames(80);assert.ok(Math.abs(window.testState().cam.heading-reverseHeading)<.001,'reverse preserves chase heading');assert.ok(parseFloat(ids.get('speed').textContent)>5&&parseFloat(ids.get('speed').textContent)<24);
 window.events.keydown(evt('w'));frames(100);assert.notEqual(ids.get('gear').textContent,'R');assert.ok(parseFloat(ids.get('speed').textContent)<1,'W+S lock from reverse');
 window.events.keyup(evt('s'));frames(80);assert.equal(ids.get('gear').textContent,'D');
 ids.get('cinema').onclick();assert.equal(ids.get('cinema').textContent,'FX: Off');frames(10);ids.get('cinema').onclick();assert.equal(ids.get('cinema').textContent,'FX: On');
 for(const id of ['gear','reverseCue','cinema','sound','fxIntensity','fxLength','fxSparks','fxCamera','fxVolume'])assert.ok(html.includes('id="'+id+'"'),id);
 console.log('PASS — S reverse gear, braking dwell, W+S lock, forward gear, and cinematic toggle UI.');
+
+ids.get('carveStart').onclick();window.events.keydown(evt('w'));frames(180);
+assert.ok(ids.get('carveCue').textContent.includes('SLIDE READY'));
+window.events.keydown(evt('Shift'));window.events.keydown(evt('D'));frames(45);
+assert.ok(+ids.get('slideCount').textContent>=1&&parseFloat(ids.get('slideBest').textContent)>20);
+window.events.keyup(evt('Shift'));window.events.keyup(evt('D'));window.events.keydown(evt('A'));frames(25);
+assert.ok(+ids.get('counterCount').textContent>=1);
+ids.get('reset').onclick();window.events.keydown(evt('f'));frames(2);window.events.keyup(evt('f'));
+let earned=false;
+for(let i=0;i<180;i++){frames(1);if(ids.get('buffCue').textContent.includes('+26% DRIVE')){earned=true;break;}}
+assert.ok(earned&&+ids.get('buffCount').textContent===1,'actual UI clean flip reward');
+window.events.keydown(evt('w'));frames(20);assert.ok(parseFloat(ids.get('speed').textContent)>1);
+for(const id of ['carveStart','carveCue','slideCount','slideBest','slideExit','counterCount','buffCue','buffMeter','buffCount'])assert.ok(html.includes('id="'+id+'"'),id);
+console.log('PASS — camera heading preserved, slide and countersteer HUD, earned clean flip buff, UI control and markup.');

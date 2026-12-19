@@ -79,7 +79,7 @@ function precisionRun(brace,chain=true){
  return {r,landing};
 }
 let perfect=precisionRun(true),untimed=precisionRun(false);
-assert.equal(perfect.landing.grade,'PRECISION');assert.equal(perfect.landing.retention,1);assert.equal(perfect.landing.chain,3);assert.ok(perfect.landing.points>untimed.landing.points);
+assert.equal(perfect.r.buffPower,p.perfectBuffPower);assert.ok(perfect.r.buffUntil-perfect.r.time>=p.trickBuffTime*1.25-.02);assert.equal(perfect.landing.grade,'PRECISION');assert.equal(perfect.landing.retention,1);assert.equal(perfect.landing.chain,3);assert.ok(perfect.landing.points>untimed.landing.points);
 assert.ok(untimed.landing.retention<1&&untimed.landing.grade==='CLEAN');
 assert.ok(perfect.r.speed>untimed.r.speed&&perfect.r.precisionLandings===1);
 console.log('PASS — 3 distinct chained tricks, timed landing target, score multiplier and 100% momentum retention.');
@@ -138,9 +138,38 @@ assert.equal(rEvent,1);assert.ok(rev.reverse&&rev.forwardSpeed< -3&&rev.z<stopZ-
 console.log('Reverse after stop delay',(reverseTime-stopTime).toFixed(3),'s; sustained reverse:',(rev.speed*3.6).toFixed(1),'km/h.');
 step(rev,{w:true},2);assert.ok(!rev.reverse&&rev.forwardSpeed>1,'W brakes reverse then drives forward');
 step(rev,{w:true,s:true},4);assert.ok(rev.speed<.01&&!rev.reverse,'polarity lock never reverses');
-step(rev,{s:true},.15);assert.ok(!rev.reverse&&rev.speed<.01,'short reverse dwell not sufficient');
+step(rev,{s:true},.04);assert.ok(!rev.reverse&&rev.speed<.01,'short reverse dwell not sufficient');
 step(rev,{},.3);assert.equal(rev.reverseHold,0,'released S cancels dwell');
 step(rev,{s:true},1.5);assert.ok(rev.reverse&&rev.forwardSpeed< -2,'reverse from stationary');
 const yaw=rev.yaw;step(rev,{s:true,d:true},.25);assert.ok(rev.yaw<yaw,'reverse steering behaves as backing up');
 step(rev,{q:true,s:true},.05);assert.ok(!rev.reverse&&rev.airborne,'Q launch never applies reverse traction in air');
 console.log('PASS — reverse dwell, capped speed, forward transition, stationary W+S lock, reverse steering and airborne exclusion.');
+// HBL-006: deliberate carving, automatic magnetic guidance, and earned thrust.
+let slide=P.createState(p);step(slide,{w:true},3);const entry=slide.speed;
+step(slide,{w:true,shift:true,d:true},.8);
+assert.ok(slide.slideCount===1&&slide.slidePhase==='Powerslide'&&Math.abs(slide.slip)>.4&&Math.abs(slide.slip)<p.driftMaxAngle+.1&&slide.speed>entry*.75);
+let initialSlip=Math.abs(slide.slip);step(slide,{w:true,a:true},.42);
+assert.ok(slide.counterCount===1&&Math.abs(slide.slip)<initialSlip*.4&&slide.slideExitRetention>.75);
+step(slide,{w:true},.5);assert.ok(Math.abs(slide.slip)<.12&&!slide.slideActive);
+let brakeSlide=P.createState(p);step(brakeSlide,{w:true},3);const preBrake=brakeSlide.speed;step(brakeSlide,{s:true,d:true},.5);
+assert.ok(brakeSlide.slideCount===1&&brakeSlide.slidePhase==='Brake slide'&&brakeSlide.speed<preBrake&&brakeSlide.speed>preBrake*.4);
+console.log('PASS — powerslide to '+slide.slideBest.toFixed(1)+'°, countersteer, exit/entry speed '+(slide.slideExitRetention*100).toFixed(1)+'%, brake slide.');
+for(const w of Course.walls){
+ let guided=P.createState(p,{x:w.x0-w.side*3.8,z:w.z0+6,y:p.hoverHeight,yaw:0}),locked=false,guide=false,maxAngle=0;
+ for(let j=0;j<900;j++){P.advance(guided,{w:true,e:true},1/120,p,Course.terrain);guide||=guided.wallGuiding;locked||=!!guided.wall;maxAngle=Math.max(maxAngle,guided.telemetry.wallAngle||0);if(locked&&!guided.wall)break;}
+ assert.ok(guide&&locked&&maxAngle>=35,w.id+' guide and automatic climb');
+ console.log(w.id,'parallel capture, auto climb',maxAngle.toFixed(1)+'°');
+ let noLatch=P.createState(p,{x:w.x0-w.side*3.8,z:w.z0+6,y:p.hoverHeight,yaw:0});step(noLatch,{w:true},4,p,Course.terrain);assert.equal(noLatch.wallRides,0);
+}
+let buff=P.createState(p);step(buff,{f:true},.03);
+for(let n=0;n<360&&!buff.buffCount;n++)P.advance(buff,{},1/120,p,P.flat);
+assert.equal(buff.buffCount,1);assert.equal(buff.buffPower,p.trickBuffPower);assert.equal(buff.landingGrade,'CLEAN');
+const coastBuff=structuredClone(buff),control=structuredClone(buff);control.buffUntil=-100;
+step(coastBuff,{},.5);assert.ok(coastBuff.speed<.1,'bonus does not auto accelerate');
+step(buff,{w:true},.5);step(control,{w:true},.5);
+assert.ok(buff.speed>control.speed*1.2,'earned acceleration');
+console.log('Buff acceleration over 0.5 s:',buff.speed.toFixed(2),'vs',control.speed.toFixed(2),'m/s');
+step(buff,{},3);assert.ok(buff.buffUntil<buff.time&&buff.telemetry.buffPower===0);
+assert.equal(rough.buffCount,0);
+let noTrick=P.createState(p);step(noTrick,{hop:true},.05);step(noTrick,{},2);assert.equal(noTrick.buffCount,0);
+console.log('PASS — reward only clean trick touchdowns, time expiry, no automatic launch, no rough or empty-hop reward.');

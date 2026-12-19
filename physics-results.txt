@@ -1,0 +1,26 @@
+PASS — hover equilibrium, acceleration, inertial coast, braking, polarity lock, turning, trick combinations, rough touchdown, all four presets finite.
+Coast baseline after 3 s W: 22.18 m/s. After 1 s coast: 19.48 m/s. Clean combo: Kickflip + Indy grab 270 points.
+Roof route from z=-28: peak 17.40 m; stopped on rooftop at z=96.65
+Roof route from z=0: peak 17.13 m; stopped on rooftop at z=76.04
+Downhill coast after 2s: 5.18 m/s; flat: 0.00 m/s.
+Flat sustained speed at 10s: 117.3 km/h.
+PASS — corner timing, rooftop landing and stopping, solid roof boundary, downhill gravity, high speed, halo clearance and recharge.
+PASS — intentional latch, 90-degree ride, release, Q vault into flip, braking, field depletion and overload.
+Full wall angle 90.0 distance 48.30 m; vault chain Magnetic wall ride + Kickflip
+PASS — 3 distinct chained tricks, timed landing target, score multiplier and 100% momentum retention.
+Precision combo: Kickflip + Heel flip + Indy grab 690 points; untimed 91% retention.
+cable full grind: 120.3 m
+promenade full grind: 118.2 m
+balcony full grind: 49.0 m
+seam full grind: 57.0 m
+PASS — four rails, deliberate capture, full grind, vault, release, brake, discovery.
+moonspire roof stopped at 246.2 m
+lantern roof stopped at 208.2 m
+PASS — expanded area, both new roofs, long acceleration, coasting downhill, two discoverable shortcuts.
+Reverse after stop delay 0.083 s; sustained reverse: 21.9 km/h.
+PASS — reverse dwell, capped speed, forward transition, stationary W+S lock, reverse steering and airborne exclusion.
+PASS — powerslide to 56.9°, countersteer, exit/entry speed 93.8%, brake slide.
+vesper-arc parallel capture, auto climb 54.3°
+moon-basin parallel capture, auto climb 82.6°
+Buff acceleration over 0.5 s: 5.77 vs 4.58 m/s
+PASS — reward only clean trick touchdowns, time expiry, no automatic launch, no rough or empty-hop reward.

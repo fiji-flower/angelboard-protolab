@@ -1,4 +1,4 @@
-/* ANGELMECH / HOVERBOARD DYNAMICS 005
+/* ANGELMECH / HOVERBOARD DYNAMICS 006
    DOM-free game-feel model. SI-like units, +Y up, +Z forward at yaw 0.
    Not a real magnetic levitation engineering model. */
 (function(root,factory){
@@ -7,7 +7,7 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
   const C=(n,a,b)=>Math.max(a,Math.min(b,n)), lerp=(a,b,t)=>a+(b-a)*t, TAU=Math.PI*2;
-  const defaults=Object.freeze({mass:76,thrust:720,topSpeed:40,drag:0.13,brakeForce:1150,lockForce:2200,turnRate:2.6,grip:4.6,carveGrip:0.72,hoverHeight:0.78,spring:2450,damping:0.82,fieldRange:1.5,hopSpeed:7.1,airControl:0.35,flipTime:0.68,gravity:9.81,boostSpeed:7.8,boostAccel:16,boostDuration:.34,cornerBonus:3.5,cornerMinSpeed:8,cornerGrace:.15,slopeGain:1.15,overheadTime:1.05,overheadMinHeight:2.4,wallMinSpeed:7,wallClimbAccel:17,wallHoldTime:2.4,wallFieldG:4.8,wallPopSpeed:6.5,wallCaptureRange:1.8,landingWindow:.39,perfectRetention:1,cleanRetention:.91,hardRetention:.72,railMinSpeed:5,railReach:1.18,railDrag:.048,railPopSpeed:8.6,railThrust:.78,reverseSpeed:6.5,reverseThrust:.48,reverseDelay:.28,reverseStopSpeed:.16});
+  const defaults=Object.freeze({mass:76,thrust:720,topSpeed:40,drag:0.13,brakeForce:1150,lockForce:2200,turnRate:2.6,grip:4.6,carveGrip:0.72,hoverHeight:0.78,spring:2450,damping:0.82,fieldRange:1.5,hopSpeed:7.1,airControl:0.35,flipTime:0.68,gravity:9.81,boostSpeed:7.8,boostAccel:16,boostDuration:.34,cornerBonus:3.5,cornerMinSpeed:8,cornerGrace:.15,slopeGain:1.15,overheadTime:1.05,overheadMinHeight:2.4,wallMinSpeed:5.5,wallClimbAccel:17,wallHoldTime:3.0,wallFieldG:5.6,wallPopSpeed:6.5,wallCaptureRange:4.4,wallCaptureAccel:12,wallAutoClimb:.58,landingWindow:.39,perfectRetention:1,cleanRetention:.91,hardRetention:.72,railMinSpeed:5,railReach:1.18,railDrag:.048,railPopSpeed:8.6,railThrust:.78,reverseSpeed:6.5,reverseThrust:.48,reverseDelay:.08,reverseStopSpeed:.16,driftMinSpeed:8,driftTurnGain:1.65,driftBrakeFactor:.38,driftMaxAngle:1.05,driftRecover:4.8,counterGrip:1.45,driftMomentum:.65,trickBuffTime:2.5,trickBuffPower:.26,perfectBuffPower:.42});
   const presets=Object.freeze({
     coast:{...defaults},
     surf:{...defaults,thrust:610,topSpeed:42,drag:0.075,grip:2.1,carveGrip:0.36,turnRate:2.15,brakeForce:900,hoverHeight:0.96,spring:1900,damping:0.64},
@@ -34,7 +34,7 @@
   }
   function createState(params=defaults,position={}){
     return {x:position.x??0,z:position.z??-28,y:position.y??params.hoverHeight,vx:0,vz:0,vy:0,yaw:position.yaw??0,lean:0,pitch:0,roll:0,
-      speed:0,forwardSpeed:0,slip:0,reverse:false,reverseHold:0,reverseAt:-100,grounded:true,airborne:false,airTime:0,airLock:0,flip:null,grab:null,spin:0,trickYaw:0,grabPose:0,overhead:null,overheadLift:0,overheadYaw:0,qUsed:false,burn:0,cornerAt:-100,lastBoostAt:-100,lastBoost:"",roofLandings:0,roofAt:-100,onRoof:false,roofBlockedAt:-100,overheadDeniedAt:-100,wall:null,wallTilt:0,wallHeading:0,wallCharge:1,wallAt:-100,wallExitAt:-100,wallExitReason:"",wallCooldown:0,wallRides:0,wallBestAngle:0,wallDistance:0,haloUsed:false,braceAt:-100,landingGrade:"",landingRetention:0,precisionLandings:0,perfectLandings:0,maxChain:0,lastChain:0,landingReady:false,
+      speed:0,forwardSpeed:0,slip:0,reverse:false,reverseHold:0,reverseAt:-100,driftBlend:0,slideActive:false,slidePhase:"",slideCount:0,slideDistance:0,slideBest:0,slideEntrySpeed:0,slideExitRetention:0,slideTime:0,counterCount:0,counterActive:false,buffUntil:-100,buffPower:0,buffAt:-100,buffCount:0,wallGuiding:false,grounded:true,airborne:false,airTime:0,airLock:0,flip:null,grab:null,spin:0,trickYaw:0,grabPose:0,overhead:null,overheadLift:0,overheadYaw:0,qUsed:false,burn:0,cornerAt:-100,lastBoostAt:-100,lastBoost:"",roofLandings:0,roofAt:-100,onRoof:false,roofBlockedAt:-100,overheadDeniedAt:-100,wall:null,wallTilt:0,wallHeading:0,wallCharge:1,wallAt:-100,wallExitAt:-100,wallExitReason:"",wallCooldown:0,wallRides:0,wallBestAngle:0,wallDistance:0,haloUsed:false,braceAt:-100,landingGrade:"",landingRetention:0,precisionLandings:0,perfectLandings:0,maxChain:0,lastChain:0,landingReady:false,
       rail:null,railRides:0,railDistance:0,railAt:-100,railExitAt:-100,railExitReason:"",railCooldown:0,shortcuts:[],time:0,score:0,combo:[],attempts:0,landed:0,rough:0,lastTrick:'',lastLanding:'',landingAt:-100,previous:{},events:[],
       telemetry:{thrust:0,brake:0,magnetic:params.mass*params.gravity,lateral:0,accel:0,hoverError:0,zone:'Standard deck',mode:'Hover',magnet:1,kinetic:0}};
   }
@@ -65,7 +65,13 @@
     const raw=s.combo.reduce((a,b)=>a+(b.kind==='overhead'?400:(b.kind==='wall'||b.kind==='rail')?b.points:b.kind==='flip'?150:60+Math.round((b.hold||0)*70)),0);
     const bonus=(perfect&&target?200:perfect?100:0),points=clean?Math.round(raw*mult)+bonus:0;
     if(s.combo.length){s.attempts++;if(clean)s.landed++;else s.rough++;}
-    s.score+=points;s.lastTrick=s.combo.length?s.combo.map(v=>v.name).join(' + '):'Landing';
+    s.score+=points;
+    if(clean&&!hard&&s.combo.length&&raw>0){
+      const power=perfect?p.perfectBuffPower:p.trickBuffPower,duration=p.trickBuffTime*(perfect?1.25:1);
+      s.buffPower=Math.max(s.buffUntil>s.time?s.buffPower:0,power);s.buffUntil=Math.max(s.buffUntil,s.time+duration);s.buffAt=s.time;s.buffCount++;
+      s.events.push({type:'trick-buff',power:s.buffPower,duration,perfect});
+    }
+    s.lastTrick=s.combo.length?s.combo.map(v=>v.name).join(' + '):'Landing';
     s.lastLanding=s.landingGrade+' · '+Math.round(retention*100)+'% momentum'+(points?' · +'+points:'');
     s.landingAt=s.time;s.events.push({type:'landing',clean,points,tricks:s.combo.map(v=>v.name),grade:s.landingGrade,retention,target:t.landingTarget||null,impact,chain:kinds.size,multiplier:mult});
     s.flip=null;s.grab=null;s.combo=[];s.airTime=0;s.airborne=false;s.roll=0;s.pitch=0;s.spin=0;s.trickYaw=0;s.overhead=null;s.overheadLift=0;s.overheadYaw=0;s.haloUsed=false;s.qUsed=false;s.burn=0;s.braceAt=-100;
@@ -78,15 +84,15 @@
       tangent:[side*Math.cos(a),Math.sin(a),0],normal:[-side*Math.sin(a),Math.cos(a),0],maxU:arc+(w.verticalHeight||0),r};
   }
   function wallReady(s,p,w){
-    if(!w||s.wall||!s.grounded||s.wallCooldown>0||s.wallCharge<.65||s.speed<p.wallMinSpeed)return false;
+    if(!w||s.wall||s.rail||!s.grounded||s.airborne||s.reverse||s.wallCooldown>0||s.wallCharge<.65||s.speed<p.wallMinSpeed)return false;
     const side=w.side||1,d=(s.x-w.x0)*side;
-    return s.z>=w.z0&&s.z<=w.z1&&d>=-p.wallCaptureRange&&d<=.45&&side*s.vx>1.2&&Math.abs(s.vz)>2;
+    return s.z>=w.z0&&s.z<=w.z1-1&&d>=-p.wallCaptureRange&&d<=.85&&side*s.vx> -1.5&&Math.abs(s.vz)>2.4;
   }
   function beginWall(s,p,w){
     const side=w.side||1,r=Math.max(1,w.radius-p.hoverHeight),d=C((s.x-w.x0)*side,0,r*.2);
     const u=r*Math.asin(d/r),pose=wallPose(w,u,p.hoverHeight);
     s.wall={surface:w,u,vu:Math.max(0,side*s.vx*Math.cos(pose.angle)+s.vy*Math.sin(pose.angle)),vz:s.vz,time:0,distance:0,maxAngle:pose.angle};
-    s.wallAt=s.time;s.wallRides++;s.airborne=false;s.grounded=false;s.onRoof=false;s.airTime=0;s.burn=0;s.combo=[];
+    s.wallAt=s.time;s.wallRides++;s.wallGuiding=false;s.driftBlend=0;s.slideActive=false;s.slidePhase="";s.airborne=false;s.grounded=false;s.onRoof=false;s.airTime=0;s.burn=0;s.combo=[];
     s.events.push({type:'wall-enter',id:w.id});
   }
   function leaveWall(s,p,reason,pop=false){
@@ -113,7 +119,8 @@
     }
     // Downhill gravity acts along the cross-section; W drives along the facade.
     const thrust=i.w&&!lock?p.thrust*Math.max(0,1-(Math.abs(w.vz)/p.topSpeed)**3):0;
-    w.vu+=(climb*p.wallClimbAccel-p.gravity*Math.sin(pose.angle)-w.vu*.38)*dt;
+    const climbCommand=steer?climb:i.w?p.wallAutoClimb:0;
+    w.vu+=(climbCommand*p.wallClimbAccel-p.gravity*Math.sin(pose.angle)-w.vu*.38)*dt;
     w.vz+=Math.sign(w.vz||1)*thrust/p.mass*dt;
     const brakeForce=lock?p.lockForce:brake?p.brakeForce:0,mag=Math.hypot(w.vu,w.vz);
     const d=mag?Math.min(1,brakeForce/p.mass*dt/mag):0,drag=Math.exp(-p.drag*dt);
@@ -212,15 +219,16 @@
   function step(s,i,dt,p=defaults,terrain=flat){
     dt=C(dt,0,1/60);if(!dt)return s;
     s.time+=dt;const t=terrainAt(terrain,s.x,s.z,s),speed=Math.hypot(s.vx,s.vz),prevGround=s.grounded;
-    if(s.wall){s.reverse=false;s.reverseHold=0;stepWall(s,i,dt,p);return s;}
-    if(s.rail){s.reverse=false;s.reverseHold=0;stepRail(s,i,dt,p);return s;}
+    if(s.wall){s.reverse=false;s.reverseHold=0;s.driftBlend=0;s.slideActive=false;s.slidePhase="";s.wallGuiding=false;stepWall(s,i,dt,p);return s;}
+    if(s.rail){s.reverse=false;s.reverseHold=0;s.driftBlend=0;s.slideActive=false;s.slidePhase="";s.wallGuiding=false;stepRail(s,i,dt,p);return s;}
     s.railCooldown=Math.max(0,s.railCooldown-dt);
     const railPick=railCandidate(s,p,t.rails);
     if(i.e&&railPick){beginRail(s,p,railPick);stepRail(s,i,dt,p);return s;}
     s.wallCooldown=Math.max(0,s.wallCooldown-dt);
     if(s.grounded)s.wallCharge=C(s.wallCharge+dt*.65,0,1);
     s.wallTilt*=Math.exp(-8*dt);
-    if(i.e&&wallReady(s,p,t.wall)&&(s.x-t.wall.x0)*(t.wall.side||1)>=-.10){beginWall(s,p,t.wall);stepWall(s,i,dt,p);return s;}
+    s.wallGuiding=!!(i.e&&!i.s&&wallReady(s,p,t.wall));
+    if(s.wallGuiding&&(s.x-t.wall.x0)*(t.wall.side||1)>=-.14){beginWall(s,p,t.wall);stepWall(s,i,dt,p);return s;}
 
     const fieldLock=!!(i.w&&i.s),steer=(i.d?1:0)-(i.a?1:0);
     const pHop=i.hop&&!s.previous.hop, f=i.f&&!s.previous.f&&!i.overhead, g=i.g&&!s.previous.g;
@@ -270,22 +278,43 @@
     const forwardBrake=!!i.w&&!i.s&&contact&&headingSpeed<-.18;
     const brake=!!i.s&&!fieldLock&&!s.reverse||forwardBrake,carve=brake&&!!steer&&!forwardBrake;
     const reverseMotion=s.reverse||headingSpeed<-.18&&contact&&!brake;
+    const preLateral=s.vx*Math.cos(s.yaw)-s.vz*Math.sin(s.yaw),preSlip=Math.atan2(preLateral,Math.max(.25,headingSpeed));
+    const slideIntent=contact&&!s.reverse&&!fieldLock&&!s.wallGuiding&&headingSpeed>2&&speed>=p.driftMinSpeed&&!!steer&&(carve||i.shift&&!i.s&&!i.f);
+    const counter=contact&&!s.reverse&&s.driftBlend>.13&&Math.abs(preSlip)>.13&&steer*preSlip>0;
+    const slideDemand=slideIntent&&!counter;
+    if(slideDemand&&!s.slideActive){s.slideActive=true;s.slideCount++;s.slideEntrySpeed=speed;s.slideTime=0;s.events.push({type:'slide-enter',braking:carve});}
+    if(counter&&!s.counterActive){s.counterCount++;s.events.push({type:'countersteer'});}
+    s.counterActive=counter;
+    const recovery=counter?p.driftRecover*1.5:p.driftRecover;
+    s.driftBlend=lerp(s.driftBlend,slideDemand?1:0,1-Math.exp(-(slideDemand?8:recovery)*dt));
+    if(!contact||s.reverse||fieldLock){s.driftBlend=0;s.counterActive=false;}
+    if(s.slideActive){s.slideTime+=dt;s.slideDistance+=speed*dt;s.slideBest=Math.max(s.slideBest,Math.abs(preSlip)*180/Math.PI);
+      if(!contact||s.reverse||fieldLock||s.driftBlend<.08&&!slideDemand){s.slideActive=false;s.slideExitRetention=s.slideEntrySpeed?speed/s.slideEntrySpeed:0;s.events.push({type:'slide-exit',retention:s.slideExitRetention,duration:s.slideTime});}}
+    s.slidePhase=counter?'Countersteer':slideDemand?(carve?'Brake slide':'Powerslide'):s.driftBlend>.10?'Grip recovery':'';
     const turnEffect=contact?1:p.airControl;
-    const turn=p.turnRate*(.30+.70*Math.min(speed/6,1))*(carve?1.46:1)*(fieldLock?.70:1)*turnEffect;
+    const slideTurn=lerp(1,p.driftTurnGain,s.driftBlend),angleLimit=(s.driftBlend>.13&&steer*preSlip<0)?C((p.driftMaxAngle-Math.abs(preSlip))/.23,0,1):1;
+    const turn=p.turnRate*(.30+.70*Math.min(speed/6,1))*slideTurn*(fieldLock?.70:1)*turnEffect*angleLimit;
     s.yaw+=steer*(reverseMotion?-1:1)*turn*dt/(1+speed*.023);
     s.yaw=Math.atan2(Math.sin(s.yaw),Math.cos(s.yaw));
     const fx=Math.sin(s.yaw),fz=Math.cos(s.yaw),rx=Math.cos(s.yaw),rz=-Math.sin(s.yaw);
     let forward=s.vx*fx+s.vz*fz,lateral=s.vx*rx+s.vz*rz;
-    const thrust=i.w&&!fieldLock&&!forwardBrake?p.thrust*(contact?1:.25)*Math.max(0,1-(Math.max(0,forward)/p.topSpeed)**3):s.reverse?p.thrust*p.reverseThrust*Math.max(0,1-(Math.max(0,-forward)/p.reverseSpeed)**3):0;
+    const buff=s.buffUntil>s.time?s.buffPower:0,driveBuff=contact&&!s.reverse?buff:0;
+    const thrust=i.w&&!fieldLock&&!forwardBrake?p.thrust*(1+driveBuff)*(contact?1:.25)*Math.max(0,1-(Math.max(0,forward)/(p.topSpeed*(1+driveBuff*.35)))**3):s.reverse?p.thrust*p.reverseThrust*Math.max(0,1-(Math.max(0,-forward)/p.reverseSpeed)**3):0;
     const driveSign=s.reverse?-1:1;
     s.vx+=driveSign*fx*thrust/p.mass*dt;s.vz+=driveSign*fz*thrust/p.mass*dt;
     // Gravity projected onto a continuous slope, not a scripted speed multiplier.
     const slopeFactor=contact?p.gravity*p.slopeGain/(1+t.slopeX*t.slopeX+t.slopeZ*t.slopeZ):0;
     s.vx-=t.slopeX*slopeFactor*dt;s.vz-=t.slopeZ*slopeFactor*dt;
-    const grip=(contact?(carve?p.carveGrip:p.grip)*t.grip*Math.sqrt(t.magnet):(p.airControl*.24));
-    const beforeLat=s.vx*rx+s.vz*rz,latDelta=beforeLat*(1-Math.exp(-grip*dt));
+    const grip=(contact?lerp(p.grip,p.carveGrip,s.driftBlend)*t.grip*Math.sqrt(t.magnet)*(counter?p.counterGrip:1):(p.airControl*.24));
+    const beforeMag=Math.hypot(s.vx,s.vz),beforeLat=s.vx*rx+s.vz*rz,latDelta=beforeLat*(1-Math.exp(-grip*dt));
     s.vx-=rx*latDelta;s.vz-=rz*latDelta;
-    const after=Math.hypot(s.vx,s.vz),brakeRequest=(fieldLock?p.lockForce:brake?p.brakeForce*(carve?.62:1):0)*(contact?Math.max(.16,t.magnet):.10);
+    // Redirect part of the lateral momentum on recovery, without adding energy.
+    const afterGrip=Math.hypot(s.vx,s.vz);
+    if(contact&&afterGrip>.1&&s.driftBlend>.06){const factor=lerp(1,beforeMag/afterGrip,p.driftMomentum*(counter?1:.35));s.vx*=factor;s.vz*=factor;}
+    // Hold E to guide toward a compatible wall entry instead of requiring a
+    // perfect steering angle; bounded acceleration, never a long position snap.
+    if(s.wallGuiding&&contact){const side=t.wall.side||1,d=(s.x-t.wall.x0)*side,target=C(2.1-d*1.2,2.1,6.8),along=side*s.vx;s.vx+=side*C(target-along,-p.wallCaptureAccel*dt,p.wallCaptureAccel*dt);}
+    const after=Math.hypot(s.vx,s.vz),brakeRequest=(fieldLock?p.lockForce:brake?p.brakeForce*(carve&&s.driftBlend>.1?lerp(.62,p.driftBrakeFactor,s.driftBlend):carve?.62:1):0)*(contact?Math.max(.16,t.magnet):.10);
     const brakeMag=Math.min(after,brakeRequest/p.mass*dt),d=after?brakeMag/after:0,drag=Math.exp(-(p.drag+(contact&&t.magnet>1.3?.05:0))*dt);
     s.vx*= (1-d)*drag;s.vz*= (1-d)*drag;
     if(Math.hypot(s.vx,s.vz)<.035&&!i.w&&!s.reverse&&(slopeFactor*Math.hypot(t.slopeX,t.slopeZ)<.05||brake||fieldLock)){s.vx=0;s.vz=0}
@@ -335,16 +364,16 @@
     s.overheadLift=s.overhead?2.25*Math.min(smooth(op/.26),smooth((1-op)/.27)):0;
     s.overheadYaw=s.overhead?TAU*2*smooth((op-.23)/.53):0;
     const flipP=s.flip?s.flip.progress:0,rotation=s.flip?s.flip.angle*(flipP*flipP*(3-2*flipP)):0;
-    s.lean=lerp(s.lean,-steer*(carve?.64:.38)*Math.min(speed/4+.25,1),1-Math.exp(-8*dt));
+    s.lean=lerp(s.lean,-steer*lerp(.38,.78,s.driftBlend)*Math.min(speed/4+.25,1),1-Math.exp(-8*dt));
     s.pitch=lerp(s.pitch,fieldLock?-.17:brake?-.12:s.reverse?-.06:i.w?.08:0,1-Math.exp(-8*dt));
     s.roll=s.lean+(s.flip?.axis==='roll'?rotation:0);
     s.spin=s.flip?.axis==='pitch'?rotation:0;
     s.trickYaw=s.flip?.axis==='yaw'?rotation:0;
     s.grabPose=lerp(s.grabPose,s.grab?1:0,1-Math.exp(-11*dt));
     s.speed=Math.hypot(s.vx,s.vz);s.forwardSpeed=s.vx*fx+s.vz*fz;s.slip=Math.atan2(s.vx*rx+s.vz*rz,Math.max(.25,Math.abs(s.forwardSpeed)));
-    s.telemetry={boost:liftBoost,cornerReady:cornerReady&&!s.qUsed,overheadReady:trickReady(s,p,nt),slopeAccel:Math.hypot(t.slopeX,t.slopeZ)*slopeFactor,thrust,brake:dt>0?brakeMag*p.mass/dt:0,magnetic:mag,lateral:Math.abs(latDelta)*p.mass/dt,accel:(s.speed-speed)/dt,hoverError:p.hoverHeight-(s.y-nt.height),zone:nt.name,mode:s.airborne?(liftBoost?'Vertical thrust':'Airborne'):fieldLock?'Polarity lock':s.reverse?'Reverse':carve?'Brake carve':brake?'Magnetic brake':i.w?'Propulsion':Math.abs(steer)>0?'Carving':'Inertial coast',magnet:nt.magnet,kinetic:.5*p.mass*s.speed*s.speed};
-    s.landingReady=landingCue(s,p,nt);s.telemetry.driveGear=s.reverse?'R':s.forwardSpeed<-.1?'R coast':i.w?'D':'N';s.telemetry.reverseReady=canReverse&&!s.reverse&&speed<=p.reverseStopSpeed;s.telemetry.reverseProgress=C(s.reverseHold/p.reverseDelay,0,1);s.telemetry.landingReady=s.landingReady;s.telemetry.landingTarget=nt.landingTarget;s.telemetry.railReady=!!railCandidate(s,p,nt.rails);s.telemetry.railActive=false;s.telemetry.wallReady=wallReady(s,p,nt.wall);s.telemetry.wallCharge=s.wallCharge;s.telemetry.wallAngle=0;s.telemetry.wallLoad=0;
-    s.previous={e:!!i.e,q:!!i.q,overhead:!!i.overhead,w:!!i.w,s:!!i.s,a:!!i.a,d:!!i.d,f:!!i.f,g:!!i.g,hop:!!i.hop};return s;
+    s.telemetry={boost:liftBoost,cornerReady:cornerReady&&!s.qUsed,overheadReady:trickReady(s,p,nt),slopeAccel:Math.hypot(t.slopeX,t.slopeZ)*slopeFactor,thrust,brake:dt>0?brakeMag*p.mass/dt:0,magnetic:mag,lateral:Math.abs(latDelta)*p.mass/dt,accel:(s.speed-speed)/dt,hoverError:p.hoverHeight-(s.y-nt.height),zone:nt.name,mode:s.airborne?(liftBoost?'Vertical thrust':'Airborne'):fieldLock?'Polarity lock':s.reverse?'Reverse':s.slidePhase|| (carve?'Brake carve':brake?'Magnetic brake':i.w?'Propulsion':Math.abs(steer)>0?'Carving':'Inertial coast'),magnet:nt.magnet,kinetic:.5*p.mass*s.speed*s.speed};
+    s.landingReady=landingCue(s,p,nt);s.telemetry.driftBlend=s.driftBlend;s.telemetry.slidePhase=s.slidePhase;s.telemetry.counterReady=s.driftBlend>.13&&Math.abs(s.slip)>.13;s.telemetry.wallGuiding=s.wallGuiding;s.telemetry.buffPower=s.buffUntil>s.time?s.buffPower:0;s.telemetry.buffRemaining=Math.max(0,s.buffUntil-s.time);s.telemetry.driveGear=s.reverse?'R':s.forwardSpeed<-.1?'R coast':i.w?'D':'N';s.telemetry.reverseReady=canReverse&&!s.reverse&&speed<=p.reverseStopSpeed;s.telemetry.reverseProgress=C(s.reverseHold/p.reverseDelay,0,1);s.telemetry.landingReady=s.landingReady;s.telemetry.landingTarget=nt.landingTarget;s.telemetry.railReady=!!railCandidate(s,p,nt.rails);s.telemetry.railActive=false;s.telemetry.wallReady=wallReady(s,p,nt.wall);s.telemetry.wallCharge=s.wallCharge;s.telemetry.wallAngle=0;s.telemetry.wallLoad=0;
+    s.previous={shift:!!i.shift,e:!!i.e,q:!!i.q,overhead:!!i.overhead,w:!!i.w,s:!!i.s,a:!!i.a,d:!!i.d,f:!!i.f,g:!!i.g,hop:!!i.hop};return s;
   }
   // Host can call once per animation tick; substeps maintain stability without a DOM.
   function advance(s,input,dt,p=defaults,terrain=flat){let remaining=C(dt,0,.1);s.events.length=0;while(remaining>1e-7){const d=Math.min(1/120,remaining);step(s,input,d,p,terrain);remaining-=d;}return s;}

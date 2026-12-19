@@ -1,11 +1,11 @@
-/* HBL-005 coastal freeride district; geometry/terrain metadata independent of renderer. */
+/* HBL-006 coastal freeride district; geometry/terrain metadata independent of renderer. */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.RooftopCourse=api;})(globalThis,function(){
  'use strict';
  const bounds={x:108,z0:-126,z1:306},roof={id:'origin',name:'Rooftop deck',x0:-12,x1:12,z0:36,z1:102,height:7.2};
  const wall={id:'vesper-arc',name:'Vesper Arc facade',x0:38,z0:54,z1:111,radius:9,verticalHeight:3,side:1};
  const wall2={id:'moon-basin',name:'Moon Basin facade',x0:-92,z0:190,z1:260,radius:8,verticalHeight:3,side:-1};
  const walls=[wall,wall2];
- const wallStart={x:34.8,z:56,y:null,yaw:.34},landingStart={x:0,z:-32,yaw:0};
+ const wallStart={x:34.8,z:56,y:null,yaw:.18},landingStart={x:0,z:-32,yaw:0};
  const landingPad={x0:-5,x1:5,z0:-6,z1:8,id:'Tidal precision pad'},roofPad={x0:-5,x1:5,z0:66,z1:85,id:'Roof precision pad'};
  const northRoof={id:'north',name:'Moonspire terrace',x0:-18,x1:18,z0:192,z1:250,height:9};
  const bridge={id:'bridge',name:'Pearl seam shortcut',x0:-5,x1:5,z0:250,z1:264,height:9,hidden:true};
@@ -34,7 +34,7 @@
  {id:'balcony',name:'Lantern neon trim',kind:'Architectural trim',color:'#ffe2a8',points:rounded([[85,8.48,158],[85,8.48,178],[85,8.48,202],[85,8.48,207]])},
  {id:'seam',shortcut:{id:'bridge',z0:250,z1:264},name:'Pearl seam railing',kind:'Roof-to-roof shortcut',color:'#b9a5ff',points:rounded([[3.2,9.28,227],[3.2,9.28,244],[3.2,9.28,264],[3.2,9.28,284]])}
  ];
- const starts={speed:{x:-57,z:-112,yaw:0},cable:{x:-78,z:16,yaw:0},promenade:{x:76,z:-94,yaw:0},moonspire:{x:0,z:116,yaw:0},lantern:{x:75,z:79,yaw:0},balcony:{x:85,z:153,y:8.2,yaw:0},seam:{x:3.2,z:213,y:9,yaw:0},ridge:{x:-78,z:-36,yaw:0},freestyle:{x:28,z:-119,yaw:0},moonwall:{x:-88.8,z:192,yaw:-.34}};
+ const starts={carve:{x:-57,z:112,yaw:0},speed:{x:-57,z:-112,yaw:0},cable:{x:-78,z:16,yaw:0},promenade:{x:76,z:-94,yaw:0},moonspire:{x:0,z:116,yaw:0},lantern:{x:75,z:79,yaw:0},balcony:{x:85,z:153,y:8.2,yaw:0},seam:{x:3.2,z:213,y:9,yaw:0},ridge:{x:-78,z:-36,yaw:0},freestyle:{x:28,z:-119,yaw:0},moonwall:{x:-88.8,z:192,yaw:-.18}};
  const contains=(a,x,z)=>x>=a.x0&&x<=a.x1&&z>=a.z0&&z<=a.z1;
  function mound(x,z,x0,x1,z0,z1,h){
    const a=(x-x0)/(x1-x0),b=(z-z0)/(z1-z0);
