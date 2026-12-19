@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),P=require('./hoverboard-physics.js');
 const p={...P.defaults},step=(s,input,duration,params=p,t=P.flat)=>{for(let n=0;n<Math.round(duration*120);n++)P.advance(s,input,1/120,params,t);return s};
 let s=P.createState(p);step(s,{},3);assert.ok(Math.abs(s.y-p.hoverHeight)<.01,'steady hover');
-step(s,{w:true},3);const speed=s.speed;assert.ok(speed>12,'propulsion');step(s,{},1);assert.ok(s.speed>speed*.7&&s.speed<speed,'inertia decays');const begin=s.speed;step(s,{s:true},2);assert.ok(s.speed<.2,'brake stops');
+step(s,{w:true},3);const speed=s.speed;assert.ok(speed>12,'propulsion');step(s,{},1);assert.ok(s.speed>speed*.7&&s.speed<speed,'inertia decays');const begin=s.speed;let stopped=false;for(let n=0;n<240;n++){P.advance(s,{s:true},1/120,p,P.flat);if(s.speed<.15){stopped=true;break;}}assert.ok(stopped&&!s.reverse,'S brakes to stop before reverse');
 let a=P.createState(p),b=P.createState(p);step(a,{w:true},3);step(b,{w:true},3);step(a,{s:true},.5);step(b,{w:true,s:true},.5);assert.ok(b.speed<a.speed,'polarity lock stronger');
 let c=P.createState(p);step(c,{w:true},2);step(c,{w:true,d:true},.7);assert.ok(c.yaw>.4&&c.x>0,'right turn');
 let t=P.createState(p);step(t,{f:true},.03);assert.ok(t.airborne&&t.flip.name==='Kickflip');step(t,{g:true},.35);step(t,{},2);assert.ok(t.landed===1&&t.score>=210,'flip + grab landing');
@@ -84,3 +84,63 @@ assert.ok(untimed.landing.retention<1&&untimed.landing.grade==='CLEAN');
 assert.ok(perfect.r.speed>untimed.r.speed&&perfect.r.precisionLandings===1);
 console.log('PASS — 3 distinct chained tricks, timed landing target, score multiplier and 100% momentum retention.');
 console.log('Precision combo:',perfect.landing.tricks.join(' + '),perfect.landing.points,'points; untimed',untimed.landing.retention*100+'% retention.');
+assert.ok(Course.area>=108*252*3,'three times previous footprint');
+const start4=k=>{let a=Course.starts[k];return P.createState(p,{...a,y:(a.y??Course.terrain(a.x,a.z).height)+p.hoverHeight});};
+function railTrial(k,mode='end'){
+ let r=start4(k),entered=false,exit=null,land=null,braced=false,flipped=false,held=true;
+ for(let n=0;n<2400;n++){
+  let input={w:!exit,e:mode!=='none'&&held};
+  if(mode==='vault'&&r.rail&&r.rail.distance>22){input.q=true;held=false;input.e=true;}
+  if(mode==='release'&&r.rail&&r.rail.distance>17){input.e=false;held=false;}
+  if(mode==='brake'&&r.rail&&r.rail.distance>14){input.s=true;input.w=false;}
+  if(exit&&mode==='vault'&&r.airborne&&!flipped){input.f=true;flipped=true;}
+  if(exit&&r.telemetry.landingReady&&!braced){input.hop=true;braced=true;}
+  P.advance(r,input,1/120,p,Course.terrain);
+  for(const e of r.events){if(e.type==='rail-enter')entered=true;if(e.type==='rail-exit')exit=e;if(e.type==='landing'&&exit)land=e;}
+  assert.ok([r.x,r.y,r.z,r.speed,r.vx,r.vy,r.vz].every(Number.isFinite));
+  if(land||exit&&mode==='end'||mode==='none'&&r.z>165||r.z>300)break;
+ }
+ return {r,entered,exit,land};
+}
+for(const k of ['cable','promenade','balcony','seam']){
+ let x=railTrial(k);assert.ok(x.entered&&x.exit?.reason==='Rail end'&&x.exit.distance>40,k+' full rail traversed');
+ console.log(k,'full grind:',x.exit.distance.toFixed(1),'m');
+ if(k==='seam')assert.ok(x.r.shortcuts.includes('bridge'),'rail discovers hidden roof passage');
+}
+assert.ok(!railTrial('cable','none').entered,'no accidental rail capture');
+let rv=railTrial('cable','vault');assert.ok(rv.entered&&rv.exit?.pop&&rv.land?.clean&&rv.land.tricks.some(a=>a.startsWith('Grind')),'rail vault plus aerial trick landing');
+assert.equal(railTrial('cable','release').exit.reason,'Latch released');
+assert.equal(railTrial('cable','brake').exit.reason,'Low momentum');
+console.log('PASS — four rails, deliberate capture, full grind, vault, release, brake, discovery.');
+function roofTrial4(k){
+ let r=start4(k),q=-100;
+ for(let n=0;n<2400;n++){
+  if(q<0&&r.telemetry.cornerReady)q=r.time;
+  P.advance(r,{w:true,q:r.time-q>=0&&r.time-q<.34,s:r.roofLandings>0},1/120,p,Course.terrain);
+  if(r.roofLandings&&r.speed<.2||r.z>305)break;
+ }
+ assert.ok(r.roofLandings>0&&r.onRoof&&r.speed<.2,k+' roof landing and stop');
+ console.log(k,'roof stopped at',r.z.toFixed(1),'m');
+}
+roofTrial4('moonspire');roofTrial4('lantern');
+let long=start4('speed');step(long,{w:true},12,p,Course.terrain);assert.ok(long.speed>30&&long.z<300,'long acceleration route');
+let ridge4=start4('ridge');step(ridge4,{},5,p,Course.terrain);assert.ok(ridge4.speed>8,'long slope gravity');
+let pass=P.createState(p,{x:62,z:195,y:8.2+p.hoverHeight,yaw:-Math.PI/2});step(pass,{w:true},2,p,Course.terrain);assert.ok(pass.shortcuts.includes('annex-pass'),'second shortcut physically traversed');
+console.log('PASS — expanded area, both new roofs, long acceleration, coasting downhill, two discoverable shortcuts.');
+// HBL-005: reverse is only a ground-traction mode after a real stationary dwell.
+let rev=P.createState(p),rEvent=0,stopTime=null,reverseTime=null,stopZ=null;
+step(rev,{w:true},3);
+for(let j=0;j<600;j++){P.advance(rev,{s:true},1/120,p,P.flat);
+ if(stopTime===null&&rev.speed<=p.reverseStopSpeed){stopTime=rev.time;stopZ=rev.z;}
+ if(rev.events.some(e=>e.type==='reverse-engage')){rEvent++;reverseTime=rev.time;assert.ok(stopTime!==null&&reverseTime-stopTime>=p.reverseDelay-.025);}
+}
+assert.equal(rEvent,1);assert.ok(rev.reverse&&rev.forwardSpeed< -3&&rev.z<stopZ-5&&rev.speed<=p.reverseSpeed+.01,'reverse capped and actual backward motion');
+console.log('Reverse after stop delay',(reverseTime-stopTime).toFixed(3),'s; sustained reverse:',(rev.speed*3.6).toFixed(1),'km/h.');
+step(rev,{w:true},2);assert.ok(!rev.reverse&&rev.forwardSpeed>1,'W brakes reverse then drives forward');
+step(rev,{w:true,s:true},4);assert.ok(rev.speed<.01&&!rev.reverse,'polarity lock never reverses');
+step(rev,{s:true},.15);assert.ok(!rev.reverse&&rev.speed<.01,'short reverse dwell not sufficient');
+step(rev,{},.3);assert.equal(rev.reverseHold,0,'released S cancels dwell');
+step(rev,{s:true},1.5);assert.ok(rev.reverse&&rev.forwardSpeed< -2,'reverse from stationary');
+const yaw=rev.yaw;step(rev,{s:true,d:true},.25);assert.ok(rev.yaw<yaw,'reverse steering behaves as backing up');
+step(rev,{q:true,s:true},.05);assert.ok(!rev.reverse&&rev.airborne,'Q launch never applies reverse traction in air');
+console.log('PASS — reverse dwell, capped speed, forward transition, stationary W+S lock, reverse steering and airborne exclusion.');

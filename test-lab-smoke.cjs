@@ -59,3 +59,30 @@ assert.equal(ids.get('grade').textContent,'PRECISION');assert.equal(ids.get('ret
 const html=fs.readFileSync(__dirname+'/lab.html','utf8');
 for(const id of ['wallAngle','wallStart','wallCue','wallReserve','landingStart','landCue','grade','precision','retention','chain'])assert.ok(html.includes('id="'+id+'"'),id);
 console.log('PASS — new wall and precision landing shortcuts, HUD feedback, keyboard vault and brace, required markup.');
+ids.get('cableStart').onclick();window.events.keydown(evt('w'));window.events.keydown(evt('e'));let railSeen=false,railVault=false,railFlip=false,railBrace=false;
+for(let i=0;i<680;i++){
+ frames(1);
+ if(!railSeen&&ids.get('railCue').textContent.startsWith('RAIL LATCHED'))railSeen=true;
+ if(railSeen&&!railVault&&parseFloat(ids.get('railDistance').textContent)>24){railVault=true;window.events.keydown(evt('q'));window.events.keyup(evt('w'));}
+ if(railVault&&!railFlip&&ids.get('state').textContent==='AIRBORNE'){railFlip=true;window.events.keyup(evt('q'));window.events.keyup(evt('e'));window.events.keydown(evt('f'));}
+ if(railFlip&&!railBrace&&ids.get('landCue').textContent.includes('LAND NOW')){railBrace=true;window.events.keydown(evt(' '));}
+ if(railBrace&&ids.get('grade').textContent==='PERFECT')break;
+}
+assert.ok(railSeen&&railVault&&railFlip&&railBrace,'rail latch, vault and landing cue');
+assert.equal(ids.get('grade').textContent,'PERFECT');assert.ok(parseFloat(ids.get('railDistance').textContent)>24);
+ids.get('speedStart').onclick();window.events.keydown(evt('w'));frames(600);assert.ok(parseFloat(ids.get('speed').textContent)>110,'longline reaches full cruise');
+for(const id of ['speedStart','ridgeStart','cableStart','promenadeStart','moonspireStart','lanternStart','balconyStart','freestyleStart','moonwallStart','railCue','flipCue','railRides','railDistance','shortcutCount'])assert.ok(html.includes('id="'+id+'"'),id);
+console.log('PASS — rail UI route, Q vault, F combo, brace timing, acceleration shortcut, markup.');
+ids.get('speedStart').onclick();window.events.keydown(evt('w'));frames(90);window.events.keyup(evt('w'));window.events.keydown(evt('s'));let reverseSeen=false,stopped=false;
+for(let j=0;j<260;j++){
+ frames(1);
+ if(parseFloat(ids.get('speed').textContent)<.7)stopped=true;
+ if(ids.get('gear').textContent==='R'&&ids.get('state').textContent==='REVERSE'){reverseSeen=true;break;}
+}
+assert.ok(reverseSeen&&stopped,'keyboard S brakes then reverse cue');
+frames(80);assert.ok(parseFloat(ids.get('speed').textContent)>5&&parseFloat(ids.get('speed').textContent)<24);
+window.events.keydown(evt('w'));frames(100);assert.notEqual(ids.get('gear').textContent,'R');assert.ok(parseFloat(ids.get('speed').textContent)<1,'W+S lock from reverse');
+window.events.keyup(evt('s'));frames(80);assert.equal(ids.get('gear').textContent,'D');
+ids.get('cinema').onclick();assert.equal(ids.get('cinema').textContent,'FX: Off');frames(10);ids.get('cinema').onclick();assert.equal(ids.get('cinema').textContent,'FX: On');
+for(const id of ['gear','reverseCue','cinema','sound','fxIntensity','fxLength','fxSparks','fxCamera','fxVolume'])assert.ok(html.includes('id="'+id+'"'),id);
+console.log('PASS — S reverse gear, braking dwell, W+S lock, forward gear, and cinematic toggle UI.');
