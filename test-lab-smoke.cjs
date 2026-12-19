@@ -122,3 +122,25 @@ for(const m of window.NacreBoardFoundry.models){
 ids.get('skinglow').value='1.45';ids.get('skinglow').events.input();assert.equal(window.testState().skin.glow,1.45);
 assert.equal(window.testState().state,initial);assert.ok(html.includes('id="skinImport"')&&html.includes('id="skinExport"')&&html.includes('id="boardChoice"'));
 console.log('PASS — all five cosmetic boards selected/rendered, original 007 option, glow control, same physics state.');
+
+// RC1B: direct keyboard event order (including taps between animation frames).
+const tap=k=>{window.events.keydown(evt(k));window.events.keyup(evt(k));};
+const prep=()=>{ids.get('reversalStart').onclick();window.events.keydown(evt('w'));frames(180);assert.ok(window.testState().state.telemetry.spinReady);};
+for(const [dir,sign] of [['a',-1],['d',1]]){
+ prep();tap(dir);frames(6);assert.ok(ids.get('spinCue').textContent.includes(sign<0?'LEFT':'RIGHT'));
+ window.events.keydown(evt('z'));frames(2);window.events.keyup(evt('z'));
+ assert.equal(window.testState().state.groundSpin.sign,sign,'released key selects reversal');
+ const other=dir==='a'?'d':'a';tap(other);frames(6);assert.equal(window.testState().state.groundSpin.sign,sign,'active direction not changed by next selection');
+ assert.ok(ids.get('spinCue').textContent.includes(sign<0?'LEFT':'RIGHT'));
+}
+for(const [first,second,sign] of [['a','d',1],['d','a',-1]]){
+ prep();window.events.keydown(evt(first));window.events.keydown(evt(second));
+ window.events.keydown({...evt(first),repeat:true}); // repeat of older key must not steal direction
+ window.events.keydown(evt('z'));frames(2);
+ assert.equal(window.testState().state.groundSpin.sign,sign,'both key order and autorepeat');
+}
+prep();tap('d');tap('a');window.events.keydown(evt('x'));frames(2);assert.equal(window.testState().state.groundSpin.sign,-1,'latest of two sub-frame taps selects 360');
+prep();const touchA=touch.find(b=>b.dataset.key==='a'),pointer={pointerId:7,preventDefault(){}};
+touchA.events.pointerdown(pointer);touchA.events.pointerup(pointer);window.events.keydown(evt('z'));frames(2);assert.equal(window.testState().state.groundSpin.sign,-1,'touch tap remembered');
+prep();window.events.keydown(evt('a'));frames(10);window.events.keydown(evt('z'));frames(2);assert.equal(window.testState().state.groundSpin.sign,-1,'held steer left');
+console.log('PASS — RC1B keyboard and touch memory, direction cue, rapid taps, both-key order, key repeat protection and active spin lock.');

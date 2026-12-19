@@ -1,4 +1,4 @@
-/* ANGELMECH / HOVERBOARD DYNAMICS 007
+/* ANGELMECH / HOVERBOARD DYNAMICS 007 / RC1B
    DOM-free game-feel model. SI-like units, +Y up, +Z forward at yaw 0.
    Not a real magnetic levitation engineering model. */
 (function(root,factory){
@@ -56,8 +56,20 @@
   function spinReady(s,p){
     return s.grounded&&!s.airborne&&!s.wall&&!s.rail&&!s.reverse&&!s.groundSpin&&s.spinCooldown<=0&&s.speed>=p.spinMinSpeed&&s.forwardSpeed>=1;
   }
+  // Steering intent is remembered even after release. A host may supply the last
+  // discrete steering press as spinSteer (-1 / +1), catching taps between steps.
+  // A single active steer overrides memory; both keys use the latest press.
+  function rememberSpinDirection(s,i){
+    if(i.a&&!i.d)s.spinDirection=-1;
+    else if(i.d&&!i.a)s.spinDirection=1;
+    else if(i.spinSteer===-1||i.spinSteer===1)s.spinDirection=i.spinSteer;
+    else if(i.a&&i.d){
+      const newA=!s.previous.a,newD=!s.previous.d;
+      if(newA!==newD)s.spinDirection=newA?-1:1;
+    }
+  }
   function startSpin(s,i,p,degrees){
-    const sign=i.a&&!i.d?-1:i.d&&!i.a?1:s.spinDirection;
+    const sign=s.spinDirection===-1?-1:1;
     const travel=Math.atan2(s.vx,s.vz);
     s.groundSpin={degrees,sign,progress:0,duration:(degrees===180?p.spin180Time:p.spin360Time)*(degrees===180?1+Math.max(0,s.speed-12)*.018:1),entrySpeed:s.speed,travel,initialYaw:s.yaw,offset:wrap(s.yaw-travel),locked:false};
     s.spinDirection=sign;s.spinName=degrees===180?'Nacre Reversal':'Pearl Pirouette';
@@ -260,6 +272,7 @@
 
   function simulateStep(s,i,dt,p=defaults,terrain=flat){
     dt=C(dt,0,1/60);if(!dt)return s;
+    rememberSpinDirection(s,i);
     s.time+=dt;if(!s.groundSpin)s.groundSpinYaw*=Math.exp(-16*dt);s.spinCooldown=Math.max(0,s.spinCooldown-dt);const t=terrainAt(terrain,s.x,s.z,s),speed=Math.hypot(s.vx,s.vz),prevGround=s.grounded;
     if(s.wall){s.reverse=false;s.reverseHold=0;s.driftBlend=0;s.slideActive=false;s.slidePhase="";s.wallGuiding=false;stepWall(s,i,dt,p);return s;}
     if(s.rail){s.reverse=false;s.reverseHold=0;s.driftBlend=0;s.slideActive=false;s.slidePhase="";s.wallGuiding=false;stepRail(s,i,dt,p);return s;}

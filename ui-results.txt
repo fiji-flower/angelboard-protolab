@@ -5,3 +5,5 @@ PASS — rail UI route, Q vault, F combo, brace timing, acceleration shortcut, m
 PASS — S reverse gear, braking dwell, W+S lock, forward gear, and cinematic toggle UI.
 PASS — camera heading preserved, slide and countersteer HUD, earned clean flip buff, UI control and markup.
 PASS — keyboard ground spin, timing cue and perfect lock; five-stage uninterrupted flow and HUD.
+PASS — all five cosmetic boards selected/rendered, original 007 option, glow control, same physics state.
+PASS — RC1B keyboard and touch memory, direction cue, rapid taps, both-key order, key repeat protection and active spin lock.

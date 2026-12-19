@@ -1,17 +1,18 @@
 # angelboard-protolab
 
-Prototype lab for AngelMech Hoverboard Dynamics. It holds the current NMF–001 release
-candidate (Nacre Mobility Foundry — The Five Bodies of Motion, on the HBL–007 Freedom of
-Movement baseline): a DOM-free physics module, a course module, an audio engine, a board
-shell renderer and two browser labs (a ride lab and a board designer). It also keeps the
-HBL–002, HBL–003, HBL–005, HBL–006 and HBL–007 prototypes and notes for comparison.
-No build step and no dependencies.
+Prototype lab for AngelMech Hoverboard Dynamics. It holds the current RC1B release
+candidate (HBL–007 Freedom of Movement, RC1B directional intent fix, with NMF–001 Nacre
+Mobility Foundry — The Five Bodies of Motion): a DOM-free physics module, a course module,
+an audio engine, a board shell renderer and browser labs (a ride lab and a board designer).
+It also keeps the RC1 ride lab and the HBL–002, HBL–003, HBL–005, HBL–006 and HBL–007
+prototypes and notes for comparison. No build step and no dependencies.
 
 ## Run the labs
 
-Open `AngelMech-Mobility-RC1-NMF-001.html` in a browser. It works offline.
+Open `AngelMech-Mobility-RC1B-NMF-001.html` in a browser. It works offline.
 
-- `AngelMech-Mobility-RC1-NMF-001.html` — current self-contained ride lab. It has a Board shell panel to change decks without resetting physics, and can import a shell JSON.
+- `AngelMech-Mobility-RC1B-NMF-001.html` — current self-contained ride lab. It has the RC1B fix for the 180° spin direction and the Board shell panel.
+- `AngelMech-Mobility-RC1-NMF-001.html` — previous ride lab (kept for comparison).
 - `Nacre-Mobility-Foundry-001.html` — self-contained board designer. Inspect the five shells, drag and zoom, switch top/underside view, tune reflection, iridescence and glow, and export a shell JSON or an image.
 - `foundry.html` — foundry development page that loads `nacre-board-foundry.js`, `nacre-board-studio.js`, `foundry-ui.js` and `nacre-mobility-foundry.css`.
 - `lab.html` — ride development lab that loads `hoverboard-physics.js`, `rooftop-course.js`, `cinematic-audio.js`, `lab.js` and the board shell scripts.
@@ -52,16 +53,17 @@ mock DOM. No test renders a real browser page or plays real sound.
 
 Shells change appearance only. Mass, speed, collision, timing and physics are the same as HBL–007.
 
-## Controls (HBL–007 RC1 / NMF–001)
+## Controls (HBL–007 RC1B / NMF–001)
 
-`W` thrust (stronger during an earned bonus) · `A/D` carve · `Shift+A/D` powerslide · `S+A/D` brake slide · opposite `A/D` countersteer · `S` brake, then reverse after a stop · `W+S` polarity lock · `Q` vertical boost, corner launch or wall/rail vault · hold `E` magnetic wall guidance or rail contact · `F` / `G` + direction flip / grab · `Shift+F` Halo Spin · `Z` Nacre Reversal (180° ground reversal) · `X` Pearl Pirouette (360° traveling ground spin) · hold `A` or `D` with `Z`/`X` to pick the spin direction · `Space` hop, timed landing brace, or tap when `LOCK NOW` shows for a perfect magnetic lock.
+`W` thrust (stronger during an earned bonus) · `A/D` carve · `Shift+A/D` powerslide · `S+A/D` brake slide · opposite `A/D` countersteer · `S` brake, then reverse after a stop · `W+S` polarity lock · `Q` vertical boost, corner launch or wall/rail vault · hold `E` magnetic wall guidance or rail contact · `F` / `G` + direction flip / grab · `Shift+F` Halo Spin · `A+Z` left 180° Nacre Reversal · `D+Z` right 180° Nacre Reversal · `A+X` / `D+X` left/right 360° Pearl Pirouette (keeps travel direction) · tap `A` or `D` before `Z`/`X` to remember the side; with both held, the last press wins; a new ride starts with RIGHT · `Space` hop, timed landing brace, or tap when `LOCK NOW` shows for a perfect magnetic lock.
 
 ## Files
 
 | File | Role |
 |---|---|
-| `index.html` | Redirect to the current ride lab (`AngelMech-Mobility-RC1-NMF-001.html`) |
-| `hoverboard-physics.js` | UMD physics module (`HoverboardPhysics`, also CommonJS). Same core as HBL–007. |
+| `index.html` | Redirect to the current ride lab (`AngelMech-Mobility-RC1B-NMF-001.html`) |
+| `hoverboard-physics.js` | UMD physics module (`HoverboardPhysics`, also CommonJS). RC1B version. |
+| `hoverboard-physics-007-RC1B.js` | Copy of the RC1B physics module under its versioned name (from the RC1B ZIP) |
 | `rooftop-course.js` | Course terrain, roofs, ramps, hills, walls and rails (`RooftopCourse`) |
 | `cinematic-audio.js` | Procedural Web Audio engine (`HoverboardAudio`, browser and CommonJS) |
 | `nacre-board-foundry.js` | Five shell models and renderer (`NacreBoardFoundry`, also CommonJS) |
@@ -71,7 +73,10 @@ Shells change appearance only. Mass, speed, collision, timing and physics are th
 | `lab.js` | Ride lab UI, renderer, wake, sparks, camera and board shell panel |
 | `lab.html` | Ride development lab page |
 | `foundry.html` | Foundry development page |
-| `AngelMech-Mobility-RC1-NMF-001.html` | Current self-contained ride lab |
+| `AngelMech-Mobility-RC1B-NMF-001.html` | Current self-contained ride lab (RC1B) |
+| `HBL-007-RC1B-Integration.md` | RC1B notes: directional spin controls and host integration |
+| `RC1B-sha256.txt` | SHA-256 hashes of the RC1B files |
+| `AngelMech-Mobility-RC1-NMF-001.html` | Previous self-contained ride lab (RC1) |
 | `Nacre-Mobility-Foundry-001.html` | Self-contained board designer |
 | `Nacre-Mobility-Foundry-001.png` | Reference sheet image of the five shells |
 | `Nacre Mobility Foundry.md` | Foundry design notes and shell descriptions |
@@ -101,5 +106,6 @@ Shells change appearance only. Mass, speed, collision, timing and physics are th
 | `test-foundry.cjs` | Shell model, geometry and material tests |
 | `test-foundry-ui.cjs` | Mock DOM foundry designer UI test |
 
-See `HBL-007-Integration.md` for the movement parameters and `Nacre Mobility Foundry.md`
+See `HBL-007-RC1B-Integration.md` for the RC1B spin direction controls,
+`HBL-007-Integration.md` for the movement parameters and `Nacre Mobility Foundry.md`
 for the shell collection and implementation notes.

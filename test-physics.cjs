@@ -217,3 +217,34 @@ for(let j=0;j<1800;j++){if(carveAt<0&&carvedFlow.speed>9)carveAt=carvedFlow.time
  if(carvedFlow.roofLandings===2)break;}
 assert.ok(carvedFlow.roofLandings===2&&carvedFlow.flowBest===6&&carvedFlow.flowTags[0].key==='carve');
 console.log('PASS — powered carve → wall → rail → roof → rail → roof, six stages without reset.');
+
+// RC1B: memory-based steering, discrete input ordering and immutable active spins.
+for(const [key,sign] of [['a',-1],['d',1]]){
+ for(const [degrees,tag] of [[180,'turn180'],[360,'turn360']]){
+  const r=P.createState(p);step(r,{w:true},3);step(r,{w:true,[key]:true},.12);step(r,{w:true},.35);
+  assert.equal(r.spinDirection,sign,'direction remembered after release');
+  const entryHeading=Math.atan2(r.vx,r.vz),entrySpeed=r.speed,x0=r.x,z0=r.z;
+  P.advance(r,{[tag]:true},1/120,p,P.flat);assert.equal(r.groundSpin.sign,sign);assert.equal(r.groundSpin.degrees,degrees);
+  const opposite=key==='a'?'d':'a';step(r,{[opposite]:true},.2);
+  assert.equal(r.groundSpin.sign,sign,'cannot change active spin direction mid-rotation');
+  assert.equal(r.spinDirection,-sign,'opposite steer selects next spin');
+  let locked=false;
+  for(let j=0;j<300&&r.groundSpin;j++){let hop=!locked&&r.telemetry.spinLockReady;if(hop)locked=true;P.advance(r,{hop},1/120,p,P.flat);}
+  assert.ok(locked&&r.spinGrade==='PERFECT'&&r.spinRetention>.97&&r.buffCount===1);
+  const fwd=r.vx*Math.sin(entryHeading)+r.vz*Math.cos(entryHeading);
+  if(degrees===180){
+   const side=(r.x-x0)*Math.cos(entryHeading)-(r.z-z0)*Math.sin(entryHeading);
+   assert.ok(side*sign>1,'actual travel bends in selected left/right direction');assert.ok(fwd< -entrySpeed*.97);
+  }else assert.ok(fwd>entrySpeed*.97);
+  console.log('RC1B:',degrees,key,'released before spin →',sign<0?'LEFT':'RIGHT',Math.round(r.spinRetention*1000)/10+'% retained');
+ }
+}
+for(const [first,second,sign] of [['a','d',1],['d','a',-1]]){
+ const r=P.createState(p);step(r,{w:true},3);step(r,{w:true,[first]:true},.03);step(r,{w:true,a:true,d:true},.03);assert.equal(r.spinDirection,sign);
+ step(r,{w:true},.05);P.advance(r,{turn180:true},1/120,p,P.flat);assert.equal(r.groundSpin.sign,sign,'new steering edge while both keys held');
+}
+for(const sign of [-1,1]){
+ const r=P.createState(p);step(r,{w:true},3);P.advance(r,{spinSteer:sign,turn180:true,a:true,d:true},1/120,p,P.flat);assert.equal(r.groundSpin.sign,sign,'explicit last press wins for simultaneous keys');
+ const quick=P.createState(p);step(quick,{w:true},3);P.advance(quick,{spinSteer:sign,turn180:true},1/120,p,P.flat);assert.equal(quick.groundSpin.sign,sign,'host can remember tap between simulation steps');
+}
+console.log('PASS — RC1B released steering, 180/360 symmetry, actual turn path, both-key ordering, sub-frame tap intent, immutable active direction and unchanged reward/retention.');

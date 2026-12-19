@@ -32,3 +32,8 @@ PASS — left/right reversal, traveling pirouette, perfect and clean rewards, ho
 PASS — no reset wall → rail in 0.167 s → rooftop at 6.68 s; retention 0.98 score 895 flow Wall ride > Rail grind > Rooftop
 PASS — complete five-stage line in 9.36 s, two roof landings, two buffs, no reset.
 PASS — powered carve → wall → rail → roof → rail → roof, six stages without reset.
+RC1B: 180 a released before spin → LEFT 98.3% retained
+RC1B: 360 a released before spin → LEFT 98.3% retained
+RC1B: 180 d released before spin → RIGHT 98.3% retained
+RC1B: 360 d released before spin → RIGHT 98.3% retained
+PASS — RC1B released steering, 180/360 symmetry, actual turn path, both-key ordering, sub-frame tap intent, immutable active direction and unchanged reward/retention.
