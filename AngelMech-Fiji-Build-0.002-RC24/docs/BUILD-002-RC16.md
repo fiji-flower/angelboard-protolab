@@ -1,0 +1,10 @@
+# RC16 — The Quiet After
+
+Integrates the approved `AngelMech-SGA011-3D-Rehearsal-Approved.html` into the RC15 game, with the requested extra teal glow and slow halo spin on the repeat greeting.
+
+- Exact selected dialogue text and delivery metadata copied from the approved rehearsal, including extended opening, three independent topics, one-time Tuesday Kids hint, both name-aware closings, swimming joke and repeat greeting. Stage directions remain stage/observation boxes rather than vocalized speech. Original scene text was not rewritten.
+- Unhurried 32 ms/character, reveal-before-advance, independent twenty-second recovery, articulated stack and arm pose, teal halo and localized full-body bloom during the protected 3.5-second hold and revisit. Existing settings control audio and reduced motion. Approved synthesized phonetics routed through the game's existing volume buses; porcelain sounds use the game's audio system.
+- Optional SGA-011 becomes available after initial Signal encounter complete and storm clear; opening on entry, interrupted opening/hub can resume via Keeper. No Nullo friendship gating. Original memory dialogue remains accessible via Q-cycle near the Keeper ("Remember the second cup"). This extra interaction label is a preservation measure, not new story text.
+- Journal: original approved wording with paragraph spacing; Ghost Acoustics saved only when Topic 2 completed and closing finished. Persistent flags migrate from RC15 defaults. No new geography, decor or quests.
+
+Validation: JavaScript syntax and expansion-unit regression tests passed. Exact selected dialogue display-text comparison against approved rehearsal passed. Targeted Chromium Software 3D checks passed for opening, Topic 2, protected hold, both closings, journal conditions, repeat glow and save reload. Full-motion aura/spin and arms verified at source level. Full end-to-end campaign, actual perceived audio mix, WebGL on creator GPU and live hosting not verified in this pass. No online deployment performed: Vercel workspace access returned 403; renewed team authorization required.

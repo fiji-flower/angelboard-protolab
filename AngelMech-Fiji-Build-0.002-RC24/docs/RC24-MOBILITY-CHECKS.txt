@@ -1,0 +1,76 @@
+UPLOAD PRESERVATION REPORT
+129 original files byte-for-byte unchanged; 9 intentional integration edits; no original files missing.
+Modified originals: README.md, environments.js, explorer.js, fieldmap.js, index.html, interface.js, memory.js, models.js, sound.js
+Original source assets, docs, tests and gameplay data preserved.
+
+LOCKED RC1B MODULES (SHA-256)
+a38b45d23e97f1c7da9647b8f4ee7387157923d398ccd3962a038f60c823cea4  mobility/hoverboard-physics.js
+1409dcf0096e94dddcd799c86989a8433b83001c000a78b1756d206df08cb449  mobility/rooftop-course.js
+e5d1dd6f00d9de5ffe24aad59346556c8b65e258ebb81ca101931464f66cbfcc  mobility/cinematic-audio.js
+ca317572d7e2c693a4fe82168c2db9dab888ba093f886163d3c3f1929d14fac1  mobility/nacre-board-foundry.js
+
+REGRESSION RESULTS
+
+cg001.cjs.txt
+PASS all topics, skipped topics, decline, fragment, latch, homecoming, failures, interruption, reload, repeat reward protection
+PASS continuous inlet swim and water clearance
+
+
+coastal-symphony-unit.cjs.txt
+PASS canonical 72 s score: taps, three rail tones, latch motif and glass melody with 0.45 / 0.90 s intervals
+PASS recorded stems: six 12 s passage loops (music and surf), real rail/latch/taps in passages, rail continuation loop, 10 s glass phrase, 18 s arcade loop, latch cue
+PASS position zones: arcade door, open quay, silver frames, offshore/Tide Head, behind headland, Coonglove & Glass, interior, off-route silence
+PASS recorded-stem transport: shared clock, rail/latch/taps counts, clock-aligned debounced glass phrase, tail bus, Jelly Ghost rail continuation, muffled indoor ocean, arcade loop, latch cue, arcade release, mute and hidden-tab pause
+
+
+expansion-unit.cjs.txt
+PASS quay-to-stem and east-pier connected; unsupported water blocked
+PASS gate threshold, alley corner, dumpster bypass and dead-end limits
+PASS baseline save migration
+PASS two independent prerequisites, both orders, no partial-win or resonance requirement, and permanent weather clearing
+PASS persistent unlock, discovery, name and friendship flags
+PASS actual procedural construction of all existing environments and new models
+PASS actual explorer movement across unlocked gate and past dumpster, finite camera pose and cinematic FOV restoration (stub renderer)
+PASS RC3 ongoing cabinet rings animate after player movement, return on re-entry, remain static in reduced motion, and stop when cleared
+PASS RC5 full-body camera projection at four alley positions and sixteen orbit angles each (stub renderer)
+PASS offshore lightning visibility, reduced motion and clearing; independent dumpster strike
+PASS storm introduction persists independently of cup observations
+PASS nested polygon puddle bands
+PASS rainbow storm puddles on Eastern Pier, Tide Head, Landing Quay and huge Black Sand Cove pools
+PASS RC12 antenna rise, loss shutdown, return invitation, conversation suppression, name-reveal termination and static reduced-motion pose (stub renderer)
+PASS RC13 puddle vertex colors, liquid motion, reduced motion, fade and removal
+PASS RC14 liquid glints and staggered 30–45 second dry-down
+PASS RC15 original RC13 twisting spark recovery restored
+PASS gate-exit drying, no reset on return, save/reload and legacy migration
+PASS both teacups tremble in sync, stop on clearing and in reduced motion
+PASS RC16 recovery arms, independent halo spin, glow fade and reduced motion
+PASS RC21 post-storm rainbow state, reveal, exterior-only and reduced motion
+PASS RC22A actual east-pier movement, portaled spawn and orbit, greenhouse access and memory card reload (stub renderer)
+
+
+mobility-ui-unit.cjs.txt
+PASS both workstation choose/launch buttons, correct character route, return to selected station, quay mount/dismount, native direction HUD
+
+
+mobility-unit.cjs.txt
+PASS both real workstation approaches, dry dock, story flags and memory migration/selection
+PASS original mesh props, matching suspension hardware and actual native course geometry
+moonmilk flow tags 5 roof landings 2 rail rides 2
+PASS moonmilk direction memory, spin retention, aerial control, wall → rail → rooftop
+thornscript flow tags 5 roof landings 2 rail rides 2
+PASS thornscript direction memory, spin retention, aerial control, wall → rail → rooftop
+PASS actual explorer board prompts, mounting, keyboard reversals, paused simulation, safe ride-slot recovery, quay collision and dismount
+
+
+rc22-geometry-unit.cjs.txt
+PASS legacy gate, dumpster and old route; new independent dry path, blocked water and shell
+PASS circulation main/greenhouse, hazards, both portal spawns
+PASS actual geometry builds with finite vertices; legacy flags and room registry intact
+PASS pastel storm melt on the Coonglove & Glass walls: built, animated in the storm, still in reduced motion, hidden after clearing
+
+
+rhythm-audio-unit.cjs.txt
+PASS rhythm-game audio: Jelly Ghost bubble on all 12 target beats (echo and answer rounds), recorded latch motif in the three pauses, coast duck and restore, old arcade synth silent once Arcade loop is ready, upstairs unchanged, storm roof rain and loud roof drops in the arcade and glass shop only
+
+
+Full browser regression scripts could not launch: local Chromium/Chrome executable missing. Native software-rendered stills reviewed.

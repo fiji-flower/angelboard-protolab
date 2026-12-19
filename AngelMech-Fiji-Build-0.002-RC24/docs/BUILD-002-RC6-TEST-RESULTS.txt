@@ -1,0 +1,18 @@
+PASS quay-to-stem and east-pier connected; unsupported water blocked
+PASS gate threshold, alley corner, dumpster bypass and dead-end limits
+PASS baseline save migration
+PASS two independent prerequisites, both orders, no partial-win or resonance requirement, and permanent weather clearing
+PASS persistent unlock, discovery, name and friendship flags
+PASS actual procedural construction of all existing environments and new models
+PASS actual explorer movement across unlocked gate and past dumpster, finite camera pose and cinematic FOV restoration (stub renderer)
+PASS RC3 ongoing cabinet rings animate after player movement, return on re-entry, remain static in reduced motion, and stop when cleared
+PASS RC5 full-body camera projection at four alley positions and sixteen orbit angles each (stub renderer)
+PASS offshore lightning visibility, reduced motion and clearing; independent dumpster strike
+PASS ghost-first first conversation, real Tide Tuner controls, storm before key, key once, gate and crossing
+PASS win-first first conversation, real Tide Tuner controls, storm before key, key once, gate and crossing
+PASS no uncaught browser JavaScript errors; in-memory save rehydration across pages
+PASS exact intro, inspect, A/D keyboard selection, isolated branch, physical button, distinct Scene IV
+PASS no-overload capture, optical view clears for excitement, full discovery and farewell, cleared storm, no uncaught JS errors
+PASS Settings sound texture previews, master audio toggle, saved mute
+PASS Keeper dialogue at three approach positions; no uncaught errors
+PASS physical target unforced click, overload cancellation/strike flag, recovery, preserved settings, keyboard activation

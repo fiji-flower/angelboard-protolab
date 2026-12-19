@@ -1,0 +1,6 @@
+PASS quay-to-stem and east-pier connected; unsupported water blocked
+PASS gate threshold, alley corner, dumpster bypass and dead-end limits
+PASS baseline save migration
+PASS persistent unlock, discovery, name and friendship flags
+PASS actual procedural construction of all existing environments and new models
+PASS actual explorer movement across unlocked gate and past dumpster, finite camera pose and cinematic FOV restoration (stub renderer)

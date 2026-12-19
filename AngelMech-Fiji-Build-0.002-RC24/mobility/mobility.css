@@ -1,0 +1,27 @@
+/* Scoped addition; original disc CSS is intact. */
+#mobility-hud[hidden], #mob-touch[hidden], #mob-route-label[hidden], #mob-reset[hidden]{display:none!important}
+#mobility-hud{
+  --board-light:#d5ffff;position:absolute;top:clamp(86px,14.8vh,145px);left:clamp(12px,2.5vw,48px);width:clamp(180px,20vw,270px);
+  background:linear-gradient(145deg,#262036ee,#211d30e8);border:1px solid #b9a1c1;border-left:2px solid var(--board-light);
+  padding:9px;box-shadow:inset 0 0 0 2px #46344b,0 3px 12px #160d2355;color:#f3e9f4;font:10px/1.35 var(--mono);pointer-events:auto;
+}
+#mobility-hud[data-board=thornscript]{--board-light:#d7ff9c;background:linear-gradient(145deg,#222629ee,#24212de8)}
+.mob-title{display:grid;gap:2px;border-bottom:1px solid #ffffff35;padding-bottom:6px}
+.mob-title span,.mob-title small{font-size:9px;letter-spacing:.1em;color:var(--board-light)}
+.mob-title strong{font:600 clamp(17px,2vw,25px)/1.05 var(--sans);}
+.mob-speed{display:flex;align-items:baseline;gap:5px;padding:6px 0;color:var(--board-light)}
+.mob-speed strong{font:700 29px/1 var(--mono)}.mob-speed small{font-size:10px}.mob-speed span{margin-left:auto;text-align:right;font-size:9px}
+#mob-cues{display:grid;gap:3px}#mob-cues div{padding:4px 5px;border:1px solid #ffffff19;color:#c8bad0;background:#15112479}
+#mob-cues .mob-ready{color:var(--board-light);border-color:var(--board-light);box-shadow:0 0 10px #d7fff122,inset 0 0 9px #d7fff116}
+#mob-reward{font-size:10px;font-weight:600;color:#ffdee3;margin-top:7px;min-height:13px}#mob-flow{color:var(--board-light);font-size:9px}
+.mob-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.mob-actions label{display:grid;gap:3px;width:100%;color:#e1c9e3}.mob-actions select,.mob-actions button{background:#393349;color:#f6e6f6;font:10px var(--mono);border:1px solid #917c9b;padding:5px;min-width:0}.mob-actions select{width:100%}.mob-actions button:hover{border-color:var(--board-light)}
+.mob-riding .placeplate{bottom:clamp(48px,7.5vh,90px)}.mob-riding .move-tip{max-width:70%;font-size:10px}
+.mob-board-stage{background:radial-gradient(ellipse at 50% 55%,#b7a5c3,#45405f 58%,#242132 100%)}
+#mob-touch{display:none}
+@media(pointer:coarse),(max-width:720px){#mobility-hud{top:80px;width:172px;padding:5px}.mob-title strong{font-size:17px}.mob-title span,.mob-title small{font-size:8px}.mob-speed{padding:3px 0}.mob-speed strong{font-size:21px}#mob-cues div{font-size:8px;padding:2px}#mob-flow,#mob-reward{font-size:8px}.mob-actions button,.mob-actions select{font-size:8px;padding:3px}
+#mob-touch:not([hidden]){position:absolute;display:grid;grid-template-columns:repeat(4,minmax(29px,1fr));bottom:59px;right:12px;gap:4px;max-width:250px;z-index:2}
+#mob-touch button{font:700 9px var(--mono);background:#251a33e8;color:#fff3fa;border:1px solid #bda1c5;padding:8px 3px;touch-action:none;min-height:34px}
+#mob-touch button:active{background:#785377;border-color:#fff3fa}
+.mob-riding .placeplate{bottom:118px;max-width:40%}.mob-riding .move-tip{display:none}
+}
+@media(max-height:580px){#mobility-hud{top:70px;max-height:calc(100% - 145px);overflow:auto}.mob-title strong{font-size:16px}.mob-speed strong{font-size:21px}#mob-cues div{padding:2px}.mob-actions{margin-top:3px}}

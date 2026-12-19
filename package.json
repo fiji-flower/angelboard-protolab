@@ -1,10 +1,10 @@
 {
   "name": "angelboard-protolab",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
-  "description": "AngelMech Hoverboard Dynamics Lab prototype: HBL-007 RC1B (180/360 spin direction fix) with NMF-001 Nacre Mobility Foundry (board designer and five board shells), with RC1 and HBL-006, HBL-005, HBL-003 and HBL-002 kept for comparison. Physics module, course, audio engine, board renderer, browser labs and tests.",
+  "description": "AngelMech Hoverboard Dynamics Lab prototype: Build 0.002 RC24 game (An Ordinary Tuesday) with the RC1B ride controls and coastal sound, HBL-007 RC1B (180/360 spin direction fix) with NMF-001 Nacre Mobility Foundry (board designer and five board shells), with RC1 and HBL-006, HBL-005, HBL-003 and HBL-002 kept for comparison. Physics module, course, audio engine, board renderer, browser labs and tests.",
   "license": "UNLICENSED",
   "scripts": {
-    "test": "node test-physics.cjs && node test-lab-smoke.cjs && node test-audio.cjs && node test-foundry.cjs && node test-foundry-ui.cjs"
+    "test": "node test-physics.cjs && node test-lab-smoke.cjs && node test-audio.cjs && node test-foundry.cjs && node test-foundry-ui.cjs && node AngelMech-Fiji-Build-0.002-RC24/tests/coastal-symphony-unit.cjs && node AngelMech-Fiji-Build-0.002-RC24/tests/mobility-ui-unit.cjs && node AngelMech-Fiji-Build-0.002-RC24/tests/rc24-controls-unit.cjs && node AngelMech-Fiji-Build-0.002-RC24/tests/rhythm-audio-unit.cjs"
   }
 }

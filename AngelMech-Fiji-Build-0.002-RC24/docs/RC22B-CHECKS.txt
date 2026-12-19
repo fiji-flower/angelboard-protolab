@@ -1,0 +1,26 @@
+PASS all topics, skipped topics, decline, fragment, latch, homecoming, failures, interruption, reload, repeat reward protection
+PASS continuous inlet swim and water clearance
+PASS quay-to-stem and east-pier connected; unsupported water blocked
+PASS gate threshold, alley corner, dumpster bypass and dead-end limits
+PASS baseline save migration
+PASS two independent prerequisites, both orders, no partial-win or resonance requirement, and permanent weather clearing
+PASS persistent unlock, discovery, name and friendship flags
+PASS actual procedural construction of all existing environments and new models
+PASS actual explorer movement across unlocked gate and past dumpster, finite camera pose and cinematic FOV restoration (stub renderer)
+PASS RC3 ongoing cabinet rings animate after player movement, return on re-entry, remain static in reduced motion, and stop when cleared
+PASS RC5 full-body camera projection at four alley positions and sixteen orbit angles each (stub renderer)
+PASS offshore lightning visibility, reduced motion and clearing; independent dumpster strike
+PASS storm introduction persists independently of cup observations
+PASS nested polygon puddle bands
+PASS RC12 antenna rise, loss shutdown, return invitation, conversation suppression, name-reveal termination and static reduced-motion pose (stub renderer)
+PASS RC13 puddle vertex colors, liquid motion, reduced motion, fade and removal
+PASS RC14 liquid glints and staggered 30–45 second dry-down
+PASS RC15 original RC13 twisting spark recovery restored
+PASS gate-exit drying, no reset on return, save/reload and legacy migration
+PASS both teacups tremble in sync, stop on clearing and in reduced motion
+PASS RC16 recovery arms, independent halo spin, glow fade and reduced motion
+PASS RC21 post-storm rainbow state, reveal, exterior-only and reduced motion
+PASS RC22A actual east-pier movement, portaled spawn and orbit, greenhouse access and memory card reload (stub renderer)
+PASS legacy gate, dumpster and old route; new independent dry path, blocked water and shell
+PASS circulation main/greenhouse, hazards, both portal spawns
+PASS actual geometry builds with finite vertices; legacy flags and room registry intact

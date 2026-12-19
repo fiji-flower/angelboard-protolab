@@ -1,0 +1,22 @@
+PASS quay-to-stem and east-pier connected; unsupported water blocked
+PASS gate threshold, alley corner, dumpster bypass and dead-end limits
+PASS baseline save migration
+PASS two independent prerequisites, both orders, no partial-win or resonance requirement, and permanent weather clearing
+PASS persistent unlock, discovery, name and friendship flags
+PASS actual procedural construction of all existing environments and new models
+PASS actual explorer movement across unlocked gate and past dumpster, finite camera pose and cinematic FOV restoration (stub renderer)
+PASS RC3 ongoing cabinet rings animate after player movement, return on re-entry, remain static in reduced motion, and stop when cleared
+PASS RC5 full-body camera projection at four alley positions and sixteen orbit angles each (stub renderer)
+PASS offshore lightning visibility, reduced motion and clearing; independent dumpster strike
+PASS storm introduction persists independently of cup observations
+PASS nested polygon puddle bands
+PASS RC12 antenna rise, loss shutdown, return invitation, conversation suppression, name-reveal termination and static reduced-motion pose (stub renderer)
+PASS RC13 puddle vertex colors, liquid motion, reduced motion, fade and removal
+PASS key acquisition WASD, legacy arrow, reset and E
+PASS Moté Mini Charm WASD and no movement
+PASS Halo-Tape Player WASD and no movement
+PASS receiver WASD, Space continuation, no uncaught browser errors
+PASS sustained receiver signal at 1, 3.8 and 6.8 seconds; line change does not restart; cancellation 0.0917259156703949 0.10285985469818115 0.08937355130910873 0
+PASS natural fade and no late line retrigger
+
+Diagnostic Software 3D wet/fading/dry screenshots rendered. Broader RC12 browser regression timed out; not passed.

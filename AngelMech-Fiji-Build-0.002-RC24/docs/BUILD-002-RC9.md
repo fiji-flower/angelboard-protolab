@@ -1,0 +1,22 @@
+# Build 0.002 RC9 — Chromatic Discharge
+
+Separate local-playtest candidate based on RC8. No public deployment.
+
+## Changes
+- Receiver optical reconstruction: replaced the 220×70 non-power-of-two texture (invalid with REPEAT in WebGL 1) with embedded 256×128 artwork rasterized from the existing `assets/ui/signal-discovery.svg`. Letterboxed to preserve the image's aspect on the wide screen. Sign textures clamp to edge; software optical triangles overlap slightly to reduce the seam. No external image load is required. Preserved the RC8 invitation, optical and excitement framing/timing.
+- Frequency 404 optional contact pressure: now activates at gain >72% within ±4.2 MHz of 143.7 MHz, with 0.8 seconds of accumulated simulation time before discharge (previously >88%, ±2.8 MHz, 3 seconds). Safe capture remains ±0.3 MHz, gain 35–70%, 3 seconds stable. The strike is still one-time and avoidable, with no damage or penalty; 3.3-second recovery before stability can accumulate again. Lower gain promptly to cancel buildup. Actual elapsed duration can be longer at low frame rates.
+- Increased disruptive geometric field: five morphing forms grow to almost four times base scale during pressure, angular snap transitions and ion-cyan/plasma-pink/violet/lime accents. More localized discharge sparks, whole dumpster hops/twists and lid opens more violently, Nullo recoils sideways/upward, raises hands, eyes widen, halo jolts and fragments scatter. No repeated full-screen flashes. Reduced-motion alternatives remain.
+- Dialogue types in over 100–540ms with full line spacing reserved; no extra keypress required to continue, no changes to dialogue content, voice profiles or keyboard controls. Animated chromatic border and subtle panel gradient. Instant text in reduced-motion mode.
+- Default guided camera follows Fiji through the gate opening, then frames the alley diagonally from the ocean side. Manual orbit/drag/recenter remain available and take over; assisted framing does not change the existing movement basis until manual orbit. A small cut at the facade threshold avoids sweeping through the wall. Software-only subdivision of rear-wall triangles corrects painter sorting that could hide Fiji; original wall boundaries, collision and WebGL material preserved.
+- Ocean, thunder, room music and dialogue audio code unchanged byte-for-byte. Offshore lightning and wet ground effects unchanged. No new post-storm Keeper conversation; still awaiting dialogue decisions.
+
+## Verification
+- Syntax checks for all game JavaScript; expansion-unit.cjs passed (movement, gate, saves, model construction, manual orbit projection, persistent halos and offshore lightning).
+- Chromium inline-source / in-memory storage: existing RC7 encounter harness passed full normal capture, independent branches, item inspection, keyboard input, optical view, excitement and farewell. Updated RC9 overload harness passed cancellation, wider-band lower-gain strike, recovery, preserved settings and reactivation. These use reduced motion. Subsequent small eye-scale, software seam and alley wall/camera refinements received syntax/source tests; full encounter harnesses were not repeated after all those final adjustments.
+- Actual software-rendered screenshots show recovered artwork on the receiver and corrected visibility at the previously obscured alley position. Full-motion dialogue typewriter completion and next-line behavior tested. Static camera screenshots taken from multiple gate/alley positions. Chromium fell back to Software 3D even when requesting SwiftShader; direct WebGL rendering could not be verified here. The power-of-two/clamp correction addresses a concrete WebGL 1 incompatibility in RC8, but must be confirmed in the creator's browser.
+
+## Creator checks
+1. Load a fresh or pre-capture memory card; record transmission, check actual receiver screen and preserved pullback timing.
+2. With fresh discharge flag, tune around 140 MHz with gain 75% or above, observe local strike, dramatic startle and recovery; then tune 143.7 MHz / 55% and hold stable. If testing a memory card which already triggered the strike, it will not repeat.
+3. Walk through gate and around corner with default camera, test drag/recenter and full 360 rotation. Moving-camera comfort, potential occlusion at untested angles and unusual aspect ratios still require local playtest.
+4. Check speed and readability of dialogue type-in and actual full-motion startle/geometry animation. No changes to sound mix.

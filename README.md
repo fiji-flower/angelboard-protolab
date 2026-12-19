@@ -1,16 +1,20 @@
 # angelboard-protolab
 
-Prototype lab for AngelMech Hoverboard Dynamics. It holds the current RC1B release
-candidate (HBL–007 Freedom of Movement, RC1B directional intent fix, with NMF–001 Nacre
-Mobility Foundry — The Five Bodies of Motion): a DOM-free physics module, a course module,
-an audio engine, a board shell renderer and browser labs (a ride lab and a board designer).
-It also keeps the RC1 ride lab and the HBL–002, HBL–003, HBL–005, HBL–006 and HBL–007
-prototypes and notes for comparison. No build step and no dependencies.
+Prototype lab for AngelMech Hoverboard Dynamics. The root page opens the RC24 game build,
+`AngelMech-Fiji-Build-0.002-RC24/` (An Ordinary Tuesday, with the hoverboard adapter in
+`mobility/`). The root also holds the RC1B release candidate (HBL–007 Freedom of Movement,
+RC1B directional intent fix, with NMF–001 Nacre Mobility Foundry — The Five Bodies of
+Motion): a DOM-free physics module, a course module, an audio engine, a board shell renderer
+and browser labs (a ride lab and a board designer). It also keeps the RC1 ride lab and the
+HBL–002, HBL–003, HBL–005, HBL–006 and HBL–007 prototypes and notes for comparison.
+No build step and no dependencies.
 
-## Run the labs
+## Run the game and labs
 
-Open `AngelMech-Mobility-RC1B-NMF-001.html` in a browser. It works offline.
+Open `index.html` (it redirects to `AngelMech-Fiji-Build-0.002-RC24/index.html`), or open
+the pages below directly in a browser.
 
+- `AngelMech-Fiji-Build-0.002-RC24/index.html` — current game build (Build 0.002 RC24, An Ordinary Tuesday). The hoverboards at the quay and in the Freeride Pier use the full HBL–007 RC1B ride control set: W propulsion, S brake then reverse, W+S polarity lock, A/D carve, Q thrust/vault, F/G flips and grabs with W/S/A/D direction, E magnetic latch, Shift+F halo, Shift+A/D powerslide, S+A/D brake slide, Z/X ground spins with A/D direction memory, Space hop/brace/lock and B mount/dismount/return. The HUD shows all RC1B cues and the touch pad has all 13 ride buttons. Coastal Symphony now plays at the quay, the eastern pier and its ride strip, in Coonglove & Glass, and in the Freeride Pier room. See `AngelMech-Fiji-Build-0.002-RC24/README.md` for the full list.
 - `AngelMech-Mobility-RC1B-NMF-001.html` — current self-contained ride lab. It has the RC1B fix for the 180° spin direction and the Board shell panel.
 - `AngelMech-Mobility-RC1-NMF-001.html` — previous ride lab (kept for comparison).
 - `Nacre-Mobility-Foundry-001.html` — self-contained board designer. Inspect the five shells, drag and zoom, switch top/underside view, tune reflection, iridescence and glow, and export a shell JSON or an image.
@@ -33,7 +37,15 @@ node test-lab-smoke.cjs
 node test-audio.cjs
 node test-foundry.cjs
 node test-foundry-ui.cjs
+node AngelMech-Fiji-Build-0.002-RC24/tests/coastal-symphony-unit.cjs
+node AngelMech-Fiji-Build-0.002-RC24/tests/mobility-ui-unit.cjs
+node AngelMech-Fiji-Build-0.002-RC24/tests/rc24-controls-unit.cjs
+node AngelMech-Fiji-Build-0.002-RC24/tests/rhythm-audio-unit.cjs
 ```
+
+The RC24 tests check the coastal stems and zones, the board panel and quay mount UI,
+the RC1B host key map, input routing and touch pad, and the arcade audio. The RC24
+`mobility-unit.cjs` needs `@napi-rs/canvas` and is not part of `npm test`.
 
 `test-physics.cjs` checks the physics and course numbers. `test-lab-smoke.cjs` checks
 the ride lab UI wiring in a mock DOM. `test-audio.cjs` checks the audio engine in a mock
@@ -61,7 +73,8 @@ Shells change appearance only. Mass, speed, collision, timing and physics are th
 
 | File | Role |
 |---|---|
-| `index.html` | Redirect to the current ride lab (`AngelMech-Mobility-RC1B-NMF-001.html`) |
+| `index.html` | Redirect to the current game build (`AngelMech-Fiji-Build-0.002-RC24/index.html`), with links to the labs |
+| `AngelMech-Fiji-Build-0.002-RC24/` | Current game build: An Ordinary Tuesday plus the `mobility/` hoverboard adapter, coastal assets and tests |
 | `hoverboard-physics.js` | UMD physics module (`HoverboardPhysics`, also CommonJS). RC1B version. |
 | `hoverboard-physics-007-RC1B.js` | Copy of the RC1B physics module under its versioned name (from the RC1B ZIP) |
 | `rooftop-course.js` | Course terrain, roofs, ramps, hills, walls and rails (`RooftopCourse`) |
