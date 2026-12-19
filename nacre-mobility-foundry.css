@@ -1,0 +1,62 @@
+/* NMF-001 — scoped Obsidian study page */
+.nacre-mobility-foundry {
+  --nmf-ink: #ece8ef;
+  --nmf-panel: #191823;
+  --nmf-line: #a7a1bd;
+  --nmf-font: "Manrope", "Inter", sans-serif;
+  font-family: var(--nmf-font);
+}
+.nacre-mobility-foundry .callout[data-callout^="nmf-"] {
+  --callout-color: 198, 183, 230;
+  --callout-icon: lucide-orbit;
+  position: relative;
+  contain: paint;
+  margin: 1.3rem 0;
+  padding: 1.35em 1.5em;
+  border: 1px solid color-mix(in srgb, var(--nmf-accent, #bba5eb) 70%, #484554);
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 5% 0%, color-mix(in srgb, var(--nmf-accent, #bba5eb) 13%, transparent), transparent 70%), var(--nmf-panel);
+  color: var(--nmf-ink);
+  box-shadow: inset 0 0 20px #ffffff06, 0 6px 16px #0003;
+  --nmf-accent: #bba5eb;
+}
+.nacre-mobility-foundry .callout[data-callout^="nmf-"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  height: 1px;
+  width: 65%;
+  left: -70%;
+  background: linear-gradient(90deg, transparent, var(--nmf-accent), #fff9, transparent);
+  animation: nmf-lightpass var(--nmf-period, 10s) linear infinite;
+  pointer-events: none;
+}
+.nacre-mobility-foundry .callout-title {
+  letter-spacing: .10em;
+  font-size: 1.08em;
+  font-weight: 650;
+  font-family: "Fraunces", "Georgia", serif;
+}
+.nacre-mobility-foundry .callout[data-callout^="nmf-"] .callout-title,
+.nacre-mobility-foundry .callout[data-callout^="nmf-"] .callout-title-inner,
+.nacre-mobility-foundry .callout[data-callout^="nmf-"] .callout-icon {
+  color: var(--nmf-accent);
+}
+.nacre-mobility-foundry .callout-content {line-height: 1.68}
+.nacre-mobility-foundry .callout-content p {margin: .7em 0}
+.nacre-mobility-foundry .callout-content strong {color:#fff5fb}
+.nacre-mobility-foundry .callout-content code {color:var(--nmf-accent);background:#ffffff0c;border:1px solid #ffffff20;border-radius:4px;padding:2px 4px}
+.nacre-mobility-foundry .callout-content img {border-radius:5px; border:1px solid #ffffff28}
+.nacre-mobility-foundry .callout[data-callout="nmf-banner"] {--nmf-accent:#e9d9ff;--nmf-period:8s;text-align:center;padding:2em}
+.nacre-mobility-foundry .callout[data-callout="nmf-banner"] .callout-title {justify-content:center;font-size:1.5em}
+.nacre-mobility-foundry .callout[data-callout="nmf-overview"] {--nmf-accent:#c4c0dc;--nmf-period:11s}
+.nacre-mobility-foundry .callout[data-callout="nmf-vesper"] {--nmf-accent:#d3b5ff;--nmf-period:12s}
+.nacre-mobility-foundry .callout[data-callout="nmf-manta"] {--nmf-accent:#9bffcb;--nmf-period:6s}
+.nacre-mobility-foundry .callout[data-callout="nmf-signal"] {--nmf-accent:#6cf2ec;--nmf-period:4s}
+.nacre-mobility-foundry .callout[data-callout="nmf-moon"] {--nmf-accent:#f8e4bd;--nmf-period:14s;background:linear-gradient(115deg,#252231,#253137,#332839)}
+.nacre-mobility-foundry .callout[data-callout="nmf-thorn"] {--nmf-accent:#d7ff9c;--nmf-period:7s}
+.nacre-mobility-foundry .callout[data-callout="nmf-mechanics"] {--nmf-accent:#a6d9ff;--nmf-period:9s}
+.nacre-mobility-foundry .callout[data-callout="nmf-implementation"] {--nmf-accent:#e6a5d5;--nmf-period:10s}
+.nacre-mobility-foundry .callout[data-callout="nmf-archive"] {--nmf-accent:#c9bdd7;--nmf-period:13s}
+@keyframes nmf-lightpass {0%{left:-70%;opacity:0}14%{opacity:1}78%{opacity:1}100%{left:110%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.nacre-mobility-foundry .callout[data-callout^="nmf-"]::after {animation:none;display:none}}

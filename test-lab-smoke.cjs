@@ -6,8 +6,9 @@ function Node(tag='DIV',dataset={}){this.tagName=tag;this.dataset=dataset;this.c
 Node.prototype={append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,v){this.events[k]=v},getBoundingClientRect(){return {width:900,height:500}},getContext(){return new Proxy({createLinearGradient(){return {addColorStop(){}}},createRadialGradient(){return {addColorStop(){}}}},{get(t,k){return k in t?t[k]:()=>{}},set(t,k,v){t[k]=v;return true}})},focus(){},setPointerCapture(){}};
 const presets=['coast','surf','precision','trick'].map(k=>new Node('BUTTON',{preset:k})),touch=['a','w','s','d','f','g','hop','q','overhead','e','shift'].map(k=>new Node('BUTTON',{key:k}));
 const doc={getElementById(id){if(!ids.has(id))ids.set(id,new Node());return ids.get(id)},createElement(t){return new Node(t.toUpperCase())},createTextNode(s){return s},querySelectorAll(s){return s.includes('preset')?presets:touch}};
-let next=null;const window={HoverboardPhysics:P,RooftopCourse:require('./rooftop-course.js'),events:{},addEventListener(k,v){this.events[k]=v}};
-vm.runInNewContext(fs.readFileSync(__dirname+'/lab.js','utf8').replace('requestAnimationFrame(tick);\n})();','window.testState=()=>({state:s,cam});requestAnimationFrame(tick);\n})();'),{window,document:doc,devicePixelRatio:1,performance,requestAnimationFrame(f){next=f},console,Math,Number,JSON,URL,Blob,setTimeout});
+let next=null;const window={NacreBoardFoundry:require('./nacre-board-foundry.js'),HoverboardPhysics:P,RooftopCourse:require('./rooftop-course.js'),events:{},addEventListener(k,v){this.events[k]=v}};
+vm.runInNewContext(fs.readFileSync(__dirname+'/lab.js','utf8').replace('requestAnimationFrame(tick);\n})();','window.testState=()=>({state:s,cam,skin});requestAnimationFrame(tick);\n})();'),{window,document:doc,devicePixelRatio:1,performance,requestAnimationFrame(f){next=f},console,Math,Number,JSON,URL,Blob,setTimeout});
+ids.get('boardChoice').value='stock-007';ids.get('boardChoice').events.change();
 const evt=k=>({key:k,target:{tagName:'BODY'},preventDefault(){}});
 window.events.keydown(evt('w'));for(let i=1;i<=110;i++){let f=next;assert.equal(typeof f,'function');f(i*16.67)}window.events.keyup(evt('w'));
 assert.ok(parseFloat(ids.get('speed').textContent)>20,'UI driven speed');
@@ -110,3 +111,14 @@ for(let i=0;i<850;i++){frames(1);if(+ids.get('roofCount').textContent>=2)break;}
 assert.ok(+ids.get('roofCount').textContent===2&&+ids.get('flowBest').textContent===5&&ids.get('flowLine').textContent.includes('Wall ride'));
 for(const id of ['spinCue','spinMeter','spinCount','spinPerfect','spinRetention','flowStart','reversalStart','flowTitle','flowLine','flowTime','flowCount','flowBest','flowLinks'])assert.ok(html.includes('id="'+id+'"'),id);
 console.log('PASS — keyboard ground spin, timing cue and perfect lock; five-stage uninterrupted flow and HUD.');
+
+ids.get('reset').onclick();
+const initial=window.testState().state;
+for(const m of window.NacreBoardFoundry.models){
+ ids.get('boardChoice').value=m.id;ids.get('boardChoice').events.change();
+ assert.equal(window.testState().skin.boardId,m.id);assert.equal(window.testState().state,initial,'skin choice does not reset or replace physics state');
+ frames(3);assert.ok(ids.get('boardMaterial').textContent.includes(m.name));
+}
+ids.get('skinglow').value='1.45';ids.get('skinglow').events.input();assert.equal(window.testState().skin.glow,1.45);
+assert.equal(window.testState().state,initial);assert.ok(html.includes('id="skinImport"')&&html.includes('id="skinExport"')&&html.includes('id="boardChoice"'));
+console.log('PASS — all five cosmetic boards selected/rendered, original 007 option, glow control, same physics state.');

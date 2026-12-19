@@ -1,10 +1,10 @@
 {
   "name": "angelboard-protolab",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
-  "description": "AngelMech Hoverboard Dynamics Lab prototype: HBL-007 Freedom of Movement, with HBL-006, HBL-005, HBL-003 and HBL-002 baselines. Physics module, course, audio engine, browser labs and tests.",
+  "description": "AngelMech Hoverboard Dynamics Lab prototype: NMF-001 Nacre Mobility Foundry (board designer and five board shells) on the HBL-007 Freedom of Movement baseline, with HBL-006, HBL-005, HBL-003 and HBL-002 kept for comparison. Physics module, course, audio engine, board renderer, browser labs and tests.",
   "license": "UNLICENSED",
   "scripts": {
-    "test": "node test-physics.cjs && node test-lab-smoke.cjs && node test-audio.cjs"
+    "test": "node test-physics.cjs && node test-lab-smoke.cjs && node test-audio.cjs && node test-foundry.cjs && node test-foundry-ui.cjs"
   }
 }

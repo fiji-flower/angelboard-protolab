@@ -2,6 +2,24 @@
 const P=window.HoverboardPhysics,Course=window.RooftopCourse,$=id=>document.getElementById(id),cv=$('view'),ctx=cv.getContext('2d'),map=$('map'),mc=map.getContext('2d'),trace=$('trace'),tc=trace.getContext('2d');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
 const params={...P.defaults};
+const Foundry=window.NacreBoardFoundry;
+let skin={boardId:'vesper-reliquary',reflection:1,iridescence:1,glow:1};
+const skinFields=['reflection','iridescence','glow'];
+function syncSkin(){
+ const m=Foundry?.byId[skin.boardId];$('boardChoice').value=skin.boardId;$('boardMaterial').textContent=m?m.family+' · '+m.name:'Original HBL–007 deck';
+ for(const k of skinFields){$('skin'+k).value=skin[k];$('skin'+k+'Out').textContent=Math.round(skin[k]*100)+'%';}
+}
+function selectSkin(obj){
+ if(obj.boardId==='stock-007'){skin={...Foundry?.normalize(obj)||obj,boardId:'stock-007'};}
+ else if(Foundry?.byId[obj.boardId])skin=Foundry.normalize(obj);
+ else return false;
+ syncSkin();return true;
+}
+$('boardChoice').addEventListener('change',()=>{selectSkin({...skin,boardId:$('boardChoice').value});cv.focus({preventScroll:true});});
+for(const k of skinFields)$('skin'+k).addEventListener('input',()=>{selectSkin({...skin,[k]:Number($('skin'+k).value)});});
+$('skinImport').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let obj=JSON.parse(await f.text());if(!selectSkin(obj))throw Error();$('skinNote').textContent='Shell loaded. Handling unchanged.';}catch{$('skinNote').textContent='Could not import shell JSON.';}e.target.value='';};
+$('skinExport').onclick=()=>dl(skin.boardId+'-shell.json',JSON.stringify({schema:'NMF-001',...skin},null,2),'application/json');
+syncSkin();
 const reduced=!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 const fx={enabled:true,intensity:1,length:.95,sparks:1,camera:reduced?0:.9,volume:.75};
 const AudioAPI=window.HoverboardAudio, audio=AudioAPI?new AudioAPI.Engine(window.AudioContext||window.webkitAudioContext):null;
@@ -47,8 +65,8 @@ window.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|
 window.addEventListener('keyup',e=>{let key=keys[e.key.toLowerCase()];if(key)held.delete(key);});window.addEventListener('focus',()=>audio?.setActive(!paused));window.addEventListener('blur',()=>{audio?.setActive(false);held.clear();touchHeld.clear();document.querySelectorAll('.touch button').forEach(b=>b.classList.remove('held'));});
 document.querySelectorAll('.touch button').forEach(b=>{b.addEventListener('pointerdown',e=>{unlockSound();e.preventDefault();b.setPointerCapture(e.pointerId);touchHeld.set(e.pointerId,b.dataset.key);b.classList.add('held')});const release=e=>{touchHeld.delete(e.pointerId);b.classList.remove('held')};b.addEventListener('pointerup',release);b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',release);});
 function dl(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-$('export').onclick=()=>{dl('HBL-007-tuning.json',JSON.stringify({version:7,lab:'AngelMech Hoverboard Dynamics 007',profile:activePreset,parameters:params,cinematic:{...fx}},null,2),'application/json');$('notice').textContent='Tuning exported.'};
-$('import').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let data=JSON.parse(await f.text()),p=data.parameters||data;if(!p||typeof p!=='object')throw Error();let n=0;for(let [k,o] of Object.entries(controls))if(typeof p[k]==='number'&&Number.isFinite(p[k])){params[k]=clamp(p[k],o.min,o.max);n++;}if(!n)throw Error();if(data.cinematic){for(const [,k,lo,hi] of fxControls)if(Number.isFinite(data.cinematic[k]))fx[k]=clamp(data.cinematic[k],lo,hi);if(typeof data.cinematic.enabled==='boolean')fx.enabled=data.cinematic.enabled;syncFX();}activePreset='custom';sync();$('notice').textContent='Tuning imported.';}catch{$('notice').textContent='Could not import: expected valid tuning JSON.';}e.target.value='';};
+$('export').onclick=()=>{dl('HBL-007-RC1-tuning.json',JSON.stringify({version:7,lab:'AngelMech Hoverboard Dynamics 007',profile:activePreset,parameters:params,cinematic:{...fx},cosmetic:{...skin}},null,2),'application/json');$('notice').textContent='Tuning exported.'};
+$('import').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let data=JSON.parse(await f.text()),p=data.parameters||data;if(!p||typeof p!=='object')throw Error();let n=0;for(let [k,o] of Object.entries(controls))if(typeof p[k]==='number'&&Number.isFinite(p[k])){params[k]=clamp(p[k],o.min,o.max);n++;}if(!n)throw Error();if(data.cinematic){for(const [,k,lo,hi] of fxControls)if(Number.isFinite(data.cinematic[k]))fx[k]=clamp(data.cinematic[k],lo,hi);if(typeof data.cinematic.enabled==='boolean')fx.enabled=data.cinematic.enabled;syncFX();}if(data.cosmetic)selectSkin(data.cosmetic);activePreset='custom';sync();$('notice').textContent='Tuning imported.';}catch{$('notice').textContent='Could not import: expected valid tuning JSON.';}e.target.value='';};
 $('exportRun').onclick=()=>{const meta='time_s,x_m,z_m,speed_kmh,height_m,magnetic_N,thrust_N,brake_N,slip_deg,world_y_m,vertical_boost_N,roof_landings,wall_angle_deg,wall_reserve,landing_retention,precision_landings,rail_rides,rail_distance_m,shortcuts,forward_speed_mps,reverse,mode,landing_grade,slide_phase,slide_count,counter_count,drift_blend,buff_remaining_s,buff_power,spin_name,spin_grade,spin_progress,spin_count,spin_retention,flow_count,flow_best,flow_links';dl('HBL-007-ride.csv',meta+'\n'+run.map(r=>r.join(',')).join('\n'),'text/csv');$('notice').textContent=run.length+' samples exported.';};
 const bars=[['thrust','Propulsion',1400],['boost','Vertical thrust',3000],['magnetic','Magnetic lift',3600],['brake','Brake',3500],['lateral','Lateral force',2400]];for(let [k,n,m] of bars){const d=document.createElement('div');d.className='meterrow';d.innerHTML='<span>'+n+'</span><div class="meter"><i id="bar_'+k+'"></i></div><output id="read_'+k+'">0 N</output>';$('forces').append(d);}
 function integrate(dt){const input=inputs(),x=s.x,z=s.z;P.advance(s,input,dt,params,terrain);
@@ -122,7 +140,7 @@ function updateFX(dt){
   if(s.time-lastWake>.20)wake=[];
   const yaw=s.wall?s.wallHeading:s.yaw+(s.groundSpinYaw||0),tilt=s.wallTilt||0,rx=Math.cos(yaw),rz=-Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),w=.43+.11*intensity;
   const point=sign=>[s.x+sign*w*rx*ct,s.y-.09+sign*w*rx*st,s.z+sign*w*rz];
-  wake.push({a:point(-1),b:point(1),time:s.time,power:.32+.68*intensity,hue:rail?161:wall?279:s.reverse?320:s.groundSpin?210:s.buffUntil>s.time?44:s.driftBlend>.15?285:166});lastWake=s.time;
+  wake.push({a:point(-1),b:point(1),time:s.time,power:.32+.68*intensity,hue:rail?161:wall?279:s.reverse?320:s.groundSpin?210:s.buffUntil>s.time?44:s.driftBlend>.15?285:Foundry?.byId[skin.boardId]?.wakeHue??166});lastWake=s.time;
  }
  while(wake.length&&(s.time-wake[0].time>fx.length||wake.length>68))wake.shift();
  const friction=rail||wall?28+intensity*22:s.driftBlend>.15?18+intensity*20:(s.telemetry.brake||0)>250&&s.speed>4?12+intensity*13:(s.telemetry.boost||0)>50?34:0;
@@ -290,15 +308,19 @@ function board(){
 
  if(s.groundSpin){const gs=s.groundSpin,glow=gs.locked?'#ffe6a7':s.telemetry.spinLockReady?'#fff3ce':'#accff8';for(let j=0;j<32;j++){const a=j/32*Math.PI*2,b=(j+.72)/32*Math.PI*2,r=1.95;line([s.x+Math.cos(a)*r,s.y-.24,s.z+Math.sin(a)*r],[s.x+Math.cos(b)*r,s.y-.24,s.z+Math.sin(b)*r],j/32<gs.progress?glow:'#8597ba65',j/32<gs.progress?3:1);}}
  const transform=(x,y,z)=>{[x,z]=rot(x,z,(s.trickYaw||0)+(s.overheadYaw||0));[y,z]=rot(y,z,s.spin+s.pitch);[x,y]=rot(x,y,s.roll);return world(x,y+(s.overheadLift||0),z)};
+ if(Foundry&&Foundry.byId[skin.boardId]){
+   Foundry.render(skin,{detail:'low',eye,depth:p=>local(p)[2],transform,time:s.time,poly:(pts,color)=>poly(pts,color,color,.35)});
+ }else{
  const shape=[[-.28,-1.5],[-.54,-1.18],[-.58,-.65],[-.46,.35],[-.58,.98],[-.34,1.46],[0,1.64],[.34,1.46],[.58,.98],[.46,.35],[.58,-.65],[.54,-1.18],[.28,-1.5],[0,-1.65]];
  let a=shape.map(([x,z])=>transform(x,.08,z)),b=shape.map(([x,z])=>transform(x,-.13,z));
  for(let i=0;i<a.length;i++)poly([a[i],a[(i+1)%a.length],b[(i+1)%a.length],b[i]],i%2?'#828097':'#b3a1b9','#ffcee8',.9);
  poly(b,'#202f45','#a6f7df',2.5);poly(a,'#1c192a','#eee1e7',1.8);
  poly([transform(-.20,.09,-1.24),transform(.20,.09,-1.24),transform(.16,.09,1.15),transform(0,.09,1.42),transform(-.16,.09,1.15)],'#807492','#bedfdc',1);
  for(let sign of [-1,1]){let c=sign<0?'#a5f4e0':'#f4a7cf';line(transform(sign*.52,.01,-.9),transform(sign*.51,.01,1.02),c,3);line(transform(sign*.23,.10,-.6),transform(sign*.23,.10,.62),'#f0d6dd',1.5);}
+ }
  // Layered propulsion exhaust, aligned with facing direction; trail reflects thrust only.
  if(s.telemetry.boost>10){for(let j=0;j<14;j++){const a=j*Math.PI*2/14,xx=Math.cos(a)*.3,zz=Math.sin(a)*.85;line(transform(xx,-.13,zz),transform(xx*1.2,-1.1-(j%3)*.18,zz*1.1),j%2?'#e8c0ff':'#9ef4db',2.5);}}
- if(s.telemetry.thrust>10){for(let j=0;j<12;j++){let v=j/12,tail=(1.6+v*(.7+s.speed*.09))*(s.reverse?-1:1),offset=Math.sin(j*3.7+s.time*19)*.11;line(transform(offset,-.02,-tail),transform(offset,-.03,-tail-.18),'rgba(116,240,224,'+(.72*(1-v))+')',2.4*(1-v)+.4);}}
+ if(s.telemetry.thrust>10){for(let j=0;j<12;j++){let v=j/12,tail=(1.6+v*(.7+s.speed*.09))*(s.reverse?-1:1),offset=Math.sin(j*3.7+s.time*19)*.11;line(transform(offset,-.02,-tail),transform(offset,-.03,-tail-.18),'rgba('+((Foundry?.byId[skin.boardId]?.mats.glow.color)||[116,240,224]).join(',')+','+(.72*(1-v))+')',2.4*(1-v)+.4);}}
  // Rider stays upright relative to the flight path; crouch and reach make grabs readable.
  const body=(x,y,z)=>{const lean=s.lean;return world(x*Math.cos(lean)-y*Math.sin(lean),x*Math.sin(lean)+y*Math.cos(lean),z)};
  let crouch=s.grabPose*.46+(s.airborne?.19:0)+(s.groundSpin?.progress?Math.sin(s.groundSpin.progress*Math.PI)*.24:0),hip=body(0,.91-crouch,0),shoulder=body(0,1.48-crouch,.02),head=body(0,1.75-crouch,.04);

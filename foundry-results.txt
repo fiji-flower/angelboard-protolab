@@ -1,0 +1,6 @@
+NMF-01 Vesper Reliquary 718 inspection faces 337 riding faces
+NMF-02 Nacrexis Manta 1166 inspection faces 465 riding faces
+NMF-03 Signal Rush 485 inspection faces 227 riding faces
+NMF-04 Moonmilk 880 inspection faces 353 riding faces
+NMF-05 Thornscript 478 inspection faces 255 riding faces
+PASS — five distinct profiles, valid high/low geometry, bounds, material controls, normalization, no physics mutation.
